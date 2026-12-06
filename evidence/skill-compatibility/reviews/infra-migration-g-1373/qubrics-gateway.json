@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "skill": "qubrics-gateway",
+  "skillDigest": "212986a5346bc9d561e3e3d2ee2921fcbc5060bcb79bd6b6159afb6f891e1ee5",
+  "contractDigest": "e8c1e14c1afb09d1083d4f7f12179724e1c744d5b967a34a89e757ba9e3d17ad",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d481266dd8f4c3f3791c4627a05c49d8eee53374"
+  },
+  "kind": "compatibility",
+  "reviewer": "Codex",
+  "rationale": "This is a pre-release Gateway contract skill. Its public HTTP routes and billing fields are reviewed against the merged Gateway OpenAPI contract and the Row G A48 spec. It adds no claims about the existing email, mailbox or management surfaces.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-gateway/SKILL.md",
+      "sha256": "e772959e05a5c37ba57b809f3344e3d8676e7fd813cd715b5b581574802154c9"
+    },
+    {
+      "path": "skills/qubrics-gateway/evals/evals.json",
+      "sha256": "33ea2f7af832ed77ac70acc3ffeb39fb577f385cc8da1430aa9ca34ee89c1794"
+    }
+  ]
+}

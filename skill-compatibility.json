@@ -6,6 +6,9 @@
     "sendmux-mcp-setup": "qubrics-mcp-setup"
   },
   "dependencies": {
+    "qubrics-gateway": {
+      "public": {}
+    },
     "agent-email-inbox": {
       "app": [
         "mailboxBatchGetMessages",
@@ -4965,6 +4968,13 @@
       "contractDigest": "bab95d30966d57a842304b42f4933326cbb28995dfd120ec47ade64c8809acdb",
       "record": "evidence/skill-compatibility/reviews/rebrand-finish-1533/qubrics-mcp-setup.json",
       "sha256": "1d40584836a602a9cd6842bcf1415a756eb058df70fcded19435553f762d6c0a"
+    },
+    {
+      "skill": "qubrics-gateway",
+      "skillDigest": "212986a5346bc9d561e3e3d2ee2921fcbc5060bcb79bd6b6159afb6f891e1ee5",
+      "contractDigest": "e8c1e14c1afb09d1083d4f7f12179724e1c744d5b967a34a89e757ba9e3d17ad",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1373/qubrics-gateway.json",
+      "sha256": "8f80a575f8517042eae0786240bcc3c8004b903c24ff3ce27d5bba1aed526451"
     }
   ],
   "releaseInputs": {
