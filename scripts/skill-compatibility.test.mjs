@@ -89,6 +89,14 @@ function fixture(t) {
   return { directory, skills, sdk, descriptor, policy, candidate, receipt, save, run, inspect, review, commit, json };
 }
 
+function addGatewaySkill(f) {
+  mkdirSync(join(f.skills, "skills/qubrics-gateway"), { recursive: true });
+  writeFileSync(join(f.skills, "skills/qubrics-gateway/SKILL.md"), "---\nname: qubrics-gateway\n---\nUse authorised Gateway endpoints.\n");
+  f.policy.dependencies["qubrics-gateway"] = structuredClone(f.policy.dependencies["agent-email-inbox"]);
+  f.json(join(f.skills, "skill-compatibility.json"), f.policy);
+  f.descriptor.skills.proposedRevision = f.commit(f.skills); f.save();
+}
+
 test("an unchanged contract gets an exact-candidate receipt for published and proposed skills", (t) => {
   const f = fixture(t);
   f.review();
@@ -110,6 +118,7 @@ test("an unchanged contract gets an exact-candidate receipt for published and pr
 
 test("a Qubrics release receipt retains reviewed legacy skills and verifies renamed skill bytes", (t) => {
   const f = fixture(t); f.review();
+  addGatewaySkill(f);
   for (const name of names) {
     const renamed = name.startsWith("sendmux-") ? name.replace("sendmux-", "qubrics-") : `qubrics-${name}`;
     renameSync(join(f.skills, "skills", name), join(f.skills, "skills", renamed));
@@ -122,8 +131,22 @@ test("a Qubrics release receipt retains reviewed legacy skills and verifies rena
   const accepted = f.run("--candidate", f.candidate, "--receipt", f.receipt);
   assert.equal(accepted.status, 0, accepted.stderr);
   const receipt = JSON.parse(readFileSync(f.receipt));
-  assert.equal(receipt.results.length, 22);
+  assert.equal(receipt.results.length, 23);
   assert.ok(receipt.results.filter((row) => row.lane === "proposed").every((row) => row.name.startsWith("qubrics-")));
+  const verified = f.run("--verify-skills-receipt", f.receipt, "--skills-root", f.skills, "--revision", f.descriptor.skills.proposedRevision);
+  assert.equal(verified.status, 0, verified.stderr);
+});
+
+test("a Qubrics release receipt verifies a newly added Gateway skill", (t) => {
+  const f = fixture(t); f.review();
+  for (const name of names) {
+    const renamed = name.startsWith("sendmux-") ? name.replace("sendmux-", "qubrics-") : `qubrics-${name}`;
+    renameSync(join(f.skills, "skills", name), join(f.skills, "skills", renamed));
+    f.policy.dependencies[renamed] = structuredClone(f.policy.dependencies[name]);
+    writeFileSync(join(f.skills, "skills", renamed, "SKILL.md"), readFileSync(join(f.skills, "skills", renamed, "SKILL.md"), "utf8").replace(`name: ${name}`, `name: ${renamed}`));
+  }
+  addGatewaySkill(f); f.policy.renames = {}; f.json(join(f.skills, "skill-compatibility.json"), f.policy); f.descriptor.skills.proposedRevision = f.commit(f.skills); f.save(); f.review();
+  assert.equal(f.run("--candidate", f.candidate, "--receipt", f.receipt).status, 0);
   const verified = f.run("--verify-skills-receipt", f.receipt, "--skills-root", f.skills, "--revision", f.descriptor.skills.proposedRevision);
   assert.equal(verified.status, 0, verified.stderr);
 });
@@ -481,6 +504,7 @@ function workflowFixture(t, renamed = false) {
   const before = f.inspect().skills.proposed.entries.find((item) => item.name === previousName);
   const name = renamed ? "qubrics-agent-email-inbox" : previousName;
   if (renamed) {
+    addGatewaySkill(f);
     for (const oldName of names) {
       const replacement = oldName.startsWith("sendmux-") ? oldName.replace("sendmux-", "qubrics-") : `qubrics-${oldName}`;
       renameSync(join(f.skills, "skills", oldName), join(f.skills, "skills", replacement));

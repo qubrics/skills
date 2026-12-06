@@ -8,9 +8,10 @@ import { fileURLToPath } from "node:url";
 const self = fileURLToPath(import.meta.url);
 const policyPath = "skill-compatibility.json";
 const cliRoot = "packages/ts/cli/src";
-const requiredSkills = ["agent-email-inbox", "email-for-ai-agents", "sendmux-attachments", "sendmux-cli", "sendmux-email-for-agents", "sendmux-getting-started", "sendmux-mailbox-agent", "sendmux-management", "sendmux-mcp-setup", "sendmux-send-email", "sendmux-token-efficient-usage"];
-const qubricsSkills = requiredSkills.map((name) => name.startsWith("sendmux-") ? name.replace("sendmux-", "qubrics-") : `qubrics-${name}`);
-const requiredSkillNames = (entries) => entries.some((entry) => entry.name.startsWith("qubrics-")) ? qubricsSkills : requiredSkills;
+const requiredSkills = ["agent-email-inbox", "email-for-ai-agents", "sendmux-attachments", "sendmux-cli", "sendmux-email-for-agents", "sendmux-getting-started", "sendmux-mailbox-agent", "sendmux-management", "sendmux-mcp-setup", "sendmux-send-email", "sendmux-token-efficient-usage", "qubrics-gateway"];
+const qubricsSkills = requiredSkills.map((name) => name.startsWith("qubrics-") ? name : name.startsWith("sendmux-") ? name.replace("sendmux-", "qubrics-") : `qubrics-${name}`);
+const legacySkills = requiredSkills.filter((name) => !name.startsWith("qubrics-"));
+const requiredSkillNames = (entries) => entries.some((entry) => entry.name.startsWith("qubrics-")) ? qubricsSkills : legacySkills;
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const stable = (value) => JSON.stringify(normalize(value));
 const objectHash = (value) => hash(stable(value));
@@ -393,7 +394,7 @@ export function verifySkillsReceipt(file, root, revision) {
   const candidate = { ...identity, policy, source };
   const files = source.files("skills");
   const entries = receipt.skills.proposed.entries;
-  assert(Array.isArray(entries) && entries.length === requiredSkills.length, "Incomplete published skill receipt");
+  assert(Array.isArray(entries) && entries.length === requiredSkillNames(entries).length, "Incomplete published skill receipt");
   for (const name of requiredSkillNames(entries)) {
     const item = entries.find((entry) => entry.name === name);
     const content = Object.fromEntries(files.filter((path) => path.startsWith(`skills/${name}/`)).map((path) => [path, hash(source.read(path))]));
