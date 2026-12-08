@@ -13,6 +13,7 @@ Build only public Qubrics agent skills in this repository.
 - Use Australian spelling in public copy.
 - Never put secrets in files or examples.
 - When plugin bundle generation reads a source or metadata file, include that file in every relevant CI path filter and test each filter list independently.
+- New skills, plugins, env vars, files and copy use the Qubrics name (`qubrics-<purpose>`, `QUBRICS_*`). Sendmux is the old brand: names starting `sendmux` or `SENDMUX_` are legacy compatibility aliases (the `SENDMUX_*` env fallbacks, `X-Sendmux-*` webhook headers, `mcp.sendmux.ai`, `@sendmux/cli`, `sendmux-mcp`, the deprecated `sendmux` plugin, the drift-check `SENDMUX_DOCS`/`SENDMUX_SDK` vars and the local `sendmux-*` checkout folders). Keep them exactly where they already work; never copy them as a naming pattern.
 
 ## Layout
 
