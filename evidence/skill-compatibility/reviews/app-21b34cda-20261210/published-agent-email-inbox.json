@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "agent-email-inbox",
+  "skillDigest": "956a19a3f81906299d19f35afa0a8dba4a5bd1f1275a45d02ba1d407579f0347",
+  "contractDigest": "5ad242e4347f63b1dbe6e39e7656fabc3ff22b44d5334720441100528d47c503",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session for qubrics/qubrics#1165 (operator go, 10 Dec 2026)",
+  "rationale": "App re-pin 06a1d50e -> 21b34cda changes this skill's selected oauth2 scope list, ApiError codes. The skill names no removed scope, event or schema, and the added responses, error code and policy changes leave its commands, request shapes and auth steps valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/agent-email-inbox/SKILL.md",
+      "sha256": "aff85abdf458918838825a148de9bd1be3b4bc4aa36f61bced81646de3064da0"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/app-21b34cda-20261210/source-review.md",
+      "sha256": "7a94cb44edccb646f37631b07f77be52906726244f0cdfa56b74d51f6b28aa80"
+    }
+  ]
+}

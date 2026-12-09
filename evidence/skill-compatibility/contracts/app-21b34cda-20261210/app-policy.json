@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "producer": "app",
+  "revision": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+  "fingerprints": {
+    "agent-registration": {
+      "code": "f16b5a876598bbd287785326096c054dcc20266c1f64afaebad408c36a22eba4",
+      "runtime": "9f15d58d5b20b72cbb6ba171802854295aac48d92d4e434e7201f93551279580"
+    },
+    "durable-mailbox-read": {
+      "code": "7f626e6cdd8130ba50e728741774d3fe478347c8cd2a89d9784c1f3a3ef2e241"
+    },
+    "mailbox-storage": {
+      "code": "edbf7cff2d322a23687feb2788bf821d9dd807b4e458bd92c6a37cdabf14a360"
+    },
+    "delegated-sending": {
+      "code": "26abb112b2514fdddefcc42f7a34554ca355be66d9f798a552bf28d086645be5"
+    }
+  },
+  "runtime": {
+    "valuesSha256": "9f15d58d5b20b72cbb6ba171802854295aac48d92d4e434e7201f93551279580",
+    "snapshotSha256": "07bee2dd077eb1098d1d8847b7302a320ffb016ac149350d8cef7e2605461ac6"
+  }
+}

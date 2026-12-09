@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-attachments",
+  "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+  "contractDigest": "b0b9d3fe5aa71458eb077beff73cd3fe25a8371e4157703d45e539a6d65226cd",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session for qubrics/qubrics#1165 (operator go, 10 Dec 2026)",
+  "rationale": "App re-pin 06a1d50e -> 21b34cda changes this skill's selected mailboxUploadAttachment, oauth2 scope list, ApiError codes. The skill names no removed scope, event or schema, and the added responses, error code and policy changes leave its commands, request shapes and auth steps valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-attachments/SKILL.md",
+      "sha256": "e11b75adf28dc87d6583cbbff09ed143d40bbf35f079a1902504e69d07ea88af"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/app-21b34cda-20261210/source-review.md",
+      "sha256": "7a94cb44edccb646f37631b07f77be52906726244f0cdfa56b74d51f6b28aa80"
+    }
+  ]
+}
