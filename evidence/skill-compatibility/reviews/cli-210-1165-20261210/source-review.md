@@ -6,7 +6,7 @@ This review covers two proposed-lane instruction changes against SDK `a548eb230d
 
 ## Changes
 
-- **`qubrics-cli`:** the catalogue line now names published `@qubrics/cli` 2.1.0 instead of a candidate source. The Management count follows the 2.1.0 `oclif.manifest.json` (63 commands; the six additions are the API-key management operations). Mailbox (53) and Sending (8) are unchanged. The line points the six `gateway:*` commands to the `qubrics-gateway` skill, as the `sdk-435-20261209` review already scoped them.
+- **`qubrics-cli`:** the catalogue line now names published `@qubrics/cli` 2.1.0 instead of a candidate source. The Management count follows the 2.1.0 `oclif.manifest.json` (63 commands; the six additions are the API-key management operations). Mailbox (53) and Sending (8) are unchanged. The line points the six `gateway:*` commands to the `qubrics-gateway` skill, as the `sdk-435-20261209` review already scoped them. The environment and precedence notes (`SKILL.md:99`, `SKILL.md:103`) now name 2.1.0 too. `base-command.ts`, `profiles.ts` and `commands/profiles/set.ts` are byte-identical between `ts-cli-v2.0.0` and `ts-cli-v2.1.0`, so the documented variable order, flag precedence and token-plus-key rejection are unchanged. The only credential change, in `operation-runner.ts`, sends the key as a bearer token for `gateway:*` operations, which this skill hands to `qubrics-gateway`.
 - **`qubrics-mailbox-agent`:** `evals/trigger-evals.json` loses three negative trigger cases for scheduling commands that 2.1.0 no longer ships. `SKILL.md` and references are unchanged.
 - **Drift check:** `scripts/check-skill-drift.mjs` accepts the `gateway` CLI topic, which the 2.1.0 package declares.
 

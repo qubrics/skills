@@ -4852,17 +4852,17 @@
     },
     {
       "skill": "qubrics-cli",
-      "skillDigest": "3e1323862215f55efc722e77841c2d51e5315ce77dbe680965695da616795f66",
+      "skillDigest": "9295e8e20f36141cf6c6a2121ad68cbab32496a935fadb9040e0c649f145261b",
       "contractDigest": "136433b3a7f698d87db3e05ae0f552b81e3ad5d7bb2a86ad0f475dcc7bae6980",
       "record": "evidence/skill-compatibility/reviews/cli-210-1165-20261210/qubrics-cli.json",
-      "sha256": "ac374f3034906c78b6ae3a3641883bb42fc73db671fc5e010d037ceed3c3593f"
+      "sha256": "88dda01235f0cf432075ca4dd1ab6daf3b4c336e52ad76d11dac9f27332a77c1"
     },
     {
       "skill": "qubrics-mailbox-agent",
       "skillDigest": "0d2d5633958af09fff95e4e8f7d4ba3cba1b9a88df72b662115871424564be04",
       "contractDigest": "7f63b021d15e4edd77a4e78aa016d0e53c31fc997e5286bd201c1e08fb6637fe",
       "record": "evidence/skill-compatibility/reviews/cli-210-1165-20261210/qubrics-mailbox-agent.json",
-      "sha256": "0a2c46840ab3f646a3308aacc4c05181223dcb6e90cb1897eec37a7ee564cce9"
+      "sha256": "b0db377fbb3894d09c3752cda7ea19becd3c895f0ee91808445bb75c7252ca9c"
     }
   ],
   "releaseInputs": {
