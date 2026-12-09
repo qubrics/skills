@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-send-email",
+  "skillDigest": "853bac285313fe319a7bf94bf67636793a818e7d616a8938bb81b33ef460ccb3",
+  "contractDigest": "f22369cfec554f38ef87fabeb98b66aa23f086284ead8dffb4667263ef45556b",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "5cc7682af3cd03fa18db01726084ea1a7123a90c"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (operator decision A, 9 Dec 2026)",
+  "rationale": "The SDK adds API-key management and per-key spend limits, drops credential-scoped send-policy scopes, rewords descriptions and widens response enums. This skill references none of those surfaces, so its instructions, tools, auth and request shapes still apply.",
+  "evidence": [
+    {
+      "path": "skills/sendmux-send-email/SKILL.md",
+      "sha256": "4f6fd2badf1166cbe029b0cf3687c4ae50b183b140f9b985dc8e09ebd4412e72"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-436-20261209/source-review.md",
+      "sha256": "df03faa34b794e48355f3c67a8c485fb5b6f8995681cf5c6b8404700b0f3b009"
+    }
+  ]
+}

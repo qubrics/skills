@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-management",
+  "skillDigest": "ec55108500cd59654717c8d8102088d495e8b923525e8b391e76650a66b00103",
+  "contractDigest": "93b58113c46a6a2330482429ab538cd75f8f45668563f67062b582347241d32c",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "5cc7682af3cd03fa18db01726084ea1a7123a90c"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (operator decision A, 9 Dec 2026)",
+  "rationale": "The SDK adds API-key management and per-key spend limits, drops credential-scoped send-policy scopes, rewords descriptions and widens response enums. This skill references none of those surfaces, so its instructions, tools, auth and request shapes still apply.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-management/SKILL.md",
+      "sha256": "286e400c7e6a43e687fa4814dc4a79a45659a4b4d7357a45126c278b6bbfc522"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-436-20261209/source-review.md",
+      "sha256": "df03faa34b794e48355f3c67a8c485fb5b6f8995681cf5c6b8404700b0f3b009"
+    }
+  ]
+}
