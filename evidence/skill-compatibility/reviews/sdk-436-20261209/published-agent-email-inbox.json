@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "agent-email-inbox",
+  "skillDigest": "956a19a3f81906299d19f35afa0a8dba4a5bd1f1275a45d02ba1d407579f0347",
+  "contractDigest": "2c0f37b26465299cdd9f278ceaa6eff41cc8462931d80aff50abd83cf363471c",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "5cc7682af3cd03fa18db01726084ea1a7123a90c"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (operator decision A, 9 Dec 2026)",
+  "rationale": "The SDK adds API-key management and per-key spend limits, drops credential-scoped send-policy scopes, rewords descriptions and widens response enums. This skill references none of those surfaces, so its instructions, tools, auth and request shapes still apply.",
+  "evidence": [
+    {
+      "path": "skills/agent-email-inbox/SKILL.md",
+      "sha256": "aff85abdf458918838825a148de9bd1be3b4bc4aa36f61bced81646de3064da0"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-436-20261209/source-review.md",
+      "sha256": "df03faa34b794e48355f3c67a8c485fb5b6f8995681cf5c6b8404700b0f3b009"
+    }
+  ]
+}
