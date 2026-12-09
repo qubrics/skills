@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "email-for-ai-agents",
+  "skillDigest": "6f2c0908457404bb6aacc4cdcf18ce49b9054cbd873939b7b3e417224fd4d1d9",
+  "contractDigest": "7df66f016f21a1133d5cae9820ba54eeabf1a4e4506a7561675519624abd7246",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session for qubrics/qubrics#1165 (operator go, 10 Dec 2026)",
+  "rationale": "App re-pin 06a1d50e -> 21b34cda changes this skill's selected delegated-sending: policy fingerprint. The skill names no removed scope, event or schema, and the added responses, error code and policy changes leave its commands, request shapes and auth steps valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/email-for-ai-agents/SKILL.md",
+      "sha256": "b59efbce8f30add885202f70d03100821695cd5e6c40d91dc8958119dfb33fbf"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/app-21b34cda-20261210/source-review.md",
+      "sha256": "7a94cb44edccb646f37631b07f77be52906726244f0cdfa56b74d51f6b28aa80"
+    }
+  ]
+}

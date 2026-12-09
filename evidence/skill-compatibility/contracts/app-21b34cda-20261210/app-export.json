@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "producer": "app",
+  "revision": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+  "sourceTree": "78e71acbf59988d667082e56a630188ca3f814ab",
+  "lockfileSha256": "55f6406d8087b36994a7d15eb6660584454a70d740f94a2f200fb00a204ae3ba",
+  "openapiSha256": "e4868f39c5d89b68de6b8354b3ccba67af76a6d79089d148ea7e85777b4d3895",
+  "policySha256": "3685a4ce420d248b2f5588d3c4c4925e1f3fe32d35cb17423be6a92a03122e50",
+  "exporter": "scripts/emit-openapi-spec.ts"
+}

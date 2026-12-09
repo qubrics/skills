@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-mailbox-agent",
+  "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
+  "contractDigest": "6b459a4d62384c5df08866999fbfda3e58106f6a4e8bd32deb155d98e38547f2",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session for qubrics/qubrics#1165 (operator go, 10 Dec 2026)",
+  "rationale": "App re-pin 06a1d50e -> 21b34cda changes this skill's selected mailboxUploadAttachment, oauth2 scope list, ApiError codes, MailboxDraft failure_code typing, durable-mailbox-read: policy fingerprint, mailbox-storage: policy fingerprint, delegated-sending: policy fingerprint. The skill names no removed scope, event or schema, and the added responses, error code and policy changes leave its commands, request shapes and auth steps valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-mailbox-agent/SKILL.md",
+      "sha256": "368ef6d17bfe8a6c2e6947795f91ff472f6119a903750540af18b47688378923"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/app-21b34cda-20261210/source-review.md",
+      "sha256": "7a94cb44edccb646f37631b07f77be52906726244f0cdfa56b74d51f6b28aa80"
+    }
+  ]
+}
