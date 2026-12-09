@@ -1261,6 +1261,7 @@ function assertCliPackage() {
   const topics = Object.keys(cliPackage.oclif?.topics || {}).sort();
   compareSets("CLI topics", topics, [
     "agent",
+    "gateway",
     "mailbox",
     "management",
     "profiles",

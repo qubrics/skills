@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-cli",
+  "skillDigest": "9295e8e20f36141cf6c6a2121ad68cbab32496a935fadb9040e0c649f145261b",
+  "contractDigest": "136433b3a7f698d87db3e05ae0f552b81e3ad5d7bb2a86ad0f475dcc7bae6980",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session calendar-removal-1165 (10 Dec 2026)",
+  "rationale": "The catalogue line and the environment notes (SKILL.md:99, :103) now name published @qubrics/cli 2.1.0, the Management count follows its manifest (63) and the six gateway:* commands point to qubrics-gateway. The CLI environment and profile sources are unchanged since 2.0.0 and the contract digest equals the one reviewed in sdk-435-20261209, so every command, flag and auth step this skill names still exists.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-cli/SKILL.md",
+      "sha256": "2accd00ffaa10c943ec902abafd21e3164c9784da179e220134805c4befef3a4"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/cli-210-1165-20261210/source-review.md",
+      "sha256": "a8e6495c35d0aac8cd485647eb81a87bdad182a4e23487a142a246d7daee9417"
+    }
+  ]
+}

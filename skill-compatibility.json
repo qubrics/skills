@@ -3549,34 +3549,6 @@
   },
   "reviews": [
     {
-      "skill": "sendmux-cli",
-      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
-      "contractDigest": "46af45d935f17006bec9b7cd4745eeabdf192aa7e008357ba924cedc8ae93d51",
-      "record": "evidence/skill-compatibility/reviews/cli-calendar-20261120/sendmux-cli.json",
-      "sha256": "136c935c3749ed663719ce9d854aa64f26f4f20b81da359854f30642f974c087"
-    },
-    {
-      "skill": "qubrics-cli",
-      "skillDigest": "0ebe390e7cccdb0291c739124a58d120623dd70c54f0662f42931a073a2844bb",
-      "contractDigest": "173d494f78667ca69a49f233e5fcbdb79a178f9df274ec537b67a9af52a878b3",
-      "record": "evidence/skill-compatibility/reviews/cli-calendar-20261120/qubrics-cli.json",
-      "sha256": "622926c90c5c6f9dc635e26d77927b46584a1cd10853a3acaebd1efccef6f944"
-    },
-    {
-      "skill": "sendmux-management",
-      "skillDigest": "a82945bdb1521932eef71cfe05264e006ebffd52fde7859c0cc4cfedef72abea",
-      "contractDigest": "01fc2993735104063f2d3f3ce795470f10b827e9c68f9392aadab3cb2dcd674b",
-      "record": "evidence/skill-compatibility/reviews/cli-calendar-20261120/sendmux-management.json",
-      "sha256": "6fdf79fcc9959094bf5528f8761811def521febadd3f6ed4b423fdd4a3199bb2"
-    },
-    {
-      "skill": "qubrics-management",
-      "skillDigest": "ec55108500cd59654717c8d8102088d495e8b923525e8b391e76650a66b00103",
-      "contractDigest": "caabd66f5a04178c964a749b672d8206f7d7a8c173890027a03c90d9a16dbff1",
-      "record": "evidence/skill-compatibility/reviews/cli-calendar-20261120/qubrics-management.json",
-      "sha256": "3dcb194aa042ebf2a7badd94b067d0d4c01361f7731621269d10443c5e66e327"
-    },
-    {
       "skill": "sendmux-email-for-agents",
       "skillDigest": "d6114bc5ad522d699bdc8fa5996b3a0458c073233bab3587f7c065c14b967cf2",
       "contractDigest": "c578a623bbfdf7f66657ffeda80222b7593cdc360b2dfa5b8ab40735da1ba261",
@@ -4125,83 +4097,6 @@
     {
       "skill": "agent-email-inbox",
       "skillDigest": "74d2bc70ac8f182249bd78caec0dbd213ef7f9357541cbdacdc17167219abbf7",
-      "contractDigest": "bf44522e0386e93673e83e3d688ac2924357905a0a7c49cac6493347117079de",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/agent-email-inbox.json",
-      "sha256": "c9ef99bb25f95f5806a1bffce51099f9be6ccde9fc3af09bbc3498ef098bb282"
-    },
-    {
-      "skill": "email-for-ai-agents",
-      "skillDigest": "eb668c43d4c594ea0e70a59e0c6fb8dc75bed7c3244d0ad706afd2ec770f3060",
-      "contractDigest": "99a84abf9306fbb07c2d4440597cfbc9d6595bb6c8390903fc0ed038540babd8",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/email-for-ai-agents.json",
-      "sha256": "3c27124c96ab90302e3018138c0ba5ad52a1b37e313092662fc71ee7937f3bdd"
-    },
-    {
-      "skill": "sendmux-attachments",
-      "skillDigest": "1683e3417d4184809ecf349175a16271bb8a8c942b7ada148b8831a1e2872af6",
-      "contractDigest": "4c4861a5571d27478b76d822beb755eba3f15d48b6ea0ebbda5685016eaff83b",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-attachments.json",
-      "sha256": "f105a3f163a32303e978dc786913475dd166b321eef9fcdcb103944a484585b2"
-    },
-    {
-      "skill": "sendmux-cli",
-      "skillDigest": "cfc14976eadcc9400db576073b29805de04cc8cf14af31e95399a84ddcd19b46",
-      "contractDigest": "f0820fe1f50e51b798d49be639f5ba82fe4245c59f8cb1f223320746c01c174c",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-cli.json",
-      "sha256": "6788c9910033ca9e6408772dd476bf6677da595aa90f0667f8a8403d73de7de0"
-    },
-    {
-      "skill": "sendmux-email-for-agents",
-      "skillDigest": "ccf58181a42099d536bf3f07b8693ec6eec98b0942fdf3218ca93200d9b969bc",
-      "contractDigest": "c578a623bbfdf7f66657ffeda80222b7593cdc360b2dfa5b8ab40735da1ba261",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-email-for-agents.json",
-      "sha256": "90067995cfde3336152b955fd2d546ceacf11659264396af13d7ebf9c540aee2"
-    },
-    {
-      "skill": "sendmux-getting-started",
-      "skillDigest": "731d5b14efe531eabad58b2bfdb8c0e96ad7120b4219f872f212ba997341d65b",
-      "contractDigest": "e53273dec31efc3e86dae203305a9a568f695dea35737b21bbd10ea146fa9d5b",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-getting-started.json",
-      "sha256": "a800cd9aaeacdbfd10efb8ebdb71be5043c9066bb7ef90ed0294f99d4d8de4bf"
-    },
-    {
-      "skill": "sendmux-mailbox-agent",
-      "skillDigest": "8157b5cb5434f82eb7290c2cec374cf31d3c7f4d5f5265e8231d30d2e6334b7b",
-      "contractDigest": "f2dde124856e22a0a5aa90c87c38a6d71f4fb3b1e990114d7dac2fbdeebf0af5",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-mailbox-agent.json",
-      "sha256": "d2fa35b49f958f38d52d4aec251b0e8d207ae770d2dd13b29d831e6df6b5b85a"
-    },
-    {
-      "skill": "sendmux-management",
-      "skillDigest": "497f5468ad5a842c9d26e2580851df58e25a24a4465f08a0ddac1b4b3cc6c30f",
-      "contractDigest": "0d2055677bc5f8f45e595822a291aa47202f3efb4fbf9256f5eda71f9b109e53",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-management.json",
-      "sha256": "211ab77c61725454a4552e2edb06eef659ce578b176c8e1fc21942c6f0a1f318"
-    },
-    {
-      "skill": "sendmux-mcp-setup",
-      "skillDigest": "2864870cf48ad126fcab5153eb029cb2c5811ac03ccefddef75b32fee982ef1e",
-      "contractDigest": "5e9b31c3f6dafee755c72880c3c00487cf56dee8178652880366d639fd992e9d",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-mcp-setup.json",
-      "sha256": "d143299a3d92c3c8df08d011e03fb1c81b0d08f9a14ae1c59bfc01edd0cc7aa8"
-    },
-    {
-      "skill": "sendmux-send-email",
-      "skillDigest": "5c5a9e3d9768dd884b0eb51b8b42d26af27d1df8b106933cd332083d3bd60ef6",
-      "contractDigest": "cf409fb9e9dfff6fdb67f8b9704aa38139f8e9b8c5e1e95edba290805ce3b225",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-send-email.json",
-      "sha256": "d76cd789fb55ecc63c79f2d0eb6431439b7a85ef2b5011c1fee7de81d4d79059"
-    },
-    {
-      "skill": "sendmux-token-efficient-usage",
-      "skillDigest": "e074ad0de774f6c45c5ee9248ebc3443291b137224cf5f0a34a0133b860e32c3",
-      "contractDigest": "8d3a9b0c1e10bbdc8855bc879ba7ac1f229ef2ed166e25f5f01cd319743eab7c",
-      "record": "evidence/skill-compatibility/reviews/calendar-20261030/sendmux-token-efficient-usage.json",
-      "sha256": "de02f15a4c9ee97b286e1177d1f846937c4f90dc7d3c0350730f0503952e150d"
-    },
-    {
-      "skill": "agent-email-inbox",
-      "skillDigest": "74d2bc70ac8f182249bd78caec0dbd213ef7f9357541cbdacdc17167219abbf7",
       "contractDigest": "2340d4ea27464cd766ddd9a35e05b5d1c1d9a95b8b2bb549f677993fb24f97f9",
       "record": "evidence/skill-compatibility/reviews/rebrand-qubrics-896/agent-email-inbox.json",
       "sha256": "b9f8ab71e6d2ab83b58ddb04a96d283987dc71666b128dca18de00f7421b4c9d"
@@ -4620,160 +4515,6 @@
       "sha256": "99bf8dffba0e9439030ed59561a4c57d0ff9d10a25b9c63314cced994503a260"
     },
     {
-      "skill": "qubrics-agent-email-inbox",
-      "skillDigest": "4a72427ac606f9ad94b4760e039d49ad7918b3f92d3b1d70ae8dfe87ac83ac86",
-      "contractDigest": "65aa1ff0b8fa3fcd65d84d0ee12c16dc9e6708f9f461e22afb1636306e8d08c9",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-agent-email-inbox.json",
-      "sha256": "4aa3cec286c77d61a74513c24fc3f0eb5be14616355d2b291d920ae7f69cb4b5"
-    },
-    {
-      "skill": "qubrics-attachments",
-      "skillDigest": "10ae2e30c7e7c4db49f444f7c749774072fb84caa6c76345c885a99834ea8bc5",
-      "contractDigest": "e99a25bef146b48efb4cd1e354f7e3da065511ba48aef9a09b688a56bb0ae2a8",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-attachments.json",
-      "sha256": "efd034f57c5883094d1e0709774f71c450ffbf290d4da0da5424dd14a1cffc63"
-    },
-    {
-      "skill": "qubrics-cli",
-      "skillDigest": "c7b4ac5db8aef06326e3209d37f7116619cc4778ea5964ca0ac041de09799107",
-      "contractDigest": "b4b7b32979554d3b89ada2b16c1849293de168e2f411be5dc95be099c5b31d56",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-cli.json",
-      "sha256": "8c881bf49685bed684fbff24c4823872e1ad7bce8b9a4f774ed1f2c185cc1bd7"
-    },
-    {
-      "skill": "qubrics-email-for-agents",
-      "skillDigest": "70dc5a8f04dca687b17929ac59d553be893235413271a4e99399fff30c70f0a6",
-      "contractDigest": "2834dbf0443e5815908732a2c48a7664b25a898228965f14db7b1d33adfa932e",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-email-for-agents.json",
-      "sha256": "6b584c1aee5c1b8eb21ec5e7d4c612da7231d94bd3ed318997ec1ea56142cab6"
-    },
-    {
-      "skill": "qubrics-email-for-ai-agents",
-      "skillDigest": "bb7c1d2dececb3955dc5c7c446e5bebb84b329643678791cae4c0147bc6769ac",
-      "contractDigest": "23e8fb24bcbead58dc0a5fd106347f462edcc1042fe8351c5fe31f5e5f77d651",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-email-for-ai-agents.json",
-      "sha256": "41325c23cef63e1d2ba0d13b45cd1dd5499dc94888293efe75b04c2554d3f24b"
-    },
-    {
-      "skill": "qubrics-getting-started",
-      "skillDigest": "226820de7247bd3e2453b938ff62ae0d993e3012fc8b5489872094a4fb45f9c5",
-      "contractDigest": "b9b4720484f0281292765b08939ac566b7e30aa9c70a9c586e0e866b16e89216",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-getting-started.json",
-      "sha256": "361768a96d8d3167fd3c106200ae63029423ce7fc16fc093031a2d99500308a9"
-    },
-    {
-      "skill": "qubrics-mailbox-agent",
-      "skillDigest": "b942b756114eff2eb3e7ccfcc0ed1e6a80dd0f32de8601dc8ded6a069fb686b7",
-      "contractDigest": "a9a5125cad51f81336b3289c583a2859ffc2e43a168f198b91704ee8b69cead6",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-mailbox-agent.json",
-      "sha256": "261bdbb7c69fc5a30cbb10b76215b38d9b14d21143821e5fc023d67aa5b0cdd9"
-    },
-    {
-      "skill": "qubrics-management",
-      "skillDigest": "ec55108500cd59654717c8d8102088d495e8b923525e8b391e76650a66b00103",
-      "contractDigest": "69bb289834d75cb1770306d68384770a12622c140bd25828dd6d34052a270e4c",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-management.json",
-      "sha256": "7e95e0d50c9264f06b86a3f560a7388fa99426dabb0162c3088bbdeeecfc5d08"
-    },
-    {
-      "skill": "qubrics-mcp-setup",
-      "skillDigest": "4ea84f54ef9294fd2e8083aecac923f29a875e26d000b4513e4a2a49e5dbe927",
-      "contractDigest": "461684ddaa7706069d9d868be388215c783b5e58492c428d4d6db3f510f6a385",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-mcp-setup.json",
-      "sha256": "3a3195b7daa5943430b9553c9d62fc309460101587db49e2cd51dc5a2a9091aa"
-    },
-    {
-      "skill": "qubrics-send-email",
-      "skillDigest": "4ffab36dcec098252982995431fccb2bcb6a343481f30822d5d6831e8b5616cf",
-      "contractDigest": "92b8624f66e1cfd94f62c418444b06b2486354cede6d9289d43c5b4bc923a2ae",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-send-email.json",
-      "sha256": "a0a011ba98c5094a1686160762ebad66d9c9df52d9467f293c8683f5ae549a3b"
-    },
-    {
-      "skill": "qubrics-token-efficient-usage",
-      "skillDigest": "7c4d1d3ac670ed25ba71248e12b5e77cdd6ab15c6aab6ed747f0bbc9071a6eeb",
-      "contractDigest": "f991affe6476e5d6d6c1324de965765d2834befc244b1e3c2a433dc82675de02",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/qubrics-token-efficient-usage.json",
-      "sha256": "aea4b0c29c864f7a538c3dd34bc7ef0a0da97ee262ea821fc5119e3a12e5cce0"
-    },
-    {
-      "skill": "agent-email-inbox",
-      "skillDigest": "956a19a3f81906299d19f35afa0a8dba4a5bd1f1275a45d02ba1d407579f0347",
-      "contractDigest": "904682fa0f85cdb1fdf07b03501f7ea251e8a6885a7abfd3bc61801ca2150b2f",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-agent-email-inbox.json",
-      "sha256": "2e3bc3636f9c32d6a173bb5d1b67238339a29f6a1669477d50114ae72110793f"
-    },
-    {
-      "skill": "email-for-ai-agents",
-      "skillDigest": "6f2c0908457404bb6aacc4cdcf18ce49b9054cbd873939b7b3e417224fd4d1d9",
-      "contractDigest": "d4be23440cec72b53fee9f06f872a7350b54a009c0c0f53b91369e4ce1202fea",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-email-for-ai-agents.json",
-      "sha256": "6cffcfb0db9f3755e94bf06579a8b5c55163c7efbd68209ff2d0cb5ceba96e3e"
-    },
-    {
-      "skill": "sendmux-attachments",
-      "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
-      "contractDigest": "2d99f6075eb552f2e4dd0aebce8b944eca28fde30f3dac080d14a829473af1be",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-attachments.json",
-      "sha256": "650c6ba93ef068ee4cd25e299c5d5768ea05f56addf549578da7f0b38a7f17ec"
-    },
-    {
-      "skill": "sendmux-cli",
-      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
-      "contractDigest": "c29016b195e1ff04cd8da8debd913359223054598a5f70daf77c226840feb89d",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-cli.json",
-      "sha256": "ac6ee9d140e1d82544c7a39fe6a5b3caebf74d34b663ce3324e26e9b76781200"
-    },
-    {
-      "skill": "sendmux-email-for-agents",
-      "skillDigest": "411f7cc5d798a8e0abc7f48dd3561adc64bf5a71435c8c9283d0943f269a6cec",
-      "contractDigest": "33a314257cc1f63f0bc29a304af38a5fb3d21a84c61cbe1739df9d8f9370c6fb",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-email-for-agents.json",
-      "sha256": "8633ff748aa19b9457a096e4a502d5af6b334e20c5cd8b4dcc265c01ae9746f8"
-    },
-    {
-      "skill": "sendmux-getting-started",
-      "skillDigest": "aec42bf3c8c21038749fbef5d3753bd689bf74edfcabd79c56b500ea6bf2e21b",
-      "contractDigest": "40683c527e2aa13764171e14b49565f07d478c3117e892e3aee055da2ce4571b",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-getting-started.json",
-      "sha256": "a021d57d0dea418334371a03b2cf1ea0ba57218c639e34187642b495bb194e54"
-    },
-    {
-      "skill": "sendmux-mailbox-agent",
-      "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
-      "contractDigest": "8be2dc7d86a2647af5f9d949cabf60f048ebf08d0a95aa3c0df613eeddd46998",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-mailbox-agent.json",
-      "sha256": "7d1c40fd9f087b1526dbb4f521e85bcf08d50aa0e5a85cadec08d740751c43d3"
-    },
-    {
-      "skill": "sendmux-management",
-      "skillDigest": "a82945bdb1521932eef71cfe05264e006ebffd52fde7859c0cc4cfedef72abea",
-      "contractDigest": "39316ecd6a836379d395f8478ec36a154145255397f97a6b774b1502b806429f",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-management.json",
-      "sha256": "e86e70d60f65428c29527196c9dc21545c807f92ca630578d6e63c0e839de3f4"
-    },
-    {
-      "skill": "sendmux-mcp-setup",
-      "skillDigest": "cabb71c6b068c8223d53e0ea5e0a39c788e1bff606b5fdfb48b141e6c530c224",
-      "contractDigest": "ee4e6c0f8ba39792be4b05aadb5ab4f17afde35c76e92f3515cecb94dfbfcc85",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-mcp-setup.json",
-      "sha256": "5a68383b729975a8dd611d665d03e1bce8b7bba9a722dd4027364ad4fffe8760"
-    },
-    {
-      "skill": "sendmux-send-email",
-      "skillDigest": "853bac285313fe319a7bf94bf67636793a818e7d616a8938bb81b33ef460ccb3",
-      "contractDigest": "de0925ebab3efe95d0217d997c78f95a3deb187e3a9961a5cb4ebe0b851a477e",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-send-email.json",
-      "sha256": "a9c63d37cd7b04a57da76dd663acba1d03a7aadde0cb5516839fa23a881e83a5"
-    },
-    {
-      "skill": "sendmux-token-efficient-usage",
-      "skillDigest": "ece1d30c9a91b3b24376c0ab41d991741b60f9314064da63b0f74da35104a3cb",
-      "contractDigest": "d1baea82aeb272bfe95196312fe347464afb9f788351672a11a37adb3fdc07b3",
-      "record": "evidence/skill-compatibility/reviews/calendar-api-20261111/published-sendmux-token-efficient-usage.json",
-      "sha256": "6a024ce8c8173cb3a39be672b16caa6f60571b16bd87d4aca51f12ecbe4c0760"
-    },
-    {
       "skill": "email-for-ai-agents",
       "skillDigest": "6f2c0908457404bb6aacc4cdcf18ce49b9054cbd873939b7b3e417224fd4d1d9",
       "contractDigest": "f81288de22ec063dabed513a35ae2898641de1517a3ca321ab2eb02b0ce9b9f6",
@@ -4863,55 +4604,6 @@
       "contractDigest": "d13efb6edafdd6788d67cedc1fa44e24985396313f79601ffeeb24aa1d48878a",
       "record": "evidence/skill-compatibility/reviews/rebrand-audit-mcp-examples-20261119/qubrics-mcp-setup.json",
       "sha256": "60b1d9224f56ba444380702011c224d6cdedc87b79f369b8adf41f7b9e1db665"
-    },
-    {
-      "skill": "sendmux-mailbox-agent",
-      "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
-      "contractDigest": "6474be5da1b073db33ffde438dc15adfa3aa655e056a4f0c020cf4456db2e4be",
-      "record": "evidence/skill-compatibility/reviews/calendar-free-20261120/sendmux-mailbox-agent.json",
-      "sha256": "f4d6bb64094b3fbf21ea6720ba14c963950e1d8e31784dff13fba79da1094c41"
-    },
-    {
-      "skill": "sendmux-management",
-      "skillDigest": "a82945bdb1521932eef71cfe05264e006ebffd52fde7859c0cc4cfedef72abea",
-      "contractDigest": "3e30984aaeda70b25ed29f680aa2d5fc111905161bb4699c3290338ed1c4a378",
-      "record": "evidence/skill-compatibility/reviews/calendar-free-20261120/sendmux-management.json",
-      "sha256": "d6b0f546d2e79efc868093ec2a74655bedbbc66023f1efaf7f8c8a42e8bcf8c1"
-    },
-    {
-      "skill": "sendmux-token-efficient-usage",
-      "skillDigest": "ece1d30c9a91b3b24376c0ab41d991741b60f9314064da63b0f74da35104a3cb",
-      "contractDigest": "cde847226f007d57b1e081b3f323b1e8a303e28aa53d498a674f2faafb4fc453",
-      "record": "evidence/skill-compatibility/reviews/calendar-free-20261120/sendmux-token-efficient-usage.json",
-      "sha256": "a1628e34d44a7ea27e2b44746927d5c12bb71e4f275bd67d0d31aacbab94bfb6"
-    },
-    {
-      "skill": "qubrics-mailbox-agent",
-      "skillDigest": "65c79f2568dd5b85682dcc81f57cb910309c699100b679a9ac7daac5db878247",
-      "contractDigest": "45abcd8fb5c1e0d1e9654450e8658ce74820963671d97edbc75a0c7091c42bb8",
-      "record": "evidence/skill-compatibility/reviews/calendar-free-20261120/qubrics-mailbox-agent.json",
-      "sha256": "c21631670bb5ede960146ad14c5718fa551e3c50600df29d38983345b7d20a45"
-    },
-    {
-      "skill": "qubrics-management",
-      "skillDigest": "ec55108500cd59654717c8d8102088d495e8b923525e8b391e76650a66b00103",
-      "contractDigest": "b66478a9d3191242b95f0c7a0213011a515240a12498b9c063dfd6f42fb3977f",
-      "record": "evidence/skill-compatibility/reviews/calendar-free-20261120/qubrics-management.json",
-      "sha256": "0b499477e02635897e7c1ab44d2b4403846323ecf7e7d8178abcf9e3a4c67155"
-    },
-    {
-      "skill": "qubrics-mcp-setup",
-      "skillDigest": "142124617f232ee46fb422276772e338af8c98032132c3a2ded8c71cbfca96f4",
-      "contractDigest": "bab95d30966d57a842304b42f4933326cbb28995dfd120ec47ade64c8809acdb",
-      "record": "evidence/skill-compatibility/reviews/calendar-free-20261120/qubrics-mcp-setup.json",
-      "sha256": "b7f24da9c5fd730aaf9793d76c5554884164e723e28a887aad04e3adfb51d8b3"
-    },
-    {
-      "skill": "qubrics-token-efficient-usage",
-      "skillDigest": "7c4d1d3ac670ed25ba71248e12b5e77cdd6ab15c6aab6ed747f0bbc9071a6eeb",
-      "contractDigest": "bbf088b7af87f6b0cd57cb944879c24de61195169230ecaabd5626fa0c0ca935",
-      "record": "evidence/skill-compatibility/reviews/calendar-free-20261120/qubrics-token-efficient-usage.json",
-      "sha256": "941cc81f9dbabb5216eacc690e3494db29239cf11f228fec17ff6e55fa7a184d"
     },
     {
       "skill": "sendmux-management",
@@ -5157,11 +4849,25 @@
       "contractDigest": "7e22ec46938c9604653d5e8bcb42a2cf1623e8cd8fa2f76cba55c570f1f34730",
       "record": "evidence/skill-compatibility/reviews/sdk-435-20261209/qubrics-token-efficient-usage.json",
       "sha256": "e39c0bbadc70df39ee96845b1c451930e942e60ad1ac23e6cf557ca2adf9ffcd"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "9295e8e20f36141cf6c6a2121ad68cbab32496a935fadb9040e0c649f145261b",
+      "contractDigest": "136433b3a7f698d87db3e05ae0f552b81e3ad5d7bb2a86ad0f475dcc7bae6980",
+      "record": "evidence/skill-compatibility/reviews/cli-210-1165-20261210/qubrics-cli.json",
+      "sha256": "88dda01235f0cf432075ca4dd1ab6daf3b4c336e52ad76d11dac9f27332a77c1"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "0d2d5633958af09fff95e4e8f7d4ba3cba1b9a88df72b662115871424564be04",
+      "contractDigest": "7f63b021d15e4edd77a4e78aa016d0e53c31fc997e5286bd201c1e08fb6637fe",
+      "record": "evidence/skill-compatibility/reviews/cli-210-1165-20261210/qubrics-mailbox-agent.json",
+      "sha256": "b0db377fbb3894d09c3752cda7ea19becd3c895f0ee91808445bb75c7252ca9c"
     }
   ],
   "releaseInputs": {
     "publishedRevision": "9d8059b10111943ce08860217a27222f43507686",
-    "sdkRevision": "d481266dd8f4c3f3791c4627a05c49d8eee53374",
+    "sdkRevision": "a548eb230d2f94f636a3c7c8ab57dacef134488b",
     "app": {
       "revision": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
       "openapi": "evidence/skill-compatibility/contracts/calendar-api-20261111/app-openapi.json",

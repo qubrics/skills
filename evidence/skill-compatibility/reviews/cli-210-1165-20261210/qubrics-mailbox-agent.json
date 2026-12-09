@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mailbox-agent",
+  "skillDigest": "0d2d5633958af09fff95e4e8f7d4ba3cba1b9a88df72b662115871424564be04",
+  "contractDigest": "7f63b021d15e4edd77a4e78aa016d0e53c31fc997e5286bd201c1e08fb6637fe",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session calendar-removal-1165 (10 Dec 2026)",
+  "rationale": "Only evals/trigger-evals.json changed: three negative trigger cases for scheduling commands that CLI 2.1.0 no longer ships were removed. SKILL.md and references are unchanged and the contract digest equals the one reviewed in sdk-436-20261209.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mailbox-agent/evals/trigger-evals.json",
+      "sha256": "d15a1f8a6c64886fabfb9b81952c04a966590a458d4dc9f25cde102d0ddcc4cc"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/cli-210-1165-20261210/source-review.md",
+      "sha256": "a8e6495c35d0aac8cd485647eb81a87bdad182a4e23487a142a246d7daee9417"
+    }
+  ]
+}
