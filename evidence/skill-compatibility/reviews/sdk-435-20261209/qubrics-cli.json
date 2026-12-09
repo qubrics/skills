@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-cli",
+  "skillDigest": "0ebe390e7cccdb0291c739124a58d120623dd70c54f0662f42931a073a2844bb",
+  "contractDigest": "136433b3a7f698d87db3e05ae0f552b81e3ad5d7bb2a86ad0f475dcc7bae6980",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "3ce32835bee5382de44668aebc3fba1b5b856eb3"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1372-opus, confirmed by qubrics-pricing-cutover-1364 (9 Dec 2026)",
+  "rationale": "The SDK adds six Gateway CLI operations and registers the Gateway client in the CLI runner. Existing commands are unchanged. This skill scopes its guidance to Sending, Mailbox and Management (SKILL.md:181), and qubrics-gateway covers Gateway helpers, so its instructions still apply.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-cli/SKILL.md",
+      "sha256": "61184c673ac72af711af1100370eaa9a2f45ff83263492bef042ee1f0d08580d"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-435-20261209/source-review.md",
+      "sha256": "eb160117d02b0480dcc2c58ed979070f45e1bb44f39df3e2b4f4366954f89996"
+    }
+  ]
+}

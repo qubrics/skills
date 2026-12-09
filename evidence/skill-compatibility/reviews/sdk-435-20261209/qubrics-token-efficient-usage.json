@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-token-efficient-usage",
+  "skillDigest": "7c4d1d3ac670ed25ba71248e12b5e77cdd6ab15c6aab6ed747f0bbc9071a6eeb",
+  "contractDigest": "7e22ec46938c9604653d5e8bcb42a2cf1623e8cd8fa2f76cba55c570f1f34730",
+  "sourceRevisions": {
+    "app": "06a1d50eeb483e8a4c6aeb8da64832c5d3dc5a7e",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "3ce32835bee5382de44668aebc3fba1b5b856eb3"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1372-opus, confirmed by qubrics-pricing-cutover-1364 (9 Dec 2026)",
+  "rationale": "The SDK adds Gateway CLI operations and stops one same-key retry of a supplier_rate_limited 429 in the TypeScript retry helper. The skill's guidance to use retry helpers only for safe reads or idempotent writes still holds, and it names no Gateway call, so its instructions still apply.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-token-efficient-usage/SKILL.md",
+      "sha256": "763618dc196f35e58fa1deb165703f3e77cd47eeaf73ea5d036f1e6ff371472f"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-435-20261209/source-review.md",
+      "sha256": "eb160117d02b0480dcc2c58ed979070f45e1bb44f39df3e2b4f4366954f89996"
+    }
+  ]
+}

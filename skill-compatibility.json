@@ -5129,6 +5129,34 @@
       "contractDigest": "337b6a0a30fe614bca79100db0b12173d241489b9284b9370b132aade48032ee",
       "record": "evidence/skill-compatibility/reviews/sdk-436-20261209/qubrics-token-efficient-usage.json",
       "sha256": "caebc8a0461cc7a6c928f96a2d8b8ce2b64e032e70ebd77941217854ece45314"
+    },
+    {
+      "skill": "sendmux-cli",
+      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+      "contractDigest": "d86632df24032de25681fec9f688d95883c96b8ed0e95c1d629dd073bb4dc9be",
+      "record": "evidence/skill-compatibility/reviews/sdk-435-20261209/published-sendmux-cli.json",
+      "sha256": "fc5374f0eade4a47a84769492ea6bbf8341612de93422027cd11f8e1a34b3491"
+    },
+    {
+      "skill": "sendmux-token-efficient-usage",
+      "skillDigest": "ece1d30c9a91b3b24376c0ab41d991741b60f9314064da63b0f74da35104a3cb",
+      "contractDigest": "f5ddf1cba360d23201ef4e5c25d1318e6eeac2a45d2f55075d2a4f74504161b6",
+      "record": "evidence/skill-compatibility/reviews/sdk-435-20261209/published-sendmux-token-efficient-usage.json",
+      "sha256": "be1eb1bc4f5cff7c3867774aea1692335e28db6e780bacf31564414c7337a3c1"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "0ebe390e7cccdb0291c739124a58d120623dd70c54f0662f42931a073a2844bb",
+      "contractDigest": "136433b3a7f698d87db3e05ae0f552b81e3ad5d7bb2a86ad0f475dcc7bae6980",
+      "record": "evidence/skill-compatibility/reviews/sdk-435-20261209/qubrics-cli.json",
+      "sha256": "1b1b27899a3680aa0a31e87b9f7da3637ff9ed53aff0f6fcf51c5d372fdd7e4f"
+    },
+    {
+      "skill": "qubrics-token-efficient-usage",
+      "skillDigest": "7c4d1d3ac670ed25ba71248e12b5e77cdd6ab15c6aab6ed747f0bbc9071a6eeb",
+      "contractDigest": "7e22ec46938c9604653d5e8bcb42a2cf1623e8cd8fa2f76cba55c570f1f34730",
+      "record": "evidence/skill-compatibility/reviews/sdk-435-20261209/qubrics-token-efficient-usage.json",
+      "sha256": "e39c0bbadc70df39ee96845b1c451930e942e60ad1ac23e6cf557ca2adf9ffcd"
     }
   ],
   "releaseInputs": {
