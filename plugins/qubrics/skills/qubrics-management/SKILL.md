@@ -9,7 +9,7 @@ metadata:
 
 # Qubrics management
 
-Use this skill for team administration with an `smx_root_` key or a REST OAuth grant with Management access.
+Use this skill for team administration with an `smx_int_` key (or an older `smx_root_` key) or a REST OAuth grant with Management access.
 
 ## Boundaries
 
@@ -139,9 +139,9 @@ Use CLI `management:update-domain` or SDK `managementUpdateDomain` with `If-Matc
 
 ## Mailboxes and keys
 
-For API-key setup, create mailboxes with a root key and use mailbox keys afterwards for agent mailbox work. A Management OAuth profile needs `mailbox.admin.create` to create a mailbox, but `mailbox.admin.manage` to create or revoke its mailbox keys. Mailbox runtime needs its own approved access.
+For API-key setup, create mailboxes with a team key and use mailbox keys afterwards for agent mailbox work. A Management OAuth profile needs `mailbox.admin.create` to create a mailbox, but `mailbox.admin.manage` to create or revoke its mailbox keys. Mailbox runtime needs its own approved access.
 
-This owner-administered path is separate from self-registration. When explaining self-registration, state that it needs no existing account or API key and saves a durable CLI profile that can read and receive mail without expiry while the registration remains active; full revocation ends that access. Do not create or expose a root key merely to give that agent an inbox.
+This owner-administered path is separate from self-registration. When explaining self-registration, state that it needs no existing account or API key and saves a durable CLI profile that can read and receive mail without expiry while the registration remains active; full revocation ends that access. Do not create or expose a team-wide key merely to give that agent an inbox.
 
 MCP tools:
 

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mcp-setup",
+  "skillDigest": "0237b25acc4740a7ae8c2069d6debb7615ae090147dfc7f5f4ae2b2b29b482b9",
+  "contractDigest": "108668584a7a3a2eafa550d700910d46e5f0dc96823bd0b1bf5369b9f268b70f",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477 (10 Dec 2026)",
+  "rationale": "Only the skill text changed: Management guidance accepts smx_int_ or older smx_root_ keys, which every SDK core and the CLI accept on the Management surface at the reviewed SDK revision. Mailbox and Sending guidance is unchanged. Every command, tool, flag and request shape the skill names still exists.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mcp-setup/SKILL.md",
+      "sha256": "94703cddda4f33cdcb6f3059fbaf6d5b242e1f2acdb15a0c21dae80f89f9d61d"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/api-keys-1477-20261210/source-review.md",
+      "sha256": "d1248aebf22209fb95819e9e2ddf2ec838cd0d7d9c29a2e67220c7096cb1a9df"
+    }
+  ]
+}

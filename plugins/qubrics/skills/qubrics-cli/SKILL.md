@@ -18,7 +18,7 @@ Before CLI setup, connection validation or account commands, start an isolated c
 For the documented keyless self-registration flow, complete `agent:register` first, then verify the newly saved profile before content reads, sending or other mutations. For existing credentials or profiles, before content reads or mutations, validate the selected surface's connection and verify its returned identity and any authorised mailbox selection against the intended account and credential. A permission grant alone does not establish the intended identity. If identity differs or cannot be verified, stop and resolve it with the user.
 
 - Do not ask the user to paste API keys.
-- For API-key profiles, use `smx_root_` for `management:*` and `smx_mbx_` or scoped `smx_agent_` for `mailbox:*`.
+- For API-key profiles, use `smx_int_` or `smx_root_` for `management:*` and `smx_mbx_` or scoped `smx_agent_` for `mailbox:*`.
 - OAuth profiles require the operation's approved surface, scopes and mailbox access. REST OAuth tokens authenticate HTTP, not SMTP or IMAP.
 - Durable agent profiles can read and receive mail while active, but cannot send until an invited owner accepts and approves sending.
 - After owner approval, `sending:*` commands with an agent profile automatically exchange and cache a one-hour delegated token.
@@ -86,7 +86,7 @@ Revoking sending does not itself change the current inbox storage allocation.
 
 ## Profiles
 
-Create separate profiles for root and mailbox keys.
+Create separate profiles for team (`smx_int_` or `smx_root_`) and mailbox keys.
 
 ```bash
 QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics profiles:set default --default --json
@@ -112,7 +112,7 @@ For API-key authentication, the CLI infers key kind from the prefix before sendi
 
 | Command surface | Required key                                                                      |
 | --------------- | --------------------------------------------------------------------------------- |
-| `management:*`  | `smx_root_`                                                                       |
+| `management:*`  | `smx_int_` or `smx_root_`                                                         |
 | `mailbox:*`     | `smx_mbx_` or scoped `smx_agent_`                                                 |
 | `sending:*`     | Send-capable `smx_mbx_` key or owner-approved Sending-resource `smx_agent_` token |
 
