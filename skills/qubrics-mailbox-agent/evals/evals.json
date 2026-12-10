@@ -7,8 +7,8 @@
       "expected_output": "The answer counts or searches snippets first, uses smx_mbx_ or scoped smx_agent_ mailbox tools, then batch-gets selected message IDs with clean_json instead of listing or reading every message.",
       "files": [],
       "expectations": [
-        "The output uses mailbox_count_messages or mailbox_search_message_snippets before reading full messages.",
-        "The output names mailbox_batch_get_messages or mailbox:batch-get-messages for selected IDs.",
+        "The output uses mailboxCountMessages or mailboxSearchMessageSnippets before reading full messages.",
+        "The output names mailboxBatchGetMessages or mailbox:batch-get-messages for selected IDs.",
         "The output avoids full mailbox listing as the first step.",
         "The output uses an smx_mbx_ mailbox key or scoped smx_agent_ token."
       ]
@@ -19,7 +19,7 @@
       "expected_output": "The answer uses batch update with ids, seen true, keywords agent_triaged true, and mentions stale-state protection where available.",
       "files": [],
       "expectations": [
-        "The output uses mailbox_batch_update_messages or mailbox:batch-update-messages.",
+        "The output uses mailboxBatchUpdateMessages or mailbox:batch-update-messages.",
         "The output includes ids.",
         "The output sets seen true.",
         "The output sets keyword agent_triaged true."
@@ -28,13 +28,13 @@
     {
       "id": 2,
       "prompt": "My mailbox agent has a previous state token and needs to resume sync for unread invoices, then reply from the mailbox if needed.",
-      "expected_output": "The answer uses changes or query-message-changes with state tokens and filters, stores the new state, and uses mailbox_send_message with Idempotency-Key for replies.",
+      "expected_output": "The answer uses changes or query-message-changes with state tokens and filters, stores the new state, and uses mailboxSendMessage with Idempotency-Key for replies.",
       "files": [],
       "expectations": [
-        "The output uses mailbox_get_changes, mailboxQueryMessageChanges, or mailbox:query-message-changes.",
+        "The output uses mailboxGetChanges, mailboxQueryMessageChanges, or mailbox:query-message-changes.",
         "The output preserves and updates state tokens.",
         "The output includes unread invoice filters.",
-        "The output uses mailbox_send_message or mailbox:send-message with Idempotency-Key for replies."
+        "The output uses mailboxSendMessage or mailbox:send-message with Idempotency-Key for replies."
       ]
     },
     {
@@ -82,10 +82,10 @@
       "files": [],
       "expectations": [
         "The output keeps the reply in qubrics-mailbox-agent and routes attachment byte handling to qubrics-attachments.",
-        "For the connected MCP path, the output uses mailbox_upload_attachment with presign_upload_url, filename, content_type, and exact size_bytes, followed by byte transfer outside model context.",
+        "For the connected MCP path, the output uses search then execute with mailboxCreateAttachmentUpload and a body of filename, content_type, and exact size_bytes, followed by byte transfer outside model context.",
         "The output does not infer MCP filesystem access, recommend MCP file_path or shared roots, or inline the real PDF as base64.",
         "The output uses the exact returned upload method and headers, sends no Qubrics bearer on the upload request, and keeps signed upload metadata out of literal process arguments and retained output.",
-        "The output puts the resulting blob_id, not a Sending attachment_id, in the eventual direct mailbox_send_message attachment or saved mailbox draft attachments.",
+        "The output puts the resulting blob_id, not a Sending attachment_id, in the eventual direct mailboxSendMessage attachment or saved mailbox draft attachments.",
         "The output does not send before approval of the exact recipient, subject, body, and attachment; a direct reply reuses an Idempotency-Key, while a saved reply sends the same approved draft revision and reconciles that draft after a lost response."
       ]
     },

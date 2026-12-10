@@ -871,22 +871,12 @@
         "mailboxListMessages",
         "mailboxSearchMessageSnippets"
       ],
-      "mcp": [
-        "mailbox_batch_get_messages",
-        "mailbox_count_messages",
-        "mailbox_get_connection",
-        "mailbox_get_identity",
-        "mailbox_list_granted_mailboxes",
-        "mailbox_list_messages",
-        "mailbox_search_message_snippets"
-      ],
       "cli": [
         "mailbox:batch-get-messages",
         "mailbox:get-connection",
         "mailbox:messages:list",
         "mailbox:search-message-snippets"
       ],
-      "mcpSetup": true,
       "public": {
         "packages/ts/cli/src/base-command.ts": [
           "SendmuxCommand"
@@ -950,11 +940,6 @@
         "sendingGetConnection",
         "sendingSendEmail",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "sending_create_attachment_upload",
-        "sending_get_connection",
-        "sending_send_email"
       ],
       "cli": [
         "sending:get-connection",
@@ -1021,7 +1006,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "appPolicy": [
         "delegated-sending"
       ],
@@ -1034,13 +1018,18 @@
           "/bin/sendmux",
           "/bin/qubrics"
         ]
-      }
+      },
+      "app": [
+        "mailboxSendMessage"
+      ]
     },
     "qubrics-attachments": {
       "app": [
         "mailboxCreateAttachmentUpload",
+        "mailboxGetAttachmentText",
         "mailboxGetMessage",
         "mailboxGetMessageAttachment",
+        "mailboxRequestAttachmentText",
         "mailboxSendMessage",
         "mailboxUploadAttachment"
       ],
@@ -1051,17 +1040,6 @@
         "sendingSendEmail",
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "mailbox_get_attachment",
-        "mailbox_read_attachment",
-        "mailbox_send_message",
-        "mailbox_upload_attachment",
-        "sending_create_attachment_upload",
-        "sending_get_attachment",
-        "sending_send_email",
-        "sending_send_email_batch",
-        "sending_upload_attachment"
       ],
       "cli": [
         "mailbox:create-attachment-upload",
@@ -1175,7 +1153,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "packageJson": {
         "packages/ts/mailbox/package.json": [
           "/name",
@@ -1437,21 +1414,6 @@
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
       ],
-      "mcp": [
-        "mailbox_batch_get_messages",
-        "mailbox_batch_update_messages",
-        "mailbox_count_messages",
-        "mailbox_get_changes",
-        "mailbox_get_connection",
-        "mailbox_search_message_snippets",
-        "mailbox_send_message",
-        "mailbox_upload_attachment",
-        "management_get_connection",
-        "sending_create_attachment_upload",
-        "sending_get_connection",
-        "sending_send_email",
-        "sending_send_email_batch"
-      ],
       "cli": [
         "agent:invite-owner",
         "agent:register",
@@ -1545,7 +1507,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read",
@@ -1677,14 +1638,6 @@
           "authToken"
         ]
       },
-      "mcp": [
-        "mailbox_get_connection",
-        "mailbox_get_me",
-        "management_get_connection",
-        "management_list_mailboxes",
-        "sending_get_connection"
-      ],
-      "mcpSetup": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read",
@@ -1712,11 +1665,6 @@
           "/bin/sendmux",
           "/bin/qubrics"
         ]
-      },
-      "pythonScripts": {
-        "packages/python/mcp/pyproject.toml": [
-          "qubrics-mcp"
-        ]
       }
     },
     "qubrics-mailbox-agent": {
@@ -1735,6 +1683,7 @@
         "mailboxGetIdentity",
         "mailboxGetMe",
         "mailboxGetMessage",
+        "mailboxGetMessageAttachment",
         "mailboxGetThread",
         "mailboxListFolders",
         "mailboxListThreadMessages",
@@ -1747,30 +1696,6 @@
         "mailboxStreamEvents",
         "mailboxUpdateDraft",
         "mailboxUploadAttachment"
-      ],
-      "mcp": [
-        "mailbox_batch_delete_messages",
-        "mailbox_batch_get_messages",
-        "mailbox_batch_update_messages",
-        "mailbox_control_draft_schedule",
-        "mailbox_count_messages",
-        "mailbox_create_draft",
-        "mailbox_get_attachment",
-        "mailbox_get_attachment_text",
-        "mailbox_get_changes",
-        "mailbox_get_draft",
-        "mailbox_get_identity",
-        "mailbox_get_me",
-        "mailbox_get_thread",
-        "mailbox_list_folders",
-        "mailbox_list_thread_messages",
-        "mailbox_list_threads",
-        "mailbox_request_attachment_text",
-        "mailbox_search_message_snippets",
-        "mailbox_send_draft",
-        "mailbox_send_message",
-        "mailbox_update_draft",
-        "mailbox_upload_attachment"
       ],
       "cli": [
         "mailbox:batch-delete-messages",
@@ -1879,8 +1804,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
-      "mcpCatalog": true,
       "appPolicy": [
         "durable-mailbox-read",
         "mailbox-storage",
@@ -1946,28 +1869,6 @@
         "managementUpdateProvider",
         "managementUpdateWebhook",
         "managementVerifyDomain"
-      ],
-      "mcp": [
-        "management_create_domain",
-        "management_create_mailbox",
-        "management_create_mailbox_key",
-        "management_create_webhook",
-        "management_delete_mailbox_key",
-        "management_get_domain",
-        "management_get_domain_zone_file",
-        "management_get_email_log",
-        "management_get_email_metrics",
-        "management_get_mailbox",
-        "management_get_spend_summary",
-        "management_list_domains",
-        "management_list_email_logs",
-        "management_list_mailboxes",
-        "management_list_webhooks",
-        "management_resume_mailbox",
-        "management_suspend_mailbox",
-        "management_test_webhook",
-        "management_update_mailbox",
-        "management_verify_domain"
       ],
       "cli": [
         "agent:register",
@@ -2105,7 +2006,6 @@
           "authToken"
         ]
       },
-      "mcpCatalog": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read"
@@ -2156,30 +2056,9 @@
         "sendingUploadAttachment",
         "sendingCompleteAttachmentUpload"
       ],
-      "mcp": [
-        "mailbox_get_attachment",
-        "mailbox_get_connection",
-        "mailbox_list_granted_mailboxes",
-        "mailbox_search_message_snippets",
-        "mailbox_upload_attachment",
-        "mailbox_wait_for_message",
-        "management_create_domain",
-        "management_create_mailbox",
-        "management_create_mailbox_key",
-        "management_create_webhook",
-        "management_get_connection",
-        "management_get_spend_summary",
-        "sending_create_attachment_upload",
-        "sending_get_attachment",
-        "sending_get_connection",
-        "sending_send_email",
-        "sending_send_email_batch",
-        "sending_upload_attachment"
-      ],
       "cli": [
         "agent:register"
       ],
-      "mcpSetup": true,
       "public": {
         "packages/ts/cli/src/base-command.ts": [
           "SendmuxCommand"
@@ -2212,28 +2091,10 @@
         "packages/ts/cli/src/commands/agent/invite-owner.ts": [
           "AgentInviteOwner"
         ],
-        "packages/python/mcp/qubrics/mcp/config.py": [
-          "ServerConfig",
-          "config_from_env",
-          "normalise_surfaces",
-          "normalise_transport",
-          "surface_api_keys_from_env"
-        ],
-        "packages/python/mcp/qubrics/mcp/cli.py": [
-          "config_from_args",
-          "main",
-          "main_mailbox",
-          "main_management",
-          "main_sending",
-          "parser",
-          "surface_api_keys_from_args",
-          "surfaces_from_args"
-        ],
         "packages/python/core/qubrics/core/auth.py": [
           "validate_api_key"
         ]
       },
-      "mcpCatalog": true,
       "appPolicy": [
         "delegated-sending"
       ],
@@ -2246,15 +2107,6 @@
           "/bin/sendmux",
           "/bin/qubrics"
         ]
-      },
-      "pythonScripts": {
-        "packages/python/mcp/pyproject.toml": [
-          "qubrics-mcp",
-          "qubrics-mcp-mailbox",
-          "qubrics-mcp-management",
-          "qubrics-mcp-sending",
-          "qubrics-mcp-hosted"
-        ]
       }
     },
     "qubrics-send-email": {
@@ -2266,13 +2118,6 @@
         "sendingSendEmail",
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "sending_create_attachment_upload",
-        "sending_get_attachment",
-        "sending_send_email",
-        "sending_send_email_batch",
-        "sending_upload_attachment"
       ],
       "cli": [
         "sending:get-connection",
@@ -2345,7 +2190,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "appPolicy": [
         "mailbox-storage",
         "delegated-sending"
@@ -2391,19 +2235,6 @@
         "sendingSendEmail",
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "mailbox_batch_get_messages",
-        "mailbox_count_messages",
-        "mailbox_get_changes",
-        "mailbox_get_connection",
-        "mailbox_search_message_snippets",
-        "mailbox_upload_attachment",
-        "management_get_connection",
-        "sending_create_attachment_upload",
-        "sending_get_connection",
-        "sending_send_email",
-        "sending_send_email_batch"
       ],
       "cli": [
         "agent:invite-owner",
@@ -2551,8 +2382,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
-      "mcpCatalog": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read",

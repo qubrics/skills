@@ -24,11 +24,11 @@
     "should_trigger": false
   },
   {
-    "query": "Our local Qubrics MCP config used `file_path` to attach PDFs. What should we migrate it to now?",
+    "query": "Our old Qubrics MCP config used `file_path` to attach PDFs. What should we migrate it to now?",
     "should_trigger": true
   },
   {
-    "query": "My agent generated a tiny text attachment in memory. Can it send that through Qubrics MCP inline, and where is the size boundary?",
+    "query": "My agent generated a tiny text attachment in memory. Can it pass the bytes inline through Qubrics MCP, or what route should it use?",
     "should_trigger": true
   }
 ]
