@@ -4405,6 +4405,13 @@
       "contractDigest": "f7bdc9b81bfd6a8d9dbce99950e8f4b78943091e2c36827bf483fb76591a86b8",
       "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-token-efficient-usage.json",
       "sha256": "5c839f057d0a242c56303bb773721df656f53f38937ab987614186c96b0bdf2b"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "78309778c66f36d41c356afb4351ce76240560b7bf42c17a2f0d62ab13d268c3",
+      "contractDigest": "a724e7bcf59b25ca71f2bd86cbd7a44af075938a7e9e4e490b02cd0b7044eb91",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-api-key-20261211/qubrics-mcp-setup.json",
+      "sha256": "29c04db5a5caa01693203adfce668c2ce437ea24776b4e71698c76495a859f96"
     }
   ],
   "releaseInputs": {
