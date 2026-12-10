@@ -73,7 +73,7 @@ npx skills update
 - Choose the cheapest correct Qubrics surface for the task: MCP for connected agents, the `qubrics` CLI for terminal one-shots, and SDKs for application flows.
 - Register an agent inbox without an existing account or key by using `qubrics agent:register`; the saved profile keeps durable read access while active, and sending remains owner-gated.
 - Connect an existing account through scoped REST OAuth, validate access without sending email, and manage login, refresh and logout through the CLI.
-- For API-key workflows, use `smx_root_*` for account-level work, send-capable `smx_mbx_*` keys for owner-created workflows, durable agent profiles for self-registered mailbox reads, and one-hour delegated tokens after owner-approved agent sends.
+- For API-key workflows, use `smx_int_*` (or older `smx_root_*`) keys for account-level work, send-capable `smx_mbx_*` keys for owner-created workflows, durable agent profiles for self-registered mailbox reads, and one-hour delegated tokens after owner-approved agent sends.
 - Prefer efficient calls: batch operations, cursor pagination, conditional requests, idempotency keys, counts, snippets, and delta sync where the public surface supports them.
 - Verify results before reporting success.
 
