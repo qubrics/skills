@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mcp-setup",
+  "skillDigest": "f235e723cb0003e86ea51cdb0c36e00523422ef4bfed2561d1b5d191e61b6170",
+  "contractDigest": "a724e7bcf59b25ca71f2bd86cbd7a44af075938a7e9e4e490b02cd0b7044eb91",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "The guide now covers only the hosted server and its two tools, search and execute, with hosted OAuth client config; the retired local package and its tool catalogue are removed. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and CLI, SDK and authentication guidance is unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mcp-setup/SKILL.md",
+      "sha256": "5dc4b70bfc488346d4a850c625c9d89874a24cfcfe787af4ef77a6093824990d"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "27dd2258d6c06f65a4459d51f28489ac4d0da19bc73874e288b468ce06483ba5"
+    }
+  ]
+}

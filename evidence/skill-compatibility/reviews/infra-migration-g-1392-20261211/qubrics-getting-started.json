@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-getting-started",
+  "skillDigest": "e22b74e8360ca1179795502d88c3d2573abc0145fc82431dabbf69014bb92a99",
+  "contractDigest": "791accb7d0cdc49f3c33f1bed515ce631ce4b322c456e4e571e8759518d0b1ce",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "MCP setup points to the hosted server with no package install, first calls run through execute, and REST connection checks default to https://api.qubrics.com/v1. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and CLI, SDK and authentication guidance is unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-getting-started/SKILL.md",
+      "sha256": "8bf271d3cda189f6dd0eeb43fa0a69c827d3cc49cb47c6f7ba1ee091fcd2bfe3"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "27dd2258d6c06f65a4459d51f28489ac4d0da19bc73874e288b468ce06483ba5"
+    }
+  ]
+}

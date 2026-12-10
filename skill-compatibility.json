@@ -4335,6 +4335,76 @@
       "contractDigest": "676aa8132f9c1c1bc7e9023e9fb142b1e3ca6a7504a8e0ec7433ec0a31be1ef9",
       "record": "evidence/skill-compatibility/reviews/api-keys-1477-20261210/qubrics-token-efficient-usage.json",
       "sha256": "8be0a9ebccb8e2ae62a4bd1d9673db98de010f7da51158bbb535d013938ff185"
+    },
+    {
+      "skill": "qubrics-agent-email-inbox",
+      "skillDigest": "fbb452892603ea48dfcbba8a766ec8defb52be380d71aaf00d1683894bfe1287",
+      "contractDigest": "b8630fdcdde0a6c7fa22f4a30ac929e34c5fe289e41e69feec942dd7b0722a3f",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-agent-email-inbox.json",
+      "sha256": "61554d6434cada7df1bddc0d1d37ac8f64c4d406b0e1cf4817073d124a31d92c"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "9a5c7fc8847b02d4c7558d724aaa7bb83714588edac61d9c705ea2c3c8c1fe6c",
+      "contractDigest": "f858895befce3e40a8220fcb0f55c08ba127e85a2d1805f9c10e2b357fd1bbaa",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-attachments.json",
+      "sha256": "df83b8ba4dc3085ff3c81cfd4c5359c1b207a9d36b377d09bf83b8fdaf5788a8"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "a955afce565faaa5b41bc61eacc3229ff06d58195f4905075fc8e978f8cbc353",
+      "contractDigest": "cd092b0ff62bb1e669b259c405e1b9c0719b7d461be1e0968ca28bc254247552",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-email-for-agents.json",
+      "sha256": "031d4cf4d451975a3af5eb0f3f0d8de813fc25492c54658f58c03cba1bc53488"
+    },
+    {
+      "skill": "qubrics-email-for-ai-agents",
+      "skillDigest": "835cf229a8285702a05047a03e7e534fe8a84ca04ef6312b342641f59e92c17d",
+      "contractDigest": "fa4755075ec671deac5725e93e08e669a20184ae7f7d1cca45058e4dc558d081",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-email-for-ai-agents.json",
+      "sha256": "c44768c344692434bd617baaf92af09a4a1fb32b5682bdefb70bda20a2f22fc8"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "e22b74e8360ca1179795502d88c3d2573abc0145fc82431dabbf69014bb92a99",
+      "contractDigest": "791accb7d0cdc49f3c33f1bed515ce631ce4b322c456e4e571e8759518d0b1ce",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-getting-started.json",
+      "sha256": "c5d447adb49e4dded13220e0e454496d6fc9a50fb5100d05148df22dab1243fb"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "f4587b3255783567837a327a702596dbc6e2e2d1c41019d125018815325ad6e9",
+      "contractDigest": "2364534face41be30a195efe3f455c177c50ab1b3ab9f49e674427371ab24724",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-mailbox-agent.json",
+      "sha256": "d8afe73b9fb7db8e8b7a67f44bd4d114ffe76e7e854cf28ee73dc3b2eaf87207"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "72114350a4e795ec1581e289e229f29210b7e794d2e72f714d00441e7b121bec",
+      "contractDigest": "8f0677aef15ee4cc730f4f0fab895a7f6a4e0972e538035b6abad979fc260bd0",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-management.json",
+      "sha256": "fd12acec5e0a53ea05457a546dc715443336a59a2d74c566f28934c7b631d632"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "f235e723cb0003e86ea51cdb0c36e00523422ef4bfed2561d1b5d191e61b6170",
+      "contractDigest": "a724e7bcf59b25ca71f2bd86cbd7a44af075938a7e9e4e490b02cd0b7044eb91",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-mcp-setup.json",
+      "sha256": "a0b46585d33b4588982da40d1c3a5ead57b02ec445a4691775ecc82e52c67db3"
+    },
+    {
+      "skill": "qubrics-send-email",
+      "skillDigest": "c8725b92a7388a8553c226d96ce909bbb0aa81bdebfdad51cf770ab5c52a0b57",
+      "contractDigest": "d61c96793d6812bfcce1743464c5c078bf825465c7411ebb75d132318869e884",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-send-email.json",
+      "sha256": "4a368430f1319db46967b8196682c9c972356926b9b24a5254adb12b5b5c555a"
+    },
+    {
+      "skill": "qubrics-token-efficient-usage",
+      "skillDigest": "49e8521952355833889cdab8e083a7eac6ab8f721980e82e567cbb8a8b38e903",
+      "contractDigest": "f7bdc9b81bfd6a8d9dbce99950e8f4b78943091e2c36827bf483fb76591a86b8",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-token-efficient-usage.json",
+      "sha256": "5c839f057d0a242c56303bb773721df656f53f38937ab987614186c96b0bdf2b"
     }
   ],
   "releaseInputs": {

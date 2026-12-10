@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-send-email",
+  "skillDigest": "c8725b92a7388a8553c226d96ce909bbb0aa81bdebfdad51cf770ab5c52a0b57",
+  "contractDigest": "d61c96793d6812bfcce1743464c5c078bf825465c7411ebb75d132318869e884",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "MCP sends run through search and execute with sendingSendEmail and sendingSendEmailBatch; REST examples use https://api.qubrics.com/v1. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and CLI, SDK and authentication guidance is unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-send-email/SKILL.md",
+      "sha256": "53b70bcd421d8ef0973ebfb6c9253fb28644d1e7bf8ec76eca1063d2fdb368d5"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "27dd2258d6c06f65a4459d51f28489ac4d0da19bc73874e288b468ce06483ba5"
+    }
+  ]
+}
