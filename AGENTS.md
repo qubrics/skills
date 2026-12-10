@@ -32,7 +32,7 @@ Canonical GitHub repo: `qubrics/skills`, with `main` as the default branch. Keep
 
 Do not publish a new release, register/update skills.sh metadata, or publish docs without explicit approval.
 
-Skill content changes merged to `main` are not complete until a new public GitHub release is created and verified. Bump `openclaw.skills.json` to the next SemVer version, tag/release that exact version, verify `gh release view`, and verify the relevant publishing/sync workflows before reporting the skill work complete.
+Skill content changes merged to `main` are not complete until a new public GitHub release is created and verified. Bump `openclaw.skills.json` to the next SemVer version, tag/release that exact version, verify `gh release view` lists the `acceptance.json` asset (attached by `release-receipt.yml`; SDK release checks download it), and verify the relevant publishing/sync workflows before reporting the skill work complete.
 
 For multiline GitHub release notes, use `gh release ... --notes-file -` or a real notes file; never pass escaped `\n` strings. Verify the saved body has real Markdown line breaks before reporting success.
 

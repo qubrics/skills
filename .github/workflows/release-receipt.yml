@@ -1,0 +1,49 @@
+name: Release receipt
+
+# SDK release checks download acceptance.json from the latest release.
+# The receipt is the skill-drift artifact of the release commit's ClawHub push run.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach acceptance.json to"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  attach:
+    name: Attach acceptance.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Attach the release commit's acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          sha="$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)"
+          run_id=""
+          for _ in $(seq 20); do
+            run_id="$(gh run list --workflow openclaw-clawhub.yml --event push --commit "$sha" --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+            [ -n "$run_id" ] && break
+            sleep 30
+          done
+          if [ -z "$run_id" ]; then
+            echo "No OpenClaw ClawHub push run for $TAG ($sha); a release commit must bump openclaw.skills.json." >&2
+            exit 1
+          fi
+          gh run watch "$run_id" --interval 30 > /dev/null || true
+          dir="$(mktemp -d "${RUNNER_TEMP:?}/receipt.XXXXXX")"
+          gh run download "$run_id" --name "skill-acceptance-$sha" --dir "$dir"
+          jq -e --arg sha "$sha" '.accepted == true and .skills.proposed.revision == $sha' "$dir/acceptance.json" > /dev/null \
+            || { echo "acceptance.json for $sha is not an accepted receipt of the release commit." >&2; exit 1; }
+          gh release upload "$TAG" "$dir/acceptance.json" --clobber
