@@ -4506,6 +4506,20 @@
       "contractDigest": "676aa8132f9c1c1bc7e9023e9fb142b1e3ca6a7504a8e0ec7433ec0a31be1ef9",
       "record": "evidence/skill-compatibility/reviews/api-keys-1477-20261210/qubrics-token-efficient-usage.json",
       "sha256": "8be0a9ebccb8e2ae62a4bd1d9673db98de010f7da51158bbb535d013938ff185"
+    },
+    {
+      "skill": "sendmux-cli",
+      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+      "contractDigest": "a246835fdcd29f3bc8ec64687e849f03c3360691b7fbd4733b30a40b12801d8b",
+      "record": "evidence/skill-compatibility/reviews/sdk-1364-20261211/published-sendmux-cli.json",
+      "sha256": "e2b80a3d19aa817ad6044873b4d3f75d79565c7ee9f3d001ad25a53c0a47451e"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "896afcb521099d5c1e9af431df8130b94653698b0550630b1370e6a2855f826f",
+      "contractDigest": "d87d3afad58b0e985bd121eef76357e0a6fcd4d05cc32e089500c8cbab721c37",
+      "record": "evidence/skill-compatibility/reviews/sdk-1364-20261211/qubrics-cli.json",
+      "sha256": "658187bf43d7ce4e9d4998a2c986bff5bef8e1fd45790b4d97a33bd3932bd42c"
     }
   ],
   "releaseInputs": {
