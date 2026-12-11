@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mcp-setup",
+  "skillDigest": "4a1a74e822d6c2f012e56020dee0899f97f4e4ed2d558b836f94e7dc23eac983",
+  "contractDigest": "a724e7bcf59b25ca71f2bd86cbd7a44af075938a7e9e4e490b02cd0b7044eb91",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "The guide covers only the hosted server and its two tools, search and execute; it prefers OAuth and teaches a Qubrics API key as an Authorization: Bearer header read from the client secret or environment config for clients without remote MCP OAuth. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and the hosted MCP tools and sign-in options follow qubrics/qubrics#1390, qubrics/qubrics#1392 and spec A57 (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mcp-setup/SKILL.md",
+      "sha256": "89cf8ba8f6bb6b7bbfea471ab288569ce862a88ac5013a954a2db2910cd4581e"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "8f52bb4a5d6e02ec3b49c4cc1e7edb7e5dc9cb8c404231b52bfd2d80704a07f9"
+    }
+  ]
+}

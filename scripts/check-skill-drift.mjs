@@ -79,37 +79,48 @@ const requiredMailboxPaths = [
   ["get", "/mailbox/folders/query-changes"],
 ];
 
-const requiredMcpTools = [
-  "mailbox_count_messages",
-  "mailbox_search_message_snippets",
-  "mailbox_batch_get_messages",
-  "mailbox_get_changes",
-  "mailbox_send_message",
-  "mailbox_get_attachment",
-  "mailbox_read_attachment",
-  "mailbox_upload_attachment",
-  "mailbox_wait_for_message",
-  "management_create_domain",
-  "management_create_mailbox",
-  "management_create_mailbox_key",
-  "management_get_spend_summary",
-  "management_create_webhook",
-  "sending_create_attachment_upload",
-  "sending_get_attachment",
-  "sending_send_email",
-  "sending_send_email_batch",
+/* Hosted MCP offers exactly two tools, search and execute (qubrics/qubrics#1392, spec A57). */
+const hostedMcpSetupGuidance = [
+  ["hosted resource", /https:\/\/mcp\.qubrics\.com\/mcp/],
+  ["exactly two tools", /exactly two tools/i],
+  ["search tool", /`search`/],
+  ["execute tool", /`execute`/],
+  ["search query input", /`query`/],
+  ["search detail input", /`detail`/],
+  ["execute endpoint_id input", /`endpoint_id`/],
+  ["execute params input", /`params`/],
+];
+// Retired per-operation MCP tool names (local and qubrics_-prefixed hosted forms), the retired
+// local MCP package and its per-surface settings.
+const retiredMcpTools = [
+  "mailbox_batch_delete_messages", "mailbox_batch_get_messages", "mailbox_batch_update_messages",
+  "mailbox_control_draft_schedule", "mailbox_count_messages", "mailbox_create_draft",
+  "mailbox_delete_draft", "mailbox_get_attachment", "mailbox_get_attachment_text",
+  "mailbox_get_changes", "mailbox_get_connection", "mailbox_get_draft", "mailbox_get_identity",
+  "mailbox_get_me", "mailbox_get_message", "mailbox_get_sender_choices", "mailbox_get_session",
+  "mailbox_get_thread", "mailbox_list_body", "mailbox_list_content", "mailbox_list_drafts",
+  "mailbox_list_folders", "mailbox_list_granted_mailboxes", "mailbox_list_identities",
+  "mailbox_list_messages", "mailbox_list_thread_messages", "mailbox_list_threads",
+  "mailbox_read_attachment", "mailbox_request_attachment_text", "mailbox_search_message_snippets",
+  "mailbox_send_draft", "mailbox_send_message", "mailbox_update_draft", "mailbox_update_identity",
+  "mailbox_upload_attachment", "mailbox_wait_for_message", "management_check_mailbox_availability",
+  "management_create_domain", "management_create_mailbox", "management_create_mailbox_key",
+  "management_create_webhook", "management_delete_mailbox_key", "management_get_connection",
+  "management_get_domain", "management_get_domain_zone_file", "management_get_email_log",
+  "management_get_email_metrics", "management_get_mailbox", "management_get_mailbox_cost_usage",
+  "management_get_spend_summary", "management_list_domains", "management_list_email_logs",
+  "management_list_mailboxes", "management_list_webhooks", "management_resume_mailbox",
+  "management_suspend_mailbox", "management_test_webhook", "management_update_mailbox",
+  "management_verify_domain", "sending_create_attachment_upload", "sending_get_attachment",
+  "sending_get_connection", "sending_send_email", "sending_send_email_batch",
   "sending_upload_attachment",
 ];
-
-const requiredMcpEnv = [
-  "SENDMUX_API_KEY",
-  "SENDMUX_MCP_SURFACES",
-  "SENDMUX_MCP_TRANSPORT",
-  "SENDMUX_MCP_HTTP_BEARER_TOKEN",
-];
+const retiredMcpToolName = new RegExp(`\\b(?:qubrics_)?(?:${retiredMcpTools.join("|")})\\b`, "g");
+const retiredMcpPackage = /\b(?:qubrics|sendmux)-mcp(?:-(?:mailbox|management|sending|hosted))?(?![\w-])|\b(?:QUBRICS|SENDMUX)_(?:MCP_[A-Z_]+|(?:MAILBOX|MANAGEMENT|SENDING)_API_KEY)\b/g;
+// An operation id written as code or as an execute endpoint_id; both equal a public OpenAPI operationId.
+const operationIdToken = /(?:`|"endpoint_id":\s*")((?:mailbox|management|sending)[A-Z][A-Za-z]+)(?=[`"])/g;
 
 const allowedSkillOnlyEnv = new Set(["QUBRICS_ROOT_KEY", "QUBRICS_MBX_KEY", "SENDMUX_ROOT_KEY", "SENDMUX_MBX_KEY"]);
-const allowedUnderscoreIdentifiers = new Set(["mailbox_id"]);
 
 const tsPackages = {
   "packages/ts/sdk/package.json": ["@sendmux/sdk", "@qubrics/sdk"],
@@ -131,7 +142,6 @@ const pythonPackages = {
   "packages/python/sending/pyproject.toml": ["sendmux-sending", "qubrics-sending"],
   "packages/python/mailbox/pyproject.toml": ["sendmux-mailbox", "qubrics-mailbox"],
   "packages/python/management/pyproject.toml": ["sendmux-management", "qubrics-management"],
-  "packages/python/mcp/pyproject.toml": ["sendmux-mcp", "qubrics-mcp"],
 };
 
 const rubyPackages = Object.fromEntries(
@@ -160,26 +170,21 @@ const requiredCorpusTokens = [
   ["Sending TS package", /@qubrics\/sending/],
   ["Mailbox TS package", /@qubrics\/mailbox/],
   ["Management TS package", /@qubrics\/management/],
-  ["MCP package", /qubrics-mcp/],
-  ["mailbox MCP server", /qubrics-mcp-mailbox/],
-  ["management MCP server", /qubrics-mcp-management/],
-  ["sending MCP server", /qubrics-mcp-sending/],
-  ["MCP HTTP bearer token env", /SENDMUX_MCP_HTTP_BEARER_TOKEN/],
-  ["batch send MCP tool", /sending_send_email_batch/],
-  ["mailbox count MCP tool", /mailbox_count_messages/],
-  ["mailbox snippets MCP tool", /mailbox_search_message_snippets/],
-  ["mailbox batch-get MCP tool", /mailbox_batch_get_messages/],
-  ["mailbox changes MCP tool", /mailbox_get_changes/],
+  ["hosted MCP server", /https:\/\/mcp\.qubrics\.com\/mcp/],
+  ["MCP search tool", /`search`/],
+  ["MCP execute tool", /`execute`/],
+  ["execute endpoint_id", /endpoint_id/],
+  ["API host", /https:\/\/api\.qubrics\.com\/v1\//],
+  ["batch send operation", /sendingSendEmailBatch/],
+  ["mailbox count operation", /mailboxCountMessages/],
+  ["mailbox snippets operation", /mailboxSearchMessageSnippets/],
+  ["mailbox batch-get operation", /mailboxBatchGetMessages/],
+  ["mailbox changes operation", /mailboxGetChanges/],
   ["attachment skill", /qubrics-attachments/],
-  ["mailbox upload attachment MCP tool", /mailbox_upload_attachment/],
-  ["mailbox attachment metadata MCP tool", /mailbox_get_attachment/],
-  ["mailbox read attachment MCP tool", /mailbox_read_attachment/],
-  ["management create domain MCP tool", /management_create_domain/],
-  ["management create mailbox MCP tool", /management_create_mailbox/],
-  ["management create mailbox key MCP tool", /management_create_mailbox_key/],
-  ["sending upload attachment MCP tool", /sending_upload_attachment/],
-  ["sending create attachment upload MCP tool", /sending_create_attachment_upload/],
-  ["sending get attachment MCP tool", /sending_get_attachment/],
+  ["mailbox upload intent operation", /mailboxCreateAttachmentUpload/],
+  ["management create domain operation", /managementCreateDomain/],
+  ["management create mailbox key operation", /managementCreateMailboxKey/],
+  ["sending upload intent operation", /sendingCreateAttachmentUpload/],
   ["sending attachment upload endpoint", /\/emails\/attachments/],
   ["sending delegated upload endpoint", /\/emails\/attachment-uploads/],
 ];
@@ -202,14 +207,6 @@ const forbiddenAgentOnboardingPatterns = [
 ];
 
 const failures = [];
-const mcpRoot = readMcpRoot();
-
-function readMcpRoot() {
-  const name = tomlProjectName(fullPath(sdkRoot, "packages/python/mcp/pyproject.toml"));
-  if (name === "sendmux-mcp") return "packages/python/mcp/sendmux_mcp";
-  if (name === "qubrics-mcp") return "packages/python/mcp/qubrics/mcp";
-  throw new Error(`Unsupported MCP project.name: ${name}`);
-}
 
 function fail(message) {
   failures.push(message);
@@ -243,147 +240,8 @@ function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
 function isPositiveInteger(value) {
   return Number.isInteger(value) && value > 0;
-}
-
-function readMcpContractFacts() {
-  const initialFailureCount = failures.length;
-  const contractPath = fullPath(
-    sdkRoot,
-    `${mcpRoot}/mcp-contract.json`,
-  );
-  const contract = readJson(contractPath);
-  if (!isObject(contract)) {
-    fail("MCP contract is missing or unusable");
-    return null;
-  }
-
-  const requiredObjects = [
-    ["package", contract.package],
-    ["hosted", contract.hosted],
-    ["tools", contract.tools],
-    ["uploads", contract.uploads],
-    ["uploads.mailbox", contract.uploads?.mailbox],
-    ["uploads.sending", contract.uploads?.sending],
-  ];
-  for (const [field, value] of requiredObjects) {
-    if (!isObject(value)) {
-      fail(`MCP contract ${field} is missing or unusable`);
-    }
-  }
-
-  const facts = {
-    packageIdentity: contract.package?.identity,
-    packageVersion: contract.package?.version,
-    protocols: contract.protocols,
-    hostedResource: contract.hosted?.resource,
-    hostedTransports: contract.hosted?.transports,
-    toolsBySurface: contract.tools?.by_surface,
-    uploads: contract.uploads,
-  };
-
-  const requiredStrings = [
-    ["package.identity", facts.packageIdentity],
-    ["package.version", facts.packageVersion],
-    ["hosted.resource", facts.hostedResource],
-    ["uploads.mailbox.inline_property", facts.uploads?.mailbox?.inline_property],
-    ["uploads.mailbox.tool", facts.uploads?.mailbox?.tool],
-    ["uploads.sending.inline_property", facts.uploads?.sending?.inline_property],
-    ["uploads.sending.limit_authority", facts.uploads?.sending?.limit_authority],
-    ["uploads.sending.presigned_tool", facts.uploads?.sending?.presigned_tool],
-    ["uploads.sending.tool", facts.uploads?.sending?.tool],
-  ];
-  for (const [field, value] of requiredStrings) {
-    if (!isNonEmptyString(value)) {
-      fail(`MCP contract ${field} is missing or unusable`);
-    }
-  }
-  if (
-    isNonEmptyString(facts.packageVersion) &&
-    !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(
-      facts.packageVersion,
-    )
-  ) {
-    fail("MCP contract package.version is missing or unusable");
-  }
-
-  const requiredStringArrays = [
-    ["protocols", facts.protocols],
-    ["hosted.transports", facts.hostedTransports],
-    ["uploads.mailbox.modes", facts.uploads?.mailbox?.modes],
-  ];
-  for (const [field, value] of requiredStringArrays) {
-    if (
-      !Array.isArray(value) ||
-      value.length === 0 ||
-      value.some((item) => !isNonEmptyString(item))
-    ) {
-      fail(`MCP contract ${field} is missing or unusable`);
-    }
-  }
-
-  const requiredPositiveIntegers = [
-    ["uploads.inline_decoded_max_bytes", facts.uploads?.inline_decoded_max_bytes],
-    ["uploads.mailbox.presigned_max_bytes", facts.uploads?.mailbox?.presigned_max_bytes],
-    ["uploads.mailbox.request_schema_max_bytes", facts.uploads?.mailbox?.request_schema_max_bytes],
-  ];
-  for (const [field, value] of requiredPositiveIntegers) {
-    if (!isPositiveInteger(value)) {
-      fail(`MCP contract ${field} is missing or unusable`);
-    }
-  }
-  if (
-    facts.uploads?.sending?.request_schema_max_bytes !== null &&
-    !isPositiveInteger(facts.uploads?.sending?.request_schema_max_bytes)
-  ) {
-    fail(
-      "MCP contract uploads.sending.request_schema_max_bytes is missing or unusable",
-    );
-  }
-
-  if (!isObject(facts.toolsBySurface)) {
-    fail("MCP contract tools.by_surface is missing or unusable");
-  } else {
-    const requiredSurfaces = ["mailbox", "management", "sending"];
-    const extraSurfaces = Object.keys(facts.toolsBySurface).filter(
-      (surface) => !requiredSurfaces.includes(surface),
-    );
-    if (extraSurfaces.length > 0) {
-      fail(
-        `MCP contract tools.by_surface has unexpected surface ${extraSurfaces.join(", ")}`,
-      );
-    }
-    for (const surface of requiredSurfaces) {
-      const tools = facts.toolsBySurface[surface];
-      if (!Array.isArray(tools) || tools.length === 0) {
-        fail(`MCP contract tools.by_surface.${surface} is missing or unusable`);
-        continue;
-      }
-      for (const [index, tool] of tools.entries()) {
-        if (
-          !isObject(tool) ||
-          !isNonEmptyString(tool.name) ||
-          !isNonEmptyString(tool.title) ||
-          !isNonEmptyString(tool.description) ||
-          !isObject(tool.annotations) ||
-          !isObject(tool.input_schema) ||
-          !Object.hasOwn(tool, "output_schema") ||
-          (tool.output_schema !== null && !isObject(tool.output_schema))
-        ) {
-          fail(
-            `MCP contract tools.by_surface.${surface}[${index}] is incomplete or unusable`,
-          );
-        }
-      }
-    }
-  }
-
-  return failures.length === initialFailureCount ? facts : null;
 }
 
 function escapeRegExp(value) {
@@ -419,281 +277,6 @@ function containsInOrder(text, values) {
     offset = matcher.lastIndex;
   }
   return true;
-}
-
-function sameOrderedValues(actual, expected) {
-  return (
-    Array.isArray(actual) &&
-    Array.isArray(expected) &&
-    actual.length === expected.length &&
-    actual.every((value, index) => value === expected[index])
-  );
-}
-
-function formattedInteger(value) {
-  return new Intl.NumberFormat("en-US").format(value);
-}
-
-function assertMcpContractPublishing(facts) {
-  if (!facts) return;
-
-  const setupText = readText(
-    fullPath(skillsRoot, "skills/qubrics-mcp-setup/SKILL.md"),
-  );
-  const setupEvalsPath = fullPath(
-    skillsRoot,
-    "skills/qubrics-mcp-setup/evals/evals.json",
-  );
-  const setupEvals = readJson(setupEvalsPath);
-  const evalList = Array.isArray(setupEvals) ? setupEvals : setupEvals?.evals;
-  const compatibilityEval = Array.isArray(evalList)
-    ? evalList.find((entry) => entry?.id === 7)
-    : null;
-  const compatibilityExpected = compatibilityEval?.expected_output || "";
-  const compatibilityExpectations = Array.isArray(compatibilityEval?.expectations)
-    ? compatibilityEval.expectations.join("\n")
-    : "";
-  const installLine = setupText
-    .split("\n")
-    .find((line) => line.startsWith("This guide targets ")) || "";
-
-  const packageValues = [facts.packageIdentity, facts.packageVersion];
-  const packageGuidanceValid =
-    containsInOrder(installLine, packageValues) &&
-    /^This guide targets the released\b/i.test(installLine) &&
-    containsInOrder(compatibilityExpected, packageValues) &&
-    /\bdistinguishes the released\b/i.test(compatibilityExpected) &&
-    containsInOrder(compatibilityExpectations, packageValues) &&
-    /\bdistinguishes the released\b/i.test(compatibilityExpectations);
-  if (!packageGuidanceValid) {
-    fail("MCP package identity/version guidance drift");
-  }
-
-  const publishedProtocolLists = [
-    installLine,
-    compatibilityExpected,
-    compatibilityExpectations,
-  ].map((text) => text.match(/\b\d{4}-\d{2}-\d{2}\b/g) || []);
-  if (
-    publishedProtocolLists.some(
-      (protocols) => !sameOrderedValues(protocols, facts.protocols),
-    )
-  ) {
-    fail("MCP protocol guidance drift");
-  }
-
-  const counts = Object.fromEntries(
-    ["mailbox", "management", "sending"].map((surface) => [
-      surface,
-      facts.toolsBySurface?.[surface]?.length,
-    ]),
-  );
-  const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-  const catalogueLine = setupText.split("\n").find((line) => line.startsWith("Its catalogue contains ")) || "";
-  const countValues = [
-    total,
-    counts.mailbox,
-    counts.management,
-    counts.sending,
-  ];
-  const tableHasCounts = [
-    ["Mailbox", counts.mailbox],
-    ["Management", counts.management],
-    ["Sending", counts.sending],
-  ].every(([surface, count]) =>
-    new RegExp(`^\\|\\s*${surface}\\s*\\|[^\\n]*\\|\\s*${count}\\s*\\|`, "m").test(
-      setupText,
-    ),
-  );
-  if (
-    !containsInOrder(catalogueLine, countValues) ||
-    !tableHasCounts ||
-    !containsInOrder(compatibilityExpected, countValues) ||
-    !containsInOrder(compatibilityExpectations, countValues) ||
-    !/grant-visible|visible tools/i.test(
-      `${setupText}\n${compatibilityExpected}\n${compatibilityExpectations}`,
-    ) ||
-    !/not[^\n]*certified/i.test(
-      `${setupText}\n${compatibilityExpected}\n${compatibilityExpectations}`,
-    )
-  ) {
-    fail("MCP tool catalogue count guidance drift");
-  }
-
-  if (!setupText.includes(facts.hostedResource)) {
-    fail("MCP hosted resource guidance drift");
-  }
-  const transportNames = (facts.hostedTransports || []).map((transport) =>
-    transport === "streamable-http" ? "Streamable HTTP" : transport,
-  );
-  if (!transportNames.every((transport) => installLine.includes(transport))) {
-    fail("MCP hosted transport guidance drift");
-  }
-
-  const attachmentTexts = [
-    "qubrics-mcp-setup",
-    "qubrics-attachments",
-    "qubrics-mailbox-agent",
-    "qubrics-send-email",
-    "qubrics-token-efficient-usage",
-  ].map((skillName) =>
-    readText(fullPath(skillsRoot, `skills/${skillName}/SKILL.md`)),
-  );
-  const attachmentCorpus = attachmentTexts.join("\n");
-  const inlineMaximum = formattedInteger(facts.uploads?.inline_decoded_max_bytes);
-  if (
-    !attachmentTexts
-      .filter((_, index) => index !== 2)
-      .every((text) => text.includes(inlineMaximum) && /decoded/i.test(text))
-  ) {
-    fail("MCP inline decoded bound guidance drift");
-  }
-
-  const mailboxModeLines = attachmentCorpus
-    .split("\n")
-    .filter(
-      (line) =>
-        line.includes("mailbox_upload_attachment") ||
-        /MCP inline `?[a-z][a-z0-9_]*_base64/i.test(line),
-    );
-  const publishedMailboxModes = [
-    ...new Set(
-      mailboxModeLines.flatMap((line) =>
-        line.match(/\b[a-z][a-z0-9_]*(?:_base64|_upload_url)\b/g) || [],
-      ),
-    ),
-  ];
-  const contractMailboxModes = Array.isArray(facts.uploads?.mailbox?.modes)
-    ? facts.uploads.mailbox.modes
-    : [];
-  if (
-    publishedMailboxModes.length !== contractMailboxModes.length ||
-    contractMailboxModes.some((mode) => !publishedMailboxModes.includes(mode))
-  ) {
-    fail("MCP Mailbox upload modes guidance drift");
-  }
-
-  const mailboxPresignedMaximum = formattedInteger(
-    facts.uploads?.mailbox?.presigned_max_bytes,
-  );
-  if (
-    ![attachmentTexts[0], attachmentTexts[1], attachmentTexts[2], attachmentTexts[4]].every(
-      (text) => text.includes(mailboxPresignedMaximum),
-    )
-  ) {
-    fail("MCP Mailbox presigned maximum guidance drift");
-  }
-  const mailboxRequestMaximum = formattedInteger(
-    facts.uploads?.mailbox?.request_schema_max_bytes,
-  );
-  if (!attachmentCorpus.includes(mailboxRequestMaximum)) {
-    fail("MCP Mailbox request-schema maximum guidance drift");
-  }
-
-  const sendingAuthorityPublishingGuidance = [
-    ["qubrics-mcp-setup", attachmentTexts[0]],
-    ["qubrics-attachments", attachmentTexts[1]],
-    ["qubrics-send-email", attachmentTexts[3]],
-    ["qubrics-token-efficient-usage", attachmentTexts[4]],
-  ];
-  const sendingGuidance = sendingAuthorityPublishingGuidance
-    .map(([, text]) => text)
-    .join("\n");
-  const sendingLimitAuthority = String(
-    facts.uploads?.sending?.limit_authority,
-  );
-  const sendingAuthorityMatch = sendingLimitAuthority.match(
-    /^upload intent response ([A-Za-z0-9_]+)$/,
-  );
-  if (!sendingAuthorityMatch) {
-    fail("MCP Sending limit authority guidance drift");
-  } else {
-    const authorityField = escapeRegExp(sendingAuthorityMatch[1]);
-    const presignedTool = escapeRegExp(facts.uploads.sending.presigned_tool);
-    const authorityPattern = new RegExp(
-      `(?:upload intent(?:'s)?|${presignedTool})[^\\n.]*\\breturned\\s+\`${authorityField}\``,
-      "i",
-    );
-    const contradictoryAuthorityPattern = new RegExp(
-      `(?:upload intent(?:'s)?|${presignedTool})[^\\n.]*\\brequest(?:ed)?\\s+\`${authorityField}\``,
-      "i",
-    );
-    for (const [skillName, text] of sendingAuthorityPublishingGuidance) {
-      if (
-        !authorityPattern.test(text) ||
-        contradictoryAuthorityPattern.test(text)
-      ) {
-        fail(`MCP Sending limit authority guidance drift in ${skillName}`);
-      }
-    }
-  }
-  const sendingRequestMaximum = facts.uploads?.sending?.request_schema_max_bytes;
-  if (
-    sendingRequestMaximum === null
-      ? !/no universal MCP Sending presign limit/i.test(sendingGuidance)
-      : !sendingGuidance.includes(formattedInteger(sendingRequestMaximum))
-  ) {
-    fail("MCP Sending request-schema maximum guidance drift");
-  }
-}
-
-function assertMcpFilePathGuidance(facts) {
-  if (!facts?.toolsBySurface) return;
-
-  const guidance = [
-    [
-      "qubrics-attachments",
-      /MCP tools do not accept `file_path` or read shared filesystem roots/i,
-    ],
-    [
-      "qubrics-mcp-setup",
-      /Local and hosted MCP do not accept `file_path` or shared filesystem roots/i,
-    ],
-    [
-      "qubrics-mailbox-agent",
-      /Do not give MCP a local `file_path`[^\n]*CLI[^\n]*SDK file helpers/i,
-    ],
-    [
-      "qubrics-send-email",
-      /MCP does not receive a local `file_path`/i,
-    ],
-    [
-      "qubrics-token-efficient-usage",
-      /Never use MCP `file_path`/i,
-    ],
-  ].map(([skillName, negativePattern]) => ({
-    skillName,
-    negativePattern,
-    text: readText(fullPath(skillsRoot, `skills/${skillName}/SKILL.md`)),
-  }));
-  const contractAcceptsFilePath = Object.values(facts.toolsBySurface)
-    .flat()
-    .some((tool) =>
-      Object.hasOwn(tool?.input_schema?.properties || {}, "file_path"),
-    );
-  const hasNegativeGuidance = guidance.some(({ text, negativePattern }) =>
-    negativePattern.test(text),
-  );
-  const allNegativeGuidancePresent = guidance.every(({ text, negativePattern }) =>
-    negativePattern.test(text),
-  );
-  const hasPositiveRecommendation = guidance.some(({ text }) =>
-    text
-      .split("\n")
-      .some((line) =>
-        /\bMCP(?: tools?)?\s+(?:accepts?|supports?|recommends?|uses?|receives?)[^.\n]*`?file_path`?/i.test(
-          line,
-        ),
-      ),
-  );
-
-  if (
-    (contractAcceptsFilePath && hasNegativeGuidance) ||
-    (!contractAcceptsFilePath &&
-      (!allNegativeGuidancePresent || hasPositiveRecommendation))
-  ) {
-    fail("MCP file_path guidance drift");
-  }
 }
 
 function textBetween(text, start, end) {
@@ -1143,7 +726,7 @@ function directUploadCurlEvidence(command, curlConfig) {
       command,
     );
   const argvHasPostAndEndpoint =
-    /(?:^|\s)(?:-X|--request)(?:=|\s+)["']?POST["']?\s+["']?https:\/\/smtp\.qubrics\.com\/api\/v1\/emails\/attachments(?:\?[^"'\s\\]*)?["']?(?=\s|\\|$)/.test(
+    /(?:^|\s)(?:-X|--request)(?:=|\s+)["']?POST["']?\s+["']?https:\/\/api\.qubrics\.com\/v1\/emails\/attachments(?:\?[^"'\s\\]*)?["']?(?=\s|\\|$)/.test(
       command,
     );
   const argvHasContentLength =
@@ -1152,7 +735,7 @@ function directUploadCurlEvidence(command, curlConfig) {
     );
   const configHasPostAndEndpoint =
     /^\s*request\s*=\s*["']POST["']\s*$/m.test(curlConfig) &&
-    /^\s*url\s*=\s*["']https:\/\/smtp\.qubrics\.com\/api\/v1\/emails\/attachments(?:\?[^"']*)?["']\s*$/m.test(
+    /^\s*url\s*=\s*["']https:\/\/api\.qubrics\.com\/v1\/emails\/attachments(?:\?[^"']*)?["']\s*$/m.test(
       curlConfig,
     );
   const configHasContentLength =
@@ -1348,94 +931,57 @@ function assertCliCommandCounts() {
   }
 }
 
-function assertMcpSources() {
-  const curationPath = fullPath(
-    sdkRoot,
-    `${mcpRoot}/curation.py`,
-  );
-  const configPath = fullPath(
-    sdkRoot,
-    `${mcpRoot}/config.py`,
-  );
-  const curation = readText(curationPath);
-  const config = readText(configPath);
-
-  for (const toolName of requiredMcpTools) {
-    const pattern = new RegExp(`name\\s*=\\s*["']${escapeRegExp(toolName)}["']`);
-    if (!pattern.test(curation)) {
-      fail(`MCP curation missing tool ${toolName} in ${curationPath}`);
+function assertHostedMcpGuidance() {
+  const setupText = readText(fullPath(skillsRoot, "skills/qubrics-mcp-setup/SKILL.md"));
+  for (const [label, pattern] of hostedMcpSetupGuidance) {
+    if (!pattern.test(setupText)) {
+      fail(`qubrics-mcp-setup missing hosted MCP ${label} guidance (${pattern})`);
     }
   }
 
-  for (const envName of requiredMcpEnv) {
-    if (!config.includes(envName)) {
-      fail(`MCP config missing env ${envName} in ${configPath}`);
+  const files = [
+    fullPath(skillsRoot, "README.md"),
+    fullPath(skillsRoot, "skills.sh.json"),
+    ...walkCorpusFiles(fullPath(skillsRoot, "skills")),
+  ];
+  for (const filePath of files) {
+    const text = readText(filePath);
+    const relativePath = path.relative(skillsRoot, filePath);
+    for (const [name] of text.matchAll(retiredMcpToolName)) {
+      fail(`${relativePath} names retired MCP tool ${name}`);
+    }
+    for (const [name] of text.matchAll(retiredMcpPackage)) {
+      fail(`${relativePath} names retired local MCP package or setting ${name}`);
     }
   }
 }
 
-function allMcpToolNames() {
-  const curationPath = fullPath(
-    sdkRoot,
-    `${mcpRoot}/curation.py`,
-  );
-  const curation = readText(curationPath);
-  return new Set(
-    [...curation.matchAll(/name\s*=\s*["']([a-z]+_[a-z_]+)["']/g)].map(
-      (match) => match[1],
+function assertExecuteOperationsExist() {
+  const operationIds = new Set(
+    [readJson(appOpenApi), readJson(sendingOpenApi)].flatMap((spec) =>
+      Object.values(spec?.paths || {}).flatMap((item) =>
+        Object.values(item || {}).map((operation) => operation?.operationId),
+      ),
     ),
   );
-}
-
-function assertClaimedMcpToolsExist() {
-  const toolNames = allMcpToolNames();
-  const corpusFiles = walkCorpusFiles(fullPath(skillsRoot, "skills"));
-
-  for (const filePath of corpusFiles) {
-    const text = readText(filePath);
-    for (const match of text.matchAll(/`((?:mailbox|management|sending)_[a-z_]+)`/g)) {
-      const name = match[1];
-      if (allowedUnderscoreIdentifiers.has(name)) continue;
-      if (!toolNames.has(name)) {
-        fail(`${path.relative(skillsRoot, filePath)} claims missing MCP tool ${name}`);
+  for (const filePath of walkCorpusFiles(fullPath(skillsRoot, "skills"))) {
+    for (const [, name] of readText(filePath).matchAll(operationIdToken)) {
+      if (!operationIds.has(name)) {
+        fail(`${path.relative(skillsRoot, filePath)} names unknown operation ${name}`);
       }
     }
   }
 }
 
 function assertOfficialSendmuxEnvOnly() {
-  const configText = readText(fullPath(sdkRoot, `${mcpRoot}/config.py`));
-  const surfacesDeclaration = configText.match(/^SURFACES:[^\n=]*=\s*\(([^)]*)\)/m)?.[1];
-  const surfaces = [...(surfacesDeclaration || "").matchAll(/["']([^"']+)["']/g)].map((match) => match[1]);
-  const keyTemplate = configText.match(/env_value\(f["']([^"']*\{surface\.upper\(\)\}[^"']*)["']\)/)?.[1];
-  const keyParts = keyTemplate?.split("{surface.upper()}") || [];
-  const qubricsAliases = configText.includes('name.replace("SENDMUX_", "QUBRICS_", 1)');
-  if (surfaces.length === 0 || keyParts.length !== 2) {
-    fail("SDK MCP per-surface environment declaration is missing or unusable");
-  }
-  const surfaceKeys = new Set(surfaces.map((surface) => keyTemplate?.replace("{surface.upper()}", surface.toUpperCase())));
   const sourceText = [
-    configText,
-    readText(fullPath(sdkRoot, `${mcpRoot}/hosted.py`)),
-    readText(fullPath(sdkRoot, "packages/python/mcp/README.md")),
     readText(fullPath(sdkRoot, "packages/ts/cli/src/base-command.ts")),
     readText(fullPath(sdkRoot, "packages/ts/cli/src/profiles.ts")),
     readText(fullPath(sdkRoot, "packages/ts/cli/README.md")),
   ].join("\n");
-  const corpusFiles = walkCorpusFiles(fullPath(skillsRoot, "skills"));
-
-  for (const filePath of corpusFiles) {
-    const text = readText(filePath);
-    for (const match of text.matchAll(/\b(?:QUBRICS|SENDMUX)_[A-Z0-9_]+\b/g)) {
-      const envName = match[0];
-      if (allowedSkillOnlyEnv.has(envName)) continue;
-      const legacyName = envName.replace(/^QUBRICS_/, "SENDMUX_");
-      const isQubrics = envName.startsWith("QUBRICS_");
-      const isSurfaceKey = keyParts.length === 2 && legacyName.length > keyParts[0].length + keyParts[1].length && legacyName.startsWith(keyParts[0]) && legacyName.endsWith(keyParts[1]);
-      const documented = isSurfaceKey
-        ? surfaceKeys.has(legacyName) && (!isQubrics || qubricsAliases)
-        : sourceText.includes(envName) || (isQubrics && qubricsAliases && configText.includes(legacyName));
-      if (!documented) {
+  for (const filePath of walkCorpusFiles(fullPath(skillsRoot, "skills"))) {
+    for (const [envName] of readText(filePath).matchAll(/\b(?:QUBRICS|SENDMUX)_[A-Z0-9_]+\b/g)) {
+      if (!allowedSkillOnlyEnv.has(envName) && !sourceText.includes(envName)) {
         fail(`${path.relative(skillsRoot, filePath)} uses undocumented env var ${envName}`);
       }
     }
@@ -1458,14 +1004,12 @@ function assertSdkPackages() {
   }
 }
 
-const mcpContractFacts = readMcpContractFacts();
-
 assertOpenApiPaths("Sending OpenAPI", sendingOpenApi, requiredSendingPaths);
 assertOpenApiPaths("App OpenAPI mailbox surface", appOpenApi, requiredMailboxPaths);
 assertCliPackage();
 assertCliCommandCounts();
-assertMcpSources();
-assertClaimedMcpToolsExist();
+assertHostedMcpGuidance();
+assertExecuteOperationsExist();
 assertOfficialSendmuxEnvOnly();
 assertSdkPackages();
 assertSkillsCatalogue();
@@ -1473,8 +1017,6 @@ assertSkillCorpusTokens();
 assertUntrustedInboundContentBoundaries();
 assertAgentStorageTransitions();
 assertAttachmentSkillContentLengthGuidance();
-assertMcpContractPublishing(mcpContractFacts);
-assertMcpFilePathGuidance(mcpContractFacts);
 assertSyncGuidance();
 assertSdkExampleGuidance();
 assertRecipientBounds();

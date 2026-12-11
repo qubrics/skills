@@ -871,22 +871,12 @@
         "mailboxListMessages",
         "mailboxSearchMessageSnippets"
       ],
-      "mcp": [
-        "mailbox_batch_get_messages",
-        "mailbox_count_messages",
-        "mailbox_get_connection",
-        "mailbox_get_identity",
-        "mailbox_list_granted_mailboxes",
-        "mailbox_list_messages",
-        "mailbox_search_message_snippets"
-      ],
       "cli": [
         "mailbox:batch-get-messages",
         "mailbox:get-connection",
         "mailbox:messages:list",
         "mailbox:search-message-snippets"
       ],
-      "mcpSetup": true,
       "public": {
         "packages/ts/cli/src/base-command.ts": [
           "SendmuxCommand"
@@ -950,11 +940,6 @@
         "sendingGetConnection",
         "sendingSendEmail",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "sending_create_attachment_upload",
-        "sending_get_connection",
-        "sending_send_email"
       ],
       "cli": [
         "sending:get-connection",
@@ -1021,7 +1006,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "appPolicy": [
         "delegated-sending"
       ],
@@ -1034,13 +1018,18 @@
           "/bin/sendmux",
           "/bin/qubrics"
         ]
-      }
+      },
+      "app": [
+        "mailboxSendMessage"
+      ]
     },
     "qubrics-attachments": {
       "app": [
         "mailboxCreateAttachmentUpload",
+        "mailboxGetAttachmentText",
         "mailboxGetMessage",
         "mailboxGetMessageAttachment",
+        "mailboxRequestAttachmentText",
         "mailboxSendMessage",
         "mailboxUploadAttachment"
       ],
@@ -1051,17 +1040,6 @@
         "sendingSendEmail",
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "mailbox_get_attachment",
-        "mailbox_read_attachment",
-        "mailbox_send_message",
-        "mailbox_upload_attachment",
-        "sending_create_attachment_upload",
-        "sending_get_attachment",
-        "sending_send_email",
-        "sending_send_email_batch",
-        "sending_upload_attachment"
       ],
       "cli": [
         "mailbox:create-attachment-upload",
@@ -1175,7 +1153,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "packageJson": {
         "packages/ts/mailbox/package.json": [
           "/name",
@@ -1437,21 +1414,6 @@
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
       ],
-      "mcp": [
-        "mailbox_batch_get_messages",
-        "mailbox_batch_update_messages",
-        "mailbox_count_messages",
-        "mailbox_get_changes",
-        "mailbox_get_connection",
-        "mailbox_search_message_snippets",
-        "mailbox_send_message",
-        "mailbox_upload_attachment",
-        "management_get_connection",
-        "sending_create_attachment_upload",
-        "sending_get_connection",
-        "sending_send_email",
-        "sending_send_email_batch"
-      ],
       "cli": [
         "agent:invite-owner",
         "agent:register",
@@ -1545,7 +1507,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read",
@@ -1677,14 +1638,6 @@
           "authToken"
         ]
       },
-      "mcp": [
-        "mailbox_get_connection",
-        "mailbox_get_me",
-        "management_get_connection",
-        "management_list_mailboxes",
-        "sending_get_connection"
-      ],
-      "mcpSetup": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read",
@@ -1712,11 +1665,6 @@
           "/bin/sendmux",
           "/bin/qubrics"
         ]
-      },
-      "pythonScripts": {
-        "packages/python/mcp/pyproject.toml": [
-          "qubrics-mcp"
-        ]
       }
     },
     "qubrics-mailbox-agent": {
@@ -1735,6 +1683,7 @@
         "mailboxGetIdentity",
         "mailboxGetMe",
         "mailboxGetMessage",
+        "mailboxGetMessageAttachment",
         "mailboxGetThread",
         "mailboxListFolders",
         "mailboxListThreadMessages",
@@ -1747,30 +1696,6 @@
         "mailboxStreamEvents",
         "mailboxUpdateDraft",
         "mailboxUploadAttachment"
-      ],
-      "mcp": [
-        "mailbox_batch_delete_messages",
-        "mailbox_batch_get_messages",
-        "mailbox_batch_update_messages",
-        "mailbox_control_draft_schedule",
-        "mailbox_count_messages",
-        "mailbox_create_draft",
-        "mailbox_get_attachment",
-        "mailbox_get_attachment_text",
-        "mailbox_get_changes",
-        "mailbox_get_draft",
-        "mailbox_get_identity",
-        "mailbox_get_me",
-        "mailbox_get_thread",
-        "mailbox_list_folders",
-        "mailbox_list_thread_messages",
-        "mailbox_list_threads",
-        "mailbox_request_attachment_text",
-        "mailbox_search_message_snippets",
-        "mailbox_send_draft",
-        "mailbox_send_message",
-        "mailbox_update_draft",
-        "mailbox_upload_attachment"
       ],
       "cli": [
         "mailbox:batch-delete-messages",
@@ -1879,8 +1804,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
-      "mcpCatalog": true,
       "appPolicy": [
         "durable-mailbox-read",
         "mailbox-storage",
@@ -1946,28 +1869,6 @@
         "managementUpdateProvider",
         "managementUpdateWebhook",
         "managementVerifyDomain"
-      ],
-      "mcp": [
-        "management_create_domain",
-        "management_create_mailbox",
-        "management_create_mailbox_key",
-        "management_create_webhook",
-        "management_delete_mailbox_key",
-        "management_get_domain",
-        "management_get_domain_zone_file",
-        "management_get_email_log",
-        "management_get_email_metrics",
-        "management_get_mailbox",
-        "management_get_spend_summary",
-        "management_list_domains",
-        "management_list_email_logs",
-        "management_list_mailboxes",
-        "management_list_webhooks",
-        "management_resume_mailbox",
-        "management_suspend_mailbox",
-        "management_test_webhook",
-        "management_update_mailbox",
-        "management_verify_domain"
       ],
       "cli": [
         "agent:register",
@@ -2105,7 +2006,6 @@
           "authToken"
         ]
       },
-      "mcpCatalog": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read"
@@ -2156,30 +2056,9 @@
         "sendingUploadAttachment",
         "sendingCompleteAttachmentUpload"
       ],
-      "mcp": [
-        "mailbox_get_attachment",
-        "mailbox_get_connection",
-        "mailbox_list_granted_mailboxes",
-        "mailbox_search_message_snippets",
-        "mailbox_upload_attachment",
-        "mailbox_wait_for_message",
-        "management_create_domain",
-        "management_create_mailbox",
-        "management_create_mailbox_key",
-        "management_create_webhook",
-        "management_get_connection",
-        "management_get_spend_summary",
-        "sending_create_attachment_upload",
-        "sending_get_attachment",
-        "sending_get_connection",
-        "sending_send_email",
-        "sending_send_email_batch",
-        "sending_upload_attachment"
-      ],
       "cli": [
         "agent:register"
       ],
-      "mcpSetup": true,
       "public": {
         "packages/ts/cli/src/base-command.ts": [
           "SendmuxCommand"
@@ -2212,28 +2091,10 @@
         "packages/ts/cli/src/commands/agent/invite-owner.ts": [
           "AgentInviteOwner"
         ],
-        "packages/python/mcp/qubrics/mcp/config.py": [
-          "ServerConfig",
-          "config_from_env",
-          "normalise_surfaces",
-          "normalise_transport",
-          "surface_api_keys_from_env"
-        ],
-        "packages/python/mcp/qubrics/mcp/cli.py": [
-          "config_from_args",
-          "main",
-          "main_mailbox",
-          "main_management",
-          "main_sending",
-          "parser",
-          "surface_api_keys_from_args",
-          "surfaces_from_args"
-        ],
         "packages/python/core/qubrics/core/auth.py": [
           "validate_api_key"
         ]
       },
-      "mcpCatalog": true,
       "appPolicy": [
         "delegated-sending"
       ],
@@ -2246,15 +2107,6 @@
           "/bin/sendmux",
           "/bin/qubrics"
         ]
-      },
-      "pythonScripts": {
-        "packages/python/mcp/pyproject.toml": [
-          "qubrics-mcp",
-          "qubrics-mcp-mailbox",
-          "qubrics-mcp-management",
-          "qubrics-mcp-sending",
-          "qubrics-mcp-hosted"
-        ]
       }
     },
     "qubrics-send-email": {
@@ -2266,13 +2118,6 @@
         "sendingSendEmail",
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "sending_create_attachment_upload",
-        "sending_get_attachment",
-        "sending_send_email",
-        "sending_send_email_batch",
-        "sending_upload_attachment"
       ],
       "cli": [
         "sending:get-connection",
@@ -2345,7 +2190,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
       "appPolicy": [
         "mailbox-storage",
         "delegated-sending"
@@ -2391,19 +2235,6 @@
         "sendingSendEmail",
         "sendingSendEmailBatch",
         "sendingUploadAttachment"
-      ],
-      "mcp": [
-        "mailbox_batch_get_messages",
-        "mailbox_count_messages",
-        "mailbox_get_changes",
-        "mailbox_get_connection",
-        "mailbox_search_message_snippets",
-        "mailbox_upload_attachment",
-        "management_get_connection",
-        "sending_create_attachment_upload",
-        "sending_get_connection",
-        "sending_send_email",
-        "sending_send_email_batch"
       ],
       "cli": [
         "agent:invite-owner",
@@ -2551,8 +2382,6 @@
           "authToken"
         ]
       },
-      "mcpSetup": true,
-      "mcpCatalog": true,
       "appPolicy": [
         "agent-registration",
         "durable-mailbox-read",
@@ -4506,6 +4335,76 @@
       "contractDigest": "676aa8132f9c1c1bc7e9023e9fb142b1e3ca6a7504a8e0ec7433ec0a31be1ef9",
       "record": "evidence/skill-compatibility/reviews/api-keys-1477-20261210/qubrics-token-efficient-usage.json",
       "sha256": "8be0a9ebccb8e2ae62a4bd1d9673db98de010f7da51158bbb535d013938ff185"
+    },
+    {
+      "skill": "qubrics-agent-email-inbox",
+      "skillDigest": "fbb452892603ea48dfcbba8a766ec8defb52be380d71aaf00d1683894bfe1287",
+      "contractDigest": "b8630fdcdde0a6c7fa22f4a30ac929e34c5fe289e41e69feec942dd7b0722a3f",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-agent-email-inbox.json",
+      "sha256": "100de5c56e0898da980d315e5353e7d5d1fa0b0dedc551314c70ad406e9c3894"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "9a5c7fc8847b02d4c7558d724aaa7bb83714588edac61d9c705ea2c3c8c1fe6c",
+      "contractDigest": "f858895befce3e40a8220fcb0f55c08ba127e85a2d1805f9c10e2b357fd1bbaa",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-attachments.json",
+      "sha256": "6929cde997692f842ccc968871bad32cf45c3305ebfda63a32b929352f1cf38f"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "a955afce565faaa5b41bc61eacc3229ff06d58195f4905075fc8e978f8cbc353",
+      "contractDigest": "cd092b0ff62bb1e669b259c405e1b9c0719b7d461be1e0968ca28bc254247552",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-email-for-agents.json",
+      "sha256": "ba81a318cbe1eadd3adb5f63f35e576d1970f77bffbf089df7d389a99174a74f"
+    },
+    {
+      "skill": "qubrics-email-for-ai-agents",
+      "skillDigest": "835cf229a8285702a05047a03e7e534fe8a84ca04ef6312b342641f59e92c17d",
+      "contractDigest": "fa4755075ec671deac5725e93e08e669a20184ae7f7d1cca45058e4dc558d081",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-email-for-ai-agents.json",
+      "sha256": "9f7ca774799adddaeb6246880aca0cd1de3e6bc880f47c60a9a1110c770b4a28"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "e22b74e8360ca1179795502d88c3d2573abc0145fc82431dabbf69014bb92a99",
+      "contractDigest": "791accb7d0cdc49f3c33f1bed515ce631ce4b322c456e4e571e8759518d0b1ce",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-getting-started.json",
+      "sha256": "07463df9441f754a6aefff43f1732dbc516fb224565d9b57241125a9a0974cdb"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "5ad063c9688ee3947d9e7500c5f80d656d50165e83bbb87a1f2bb8a83af290ee",
+      "contractDigest": "2364534face41be30a195efe3f455c177c50ab1b3ab9f49e674427371ab24724",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-mailbox-agent.json",
+      "sha256": "7d149843ee5837a1be9cb075f5d20d71667aac2dd385f2f862835e83ab0ea66d"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "72114350a4e795ec1581e289e229f29210b7e794d2e72f714d00441e7b121bec",
+      "contractDigest": "8f0677aef15ee4cc730f4f0fab895a7f6a4e0972e538035b6abad979fc260bd0",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-management.json",
+      "sha256": "7f4aee7b7622bf9283850b3a4c674f1b771e4b9f916019ecc0087f78ad143af2"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "4a1a74e822d6c2f012e56020dee0899f97f4e4ed2d558b836f94e7dc23eac983",
+      "contractDigest": "a724e7bcf59b25ca71f2bd86cbd7a44af075938a7e9e4e490b02cd0b7044eb91",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-mcp-setup.json",
+      "sha256": "587dd5fb2aa877b8aa7b73692b457a18b611eb9bb6803343bbd890528d018d1e"
+    },
+    {
+      "skill": "qubrics-send-email",
+      "skillDigest": "c8725b92a7388a8553c226d96ce909bbb0aa81bdebfdad51cf770ab5c52a0b57",
+      "contractDigest": "d61c96793d6812bfcce1743464c5c078bf825465c7411ebb75d132318869e884",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-send-email.json",
+      "sha256": "fd8604e4dd8ed717d75fe1626ec74e5240451fee7e27b397f3707e67fb3cac24"
+    },
+    {
+      "skill": "qubrics-token-efficient-usage",
+      "skillDigest": "1815a3701d3d635bd4d6a311f11e66f78d4e1a21b6997ec4cdf9c74d37a223bc",
+      "contractDigest": "f7bdc9b81bfd6a8d9dbce99950e8f4b78943091e2c36827bf483fb76591a86b8",
+      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-token-efficient-usage.json",
+      "sha256": "1e8b592ca2df9189eff655680e3f24cf23b3e3a2aaefd5815eb48c5348fce648"
     }
   ],
   "releaseInputs": {

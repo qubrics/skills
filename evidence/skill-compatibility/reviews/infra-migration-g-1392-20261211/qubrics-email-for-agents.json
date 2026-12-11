@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-email-for-agents",
+  "skillDigest": "a955afce565faaa5b41bc61eacc3229ff06d58195f4905075fc8e978f8cbc353",
+  "contractDigest": "cd092b0ff62bb1e669b259c405e1b9c0719b7d461be1e0968ca28bc254247552",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "Routing and MCP references now describe the hosted search and execute tools and name operation ids instead of per-operation tools. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and the hosted MCP tools and sign-in options follow qubrics/qubrics#1390, qubrics/qubrics#1392 and spec A57 (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-email-for-agents/SKILL.md",
+      "sha256": "0e8bb0e3d2db85474becf43395abeb4c759885bee337b1a1818d6cfdaa534bdf"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "8f52bb4a5d6e02ec3b49c4cc1e7edb7e5dc9cb8c404231b52bfd2d80704a07f9"
+    }
+  ]
+}

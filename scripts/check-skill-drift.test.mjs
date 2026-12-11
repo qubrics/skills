@@ -21,25 +21,11 @@ const checkerPath = path.join(repoRoot, "scripts/check-skill-drift.mjs");
 const sdkRoot =
   process.env.SENDMUX_SDK ||
   "/Users/rj/Desktop/GIT-REPOS/sendmux-sdk";
-function mcpSourceRoot(root) {
-  const project = readFileSync(path.join(root, "packages/python/mcp/pyproject.toml"), "utf8").split(/^\[project\][ \t]*$/m)[1]?.split(/^\[/m)[0];
-  const name = project?.match(/^name[ \t]*=[ \t]*(["'])([^"'\r\n]+)\1[ \t]*(?:#.*)?$/m)?.[2];
-  assert.ok(name === "sendmux-mcp" || name === "qubrics-mcp", "fixture requires a supported MCP identity");
-  return `packages/python/mcp/${name === "qubrics-mcp" ? "qubrics/mcp" : "sendmux_mcp"}`;
-}
-const sourceMcpRoot = mcpSourceRoot(sdkRoot);
+const releaseInputs = JSON.parse(readFileSync(path.join(repoRoot, "skill-compatibility.json"), "utf8")).releaseInputs;
 const appOpenApi =
-  process.env.SENDMUX_APP_OPENAPI ||
-  path.join(
-    sdkRoot,
-    `${sourceMcpRoot}/openapi/openapi-app.json`,
-  );
+  process.env.SENDMUX_APP_OPENAPI || path.join(repoRoot, releaseInputs.app.openapi);
 const sendingOpenApi =
-  process.env.SENDMUX_SENDING_OPENAPI ||
-  path.join(
-    sdkRoot,
-    `${sourceMcpRoot}/openapi/openapi-sending.json`,
-  );
+  process.env.SENDMUX_SENDING_OPENAPI || path.join(repoRoot, releaseInputs.sending.openapi);
 const publicSkillEntries = [
   "SKILL.md",
   "evals",
@@ -67,12 +53,6 @@ const minimalSdkFiles = [
   "packages/python/sending/pyproject.toml",
   "packages/python/mailbox/pyproject.toml",
   "packages/python/management/pyproject.toml",
-  "packages/python/mcp/pyproject.toml",
-  `${sourceMcpRoot}/curation.py`,
-  `${sourceMcpRoot}/config.py`,
-  `${sourceMcpRoot}/hosted.py`,
-  `${sourceMcpRoot}/mcp-contract.json`,
-  "packages/python/mcp/README.md",
   ...["sdk", "sending", "mailbox", "management"].map((component) => {
     const directory = `packages/ruby/${component}`;
     const name = existsSync(path.join(sdkRoot, `${directory}/qubrics-${component}.gemspec`))
@@ -163,13 +143,6 @@ function mutateJson(filePath, mutate) {
   writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function contractPath(fixture) {
-  return path.join(
-    fixture.sdkRoot,
-    `${mcpSourceRoot(fixture.sdkRoot)}/mcp-contract.json`,
-  );
-}
-
 function replaceFixtureText(filePath, currentText, replacement) {
   const text = readFileSync(filePath, "utf8");
   const updated = text.replaceAll(currentText, replacement);
@@ -230,57 +203,19 @@ function replaceInGettingStarted(skillsRoot, currentText, replacement) {
 }
 
 const argvDirectUpload = [
-  'curl -X POST "https://smtp.qubrics.com/api/v1/emails/attachments?filename=report.pdf" \\',
+  'curl -X POST "https://api.qubrics.com/v1/emails/attachments?filename=report.pdf" \\',
   '  -H "Authorization: Bearer $SENDMUX_MBX_KEY" \\',
   '  -H "Content-Type: application/pdf" \\',
   '  -H "Content-Length: $SIZE_BYTES" \\',
   "  --data-binary @./report.pdf",
 ].join("\n");
 
-test("accepts the documented generic SENDMUX_API_KEY alongside surface keys", (t) => {
+test("accepts the CLI-documented SENDMUX_API_KEY and QUBRICS_API_KEY", (t) => {
   const fixture = makeContractFixture(t);
   const file = path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md");
-  writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_API_KEY\n`);
+  writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_API_KEY QUBRICS_API_KEY\n`);
   const result = runFixtureChecker(fixture);
   assert.equal(result.status, 0, result.stderr);
-});
-
-test("MCP Python roots follow exact project identities and reject unknown names without a path fallback", (t) => {
-  const fixture = makeContractFixture(t);
-  const originalRoot = mcpSourceRoot(fixture.sdkRoot);
-  const canonicalRoot = "packages/python/mcp/qubrics/mcp";
-  if (originalRoot !== canonicalRoot) {
-    mkdirSync(path.dirname(path.join(fixture.sdkRoot, canonicalRoot)), { recursive: true });
-    renameSync(path.join(fixture.sdkRoot, originalRoot), path.join(fixture.sdkRoot, canonicalRoot));
-  }
-  for (const component of ["sdk", "sending", "mailbox", "management", "mcp"]) {
-    const file = path.join(fixture.sdkRoot, `packages/python/${component}/pyproject.toml`);
-    writeFileSync(file, readFileSync(file, "utf8").replace(/^name\s*=\s*["'][^"']+["']/m, `name = "qubrics-${component}"`));
-  }
-  const pyproject = path.join(fixture.sdkRoot, "packages/python/mcp/pyproject.toml");
-  writeFileSync(pyproject, `[tool.fixture]\nname = "sendmux-mcp"\n${readFileSync(pyproject, "utf8")}`);
-  mutateJson(contractPath(fixture), (contract) => { contract.package.identity = "qubrics-mcp"; });
-  let result = runFixtureChecker(fixture);
-  assert.equal(result.status, 0, result.stderr);
-
-  const legacyRoot = path.join(fixture.sdkRoot, "packages/python/mcp/sendmux_mcp");
-  renameSync(path.join(fixture.sdkRoot, canonicalRoot), legacyRoot);
-  replaceFixtureText(pyproject, 'name = "qubrics-mcp"', 'name = "sendmux-mcp"');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 0, result.stderr);
-
-  replaceFixtureText(pyproject, 'name = "sendmux-mcp"', 'name = "sendmux-mcp" trailing');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 1, "malformed project identity must fail closed");
-  assert.match(result.stderr, /Unsupported MCP project.name: null/);
-  replaceFixtureText(pyproject, 'name = "sendmux-mcp" trailing', 'name = "sendmux-mcp" # valid comment');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 0, result.stderr);
-
-  replaceFixtureText(pyproject, 'name = "sendmux-mcp"', 'name = "other-mcp"');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /Unsupported MCP project.name/);
 });
 
 test("accepts legacy and Qubrics Ruby gemspec filenames only with matching package names", (t) => {
@@ -306,48 +241,24 @@ test("accepts legacy and Qubrics Ruby gemspec filenames only with matching packa
   }
 });
 
-test("rejects a bogus surface API key even when SDK prose mentions it", (t) => {
+test("rejects an env var the CLI does not document", (t) => {
   const fixture = makeContractFixture(t);
-  for (const relativePath of [
-    "skills/qubrics-mcp-setup/SKILL.md",
-    "sdk/packages/python/mcp/README.md",
-  ]) {
-    const file = path.join(fixture.skillsRoot, relativePath);
-    writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_BOGUS_API_KEY\n`);
-  }
+  const file = path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md");
+  writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_BOGUS_API_KEY\n`);
   const result = runFixtureChecker(fixture);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /undocumented env var SENDMUX_BOGUS_API_KEY/);
   t.diagnostic("SENDMUX_BOGUS_API_KEY rejected with exit 1");
 });
 
-test("validates Qubrics environment aliases against declared MCP surfaces", (t) => {
-  const fixture = makeContractFixture(t);
-  const skill = path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md");
-  writeFileSync(skill, `${readFileSync(skill, "utf8")}\nQUBRICS_API_KEY QUBRICS_MAILBOX_API_KEY\n`);
-  const valid = runFixtureChecker(fixture);
-  assert.equal(valid.status, 0, valid.stderr);
-  const readme = path.join(fixture.sdkRoot, "packages/python/mcp/README.md");
-  writeFileSync(readme, `${readFileSync(readme, "utf8")}\nQUBRICS_BOGUS_API_KEY\n`);
-  writeFileSync(skill, `${readFileSync(skill, "utf8")}\nQUBRICS_BOGUS_API_KEY\n`);
-  const bogus = runFixtureChecker(fixture);
-  assert.equal(bogus.status, 1);
-  assert.match(bogus.stderr, /undocumented env var QUBRICS_BOGUS_API_KEY/);
-});
-
-test("rejects a surface API key after its surface is removed from SDK SURFACES", (t) => {
-  const fixture = makeContractFixture(t);
-  replaceFixtureText(
-    path.join(fixture.sdkRoot, mcpSourceRoot(fixture.sdkRoot), "config.py"),
-    'SURFACES: tuple[Surface, ...] = ("mailbox", "management", "sending")',
-    'SURFACES: tuple[Surface, ...] = ("management", "sending")',
-  );
-  const readme = path.join(fixture.sdkRoot, "packages/python/mcp/README.md");
-  writeFileSync(readme, `${readFileSync(readme, "utf8")}\nSENDMUX_MAILBOX_API_KEY\n`);
-  const result = runFixtureChecker(fixture);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /undocumented env var SENDMUX_MAILBOX_API_KEY/);
-  t.diagnostic("Removed mailbox surface key rejected with exit 1");
+test("rejects the retired per-surface MCP API key settings", (t) => {
+  for (const envName of ["QUBRICS_MAILBOX_API_KEY", "SENDMUX_SENDING_API_KEY"]) {
+    const fixture = makeContractFixture(t);
+    appendToGettingStarted(fixture.skillsRoot, envName);
+    const result = runFixtureChecker(fixture);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, new RegExp(`names retired local MCP package or setting ${envName}`));
+  }
 });
 
 test("rejects a stale PHP Composer name on the renamed SDK candidate", (t) => {
@@ -485,8 +396,8 @@ test("requires complete command-local direct attachment upload evidence", (t) =>
       apply: (fixtureRoot) =>
         mutateDirectUploadCode(fixtureRoot, (code) =>
           code.replace(
-            'url = "https://smtp.qubrics.com/api/v1/emails/attachments?filename=report.pdf&content_type=application/pdf"',
-            'header = "X-Upload-URL: https://smtp.qubrics.com/api/v1/emails/attachments?filename=report.pdf"',
+            'url = "https://api.qubrics.com/v1/emails/attachments?filename=report.pdf&content_type=application/pdf"',
+            'header = "X-Upload-URL: https://api.qubrics.com/v1/emails/attachments?filename=report.pdf"',
           ),
         ),
     },
@@ -506,8 +417,8 @@ test("requires complete command-local direct attachment upload evidence", (t) =>
       apply: (fixtureRoot) =>
         mutateDirectUploadCode(fixtureRoot, (code) =>
           code.replace(
-            "https://smtp.qubrics.com/api/v1/emails/attachments?",
-            "https://smtp.qubrics.com/api/v1/emails/attachment-uploads?",
+            "https://api.qubrics.com/v1/emails/attachments?",
+            "https://api.qubrics.com/v1/emails/attachment-uploads?",
           ),
         ),
     },
@@ -543,120 +454,6 @@ test("requires complete command-local direct attachment upload evidence", (t) =>
     assert.match(result.stderr, mutation.expected, mutation.name);
     assert.doesNotMatch(result.stderr, mutation.rejected, mutation.name);
   }
-});
-
-test("requires usable MCP contract fields without trusting compatibility aliases or declared totals", (t) => {
-  const contractMutations = [
-    {
-      name: "protocols cannot fall back to runtime_protocols",
-      diagnostic: /MCP contract protocols is missing or unusable/,
-      mutate: (contract) => {
-        delete contract.protocols;
-      },
-    },
-    {
-      name: "protocols must be an array",
-      diagnostic: /MCP contract protocols is missing or unusable/,
-      mutate: (contract) => {
-        contract.protocols = { revision: "future" };
-      },
-    },
-    {
-      name: "hosted transports must be an array",
-      diagnostic: /MCP contract hosted\.transports is missing or unusable/,
-      mutate: (contract) => {
-        contract.hosted.transports = { name: "streamable-http" };
-      },
-    },
-    {
-      name: "required package object must be usable",
-      diagnostic: /MCP contract package is missing or unusable/,
-      mutate: (contract) => {
-        contract.package = null;
-      },
-    },
-    {
-      name: "package version must be usable",
-      diagnostic: /MCP contract package\.version is missing or unusable/,
-      mutate: (contract) => {
-        contract.package.version = "future";
-      },
-    },
-    {
-      name: "tool objects must be complete",
-      diagnostic: /MCP contract tools\.by_surface\.mailbox\[0\] is incomplete or unusable/,
-      mutate: (contract) => {
-        delete contract.tools.by_surface.mailbox[0].input_schema;
-      },
-    },
-    {
-      name: "null tool entries remain diagnostic",
-      diagnostic: /MCP contract tools\.by_surface\.mailbox\[0\] is incomplete or unusable/,
-      mutate: (contract) => {
-        contract.tools.by_surface.mailbox[0] = null;
-      },
-    },
-    {
-      name: "surface arrays must remain arrays",
-      diagnostic: /MCP contract tools\.by_surface\.mailbox is missing or unusable/,
-      mutate: (contract) => {
-        contract.tools.by_surface.mailbox = null;
-      },
-    },
-    {
-      name: "tool surfaces must be complete",
-      diagnostic: /MCP contract tools\.by_surface has unexpected surface future/,
-      mutate: (contract) => {
-        contract.tools.by_surface.future = [
-          structuredClone(contract.tools.by_surface.sending[0]),
-        ];
-      },
-    },
-    {
-      name: "upload fields must be usable",
-      diagnostic: /MCP contract uploads\.mailbox\.modes is missing or unusable/,
-      mutate: (contract) => {
-        contract.uploads.mailbox.modes = [];
-      },
-    },
-    {
-      name: "required upload object must be usable",
-      diagnostic: /MCP contract uploads\.mailbox is missing or unusable/,
-      mutate: (contract) => {
-        contract.uploads.mailbox = null;
-      },
-    },
-  ];
-
-  for (const mutation of contractMutations) {
-    const fixture = makeContractFixture(t);
-    const baseline = runFixtureChecker(fixture);
-    assert.equal(baseline.status, 0, `${mutation.name} baseline: ${baseline.stderr}`);
-
-    const contractPath = path.join(
-      fixture.sdkRoot,
-      `${mcpSourceRoot(fixture.sdkRoot)}/mcp-contract.json`,
-    );
-    mutateJson(contractPath, mutation.mutate);
-    const result = runFixtureChecker(fixture);
-    assert.equal(result.status, 1, mutation.name);
-    assert.match(result.stderr, mutation.diagnostic, mutation.name);
-  }
-
-  const declaredTotalFixture = makeContractFixture(t);
-  const baseline = runFixtureChecker(declaredTotalFixture);
-  assert.equal(baseline.status, 0, baseline.stderr);
-  mutateJson(
-    path.join(
-      declaredTotalFixture.sdkRoot,
-      `${mcpSourceRoot(declaredTotalFixture.sdkRoot)}/mcp-contract.json`,
-    ),
-    (contract) => {
-      contract.tools.count = 999;
-    },
-  );
-  const declaredTotalResult = runFixtureChecker(declaredTotalFixture);
-  assert.equal(declaredTotalResult.status, 0, declaredTotalResult.stderr);
 });
 
 test("accepts both TS package identities while retaining both renamed CLI launchers", (t) => {
@@ -734,114 +531,8 @@ test("rejects a stale v2 Go module after accepting the v3 producer", (t) => {
   assert.match(staleRenamed.stderr, /Go module expected qubrics\.com\/go\/v4, found qubrics\.com\/go\/v3\n/);
 });
 
-test("requires consistent package publication guidance in the setup guide and case 7", (t) => {
-  for (const location of ["guide", "expected_output", "expectations"]) {
-    const fixture = makeContractFixture(t);
-    const baseline = runFixtureChecker(fixture);
-    assert.equal(baseline.status, 0, `${location} baseline: ${baseline.stderr}`);
-    if (location === "guide") {
-      replaceFixtureText(
-        path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md"),
-        "targets the released",
-        "targets the unpublished",
-      );
-    } else {
-      mutateJson(
-        path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/evals/evals.json"),
-        (value) => {
-          const compatibility = value.evals.find((entry) => entry.id === 7);
-          if (location === "expected_output") {
-            compatibility.expected_output = compatibility.expected_output.replaceAll(
-              "distinguishes the released",
-              "distinguishes the unpublished",
-            );
-          } else {
-            compatibility.expectations = compatibility.expectations.map((text) =>
-              text.replaceAll(
-                "distinguishes the released",
-                "distinguishes the unpublished",
-              ),
-            );
-          }
-        },
-      );
-    }
-
-    const contradictedRelease = runFixtureChecker(fixture);
-    assert.equal(contradictedRelease.status, 1, location);
-    assert.match(
-      contradictedRelease.stderr,
-      /MCP package identity\/version guidance drift/,
-      location,
-    );
-  }
-});
-
-test("rejects substring matches for published contract values and sync fields", (t) => {
+test("rejects substring matches for sync fields", (t) => {
   const escaped = [];
-  const mutations = [
-    ["prerelease version", "version", (value) => `${value}-rc.1`],
-    ["longer version", "version", (value) => `${value}0`],
-    ["package suffix", "identity", (value) => `${value}-extra`],
-    ["larger total", "total", (value) => `1${value}`],
-    ["fractional total", "total", (value) => `${value}.5`],
-    ["negative total", "total", (value) => `-${value}`],
-    ["exponential total", "total", (value) => `${value}e2`],
-    ["range total", "total", (value) => `${value}-${Number(value) + 1}`],
-  ];
-  for (const location of ["guide", "expected_output", "expectations"]) {
-    for (const [name, field, replace] of mutations) {
-      const fixture = makeContractFixture(t);
-      const baseline = runFixtureChecker(fixture);
-      assert.equal(baseline.status, 0, baseline.stderr);
-      const contract = JSON.parse(readFileSync(contractPath(fixture), "utf8"));
-      const values = {
-        ...contract.package,
-        total: Object.values(contract.tools.by_surface).flat().length,
-      };
-      const value = String(values[field]);
-      const replacement = replace(value);
-      const diagnostic = field === "total"
-        ? /MCP tool catalogue count guidance drift/
-        : /MCP package identity\/version guidance drift/;
-      if (location === "guide") {
-        const guidePath = path.join(
-          fixture.skillsRoot,
-          "skills/qubrics-mcp-setup/SKILL.md",
-        );
-        const original = readFileSync(guidePath, "utf8");
-        const guideLine = field === "total" ? /^Its catalogue contains .+$/m : /^This guide targets .+$/m;
-        const changed = original.replace(guideLine, (line) =>
-          line.replaceAll(value, replacement),
-        );
-        assert.notEqual(changed, original);
-        writeFileSync(guidePath, changed);
-      } else {
-        mutateJson(
-          path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/evals/evals.json"),
-          (document) => {
-            const compatibility = document.evals.find((entry) => entry.id === 7);
-            if (location === "expected_output") {
-              compatibility.expected_output = compatibility.expected_output.replaceAll(
-                value,
-                replacement,
-              );
-            } else {
-              compatibility.expectations = compatibility.expectations.map((text) =>
-                text.replaceAll(value, replacement),
-              );
-            }
-          },
-        );
-      }
-      const result = runFixtureChecker(fixture);
-      if (result.status === 0) escaped.push(`${location}: ${name}`);
-      else {
-        assert.equal(result.status, 1, result.stderr);
-        assert.match(result.stderr, diagnostic, `${location}: ${name}`);
-      }
-    }
-  }
   for (const surface of ["messages", "folders", "threads"]) {
     const fixture = makeContractFixture(t);
     const baseline = runFixtureChecker(fixture);
@@ -866,289 +557,44 @@ test("rejects substring matches for published contract values and sync fields", 
   );
 });
 
-test("matches MCP contract fields only at their publishing locations", (t) => {
-  const mutations = [
-    {
-      name: "package identity",
-      diagnostic: /MCP package identity\/version guidance drift/,
-      mutate: (contract) => {
-        contract.package.identity = "future-sendmux-mcp";
-      },
-    },
-    {
-      name: "ordered protocols",
-      diagnostic: /MCP protocol guidance drift/,
-      mutate: (contract) => {
-        contract.protocols.reverse();
-      },
-    },
-    {
-      name: "tool object and per-surface count",
-      diagnostic: /MCP tool catalogue count guidance drift/,
-      mutate: (contract) => {
-        contract.tools.by_surface.mailbox.pop();
-      },
-    },
-    {
-      name: "hosted resource",
-      diagnostic: /MCP hosted resource guidance drift/,
-      mutate: (contract) => {
-        contract.hosted.resource = "https://future.example/mcp";
-      },
-    },
-    {
-      name: "hosted transport",
-      diagnostic: /MCP hosted transport guidance drift/,
-      mutate: (contract) => {
-        contract.hosted.transports = ["future-transport"];
-      },
-    },
-    {
-      name: "inline decoded maximum",
-      diagnostic: /MCP inline decoded bound guidance drift/,
-      mutate: (contract) => {
-        contract.uploads.inline_decoded_max_bytes += 1;
-      },
-    },
-    {
-      name: "Mailbox modes",
-      diagnostic: /MCP Mailbox upload modes guidance drift/,
-      mutate: (contract) => {
-        contract.uploads.mailbox.modes = ["content_base64"];
-      },
-    },
-    {
-      name: "Mailbox presigned maximum",
-      diagnostic: /MCP Mailbox presigned maximum guidance drift/,
-      mutate: (contract) => {
-        contract.uploads.mailbox.presigned_max_bytes += 1;
-      },
-    },
-    {
-      name: "Mailbox request maximum",
-      diagnostic: /MCP Mailbox request-schema maximum guidance drift/,
-      mutate: (contract) => {
-        contract.uploads.mailbox.request_schema_max_bytes += 1;
-      },
-    },
-    {
-      name: "Sending limit authority remains the upload intent response",
-      diagnostic: /MCP Sending limit authority guidance drift/,
-      mutate: (contract) => {
-        contract.uploads.sending.limit_authority =
-          "upload intent request max_size_bytes";
-      },
-    },
-    {
-      name: "Sending request maximum",
-      diagnostic: /MCP Sending request-schema maximum guidance drift/,
-      mutate: (contract) => {
-        contract.uploads.sending.request_schema_max_bytes = 7654321;
-      },
-    },
-  ];
-
-  for (const mutation of mutations) {
-    const fixture = makeContractFixture(t);
-    const baseline = runFixtureChecker(fixture);
-    assert.equal(baseline.status, 0, `${mutation.name} baseline: ${baseline.stderr}`);
-    mutateJson(contractPath(fixture), mutation.mutate);
-    const result = runFixtureChecker(fixture);
-    assert.equal(result.status, 1, mutation.name);
-    assert.match(result.stderr, mutation.diagnostic, mutation.name);
-    if (mutation.name === "tool object and per-surface count") {
-      assert.doesNotMatch(
-        result.stderr,
-        /CLI Management command count guidance drift/,
-      );
-    }
-  }
-
-  const futureVersionFixture = makeContractFixture(t);
-  const baseline = runFixtureChecker(futureVersionFixture);
+test("rejects retired MCP tools, the retired local MCP package and unknown execute operations", (t) => {
+  const baselineRoot = makeSkillsFixture(t);
+  appendToGettingStarted(baselineRoot, "Pass `mailbox_ids`, `mailbox_email` and `sending_accounts`; build a sendingClient with mailboxClientOptions.");
+  const baseline = runChecker(baselineRoot);
   assert.equal(baseline.status, 0, baseline.stderr);
-  const contract = JSON.parse(readFileSync(contractPath(futureVersionFixture), "utf8"));
-  const versionParts = contract.package.version.split(".").map(Number);
-  const futureVersion = `${versionParts[0]}.${versionParts[1]}.${versionParts[2] + 1}`;
-  mutateJson(contractPath(futureVersionFixture), (value) => {
-    value.package.version = futureVersion;
-  });
-  for (const relativePath of [
-    "skills/qubrics-mcp-setup/SKILL.md",
-    "skills/qubrics-mcp-setup/evals/evals.json",
+
+  for (const [text, diagnostic] of [
+    ["Call `mailbox_search_message_snippets` first.", /names retired MCP tool mailbox_search_message_snippets/],
+    ["Call `mailboxWaitForMessage`.", /names unknown operation mailboxWaitForMessage/],
+    ["Call `qubrics_sending_send_email`.", /names retired MCP tool qubrics_sending_send_email/],
+    ["Run `pip install qubrics-mcp`.", /names retired local MCP package or setting qubrics-mcp\b/],
+    ["Run `qubrics-mcp-mailbox`.", /names retired local MCP package or setting qubrics-mcp-mailbox/],
+    ["Set `QUBRICS_MCP_SURFACES`.", /names retired local MCP package or setting QUBRICS_MCP_SURFACES/],
+    ['execute {"endpoint_id": "mailboxWaitForMessage"}', /names unknown operation mailboxWaitForMessage/],
   ]) {
-    replaceFixtureText(
-      path.join(futureVersionFixture.skillsRoot, relativePath),
-      contract.package.version,
-      futureVersion,
-    );
-  }
-  const movedTogether = runFixtureChecker(futureVersionFixture);
-  assert.equal(movedTogether.status, 0, movedTogether.stderr);
-
-  replaceFixtureText(
-    path.join(
-      futureVersionFixture.skillsRoot,
-      "skills/qubrics-mcp-setup/evals/evals.json",
-    ),
-    futureVersion,
-    contract.package.version,
-  );
-  const staleEval = runFixtureChecker(futureVersionFixture);
-  assert.equal(staleEval.status, 1);
-  assert.match(staleEval.stderr, /MCP package identity\/version guidance drift/);
-
-  const exactProtocolFixture = makeContractFixture(t);
-  const exactProtocolBaseline = runFixtureChecker(exactProtocolFixture);
-  assert.equal(exactProtocolBaseline.status, 0, exactProtocolBaseline.stderr);
-  const protocolContract = JSON.parse(
-    readFileSync(contractPath(exactProtocolFixture), "utf8"),
-  );
-  const removedProtocol = protocolContract.protocols.at(-1);
-  mutateJson(contractPath(exactProtocolFixture), (value) => {
-    value.protocols.pop();
-  });
-  const staleProtocol = runFixtureChecker(exactProtocolFixture);
-  assert.equal(staleProtocol.status, 1);
-  assert.match(staleProtocol.stderr, /MCP protocol guidance drift/);
-  for (const relativePath of [
-    "skills/qubrics-mcp-setup/SKILL.md",
-    "skills/qubrics-mcp-setup/evals/evals.json",
-  ]) {
-    const filePath = path.join(exactProtocolFixture.skillsRoot, relativePath);
-    const text = readFileSync(filePath, "utf8");
-    const updated = text
-      .replaceAll(` and \`${removedProtocol}\``, "")
-      .replaceAll(` and ${removedProtocol}`, "");
-    assert.notEqual(updated, text, `${removedProtocol} must be published in ${relativePath}`);
-    writeFileSync(filePath, updated);
-  }
-  const movedProtocol = runFixtureChecker(exactProtocolFixture);
-  assert.equal(movedProtocol.status, 0, movedProtocol.stderr);
-
-  const futureModeFixture = makeContractFixture(t);
-  const futureModeBaseline = runFixtureChecker(futureModeFixture);
-  assert.equal(futureModeBaseline.status, 0, futureModeBaseline.stderr);
-  const oldMode = "presign_upload_url";
-  const futureMode = "external_upload_url";
-  mutateJson(contractPath(futureModeFixture), (contract) => {
-    contract.uploads.mailbox.modes = contract.uploads.mailbox.modes.map((mode) =>
-      mode === oldMode ? futureMode : mode,
-    );
-    const uploadTool = contract.tools.by_surface.mailbox.find(
-      (tool) => tool.name === contract.uploads.mailbox.tool,
-    );
-    uploadTool.input_schema.properties[futureMode] =
-      uploadTool.input_schema.properties[oldMode];
-    delete uploadTool.input_schema.properties[oldMode];
-  });
-  for (const skillName of [
-    "qubrics-mcp-setup",
-    "qubrics-attachments",
-    "qubrics-mailbox-agent",
-    "qubrics-token-efficient-usage",
-  ]) {
-    replaceFixtureText(
-      path.join(futureModeFixture.skillsRoot, `skills/${skillName}/SKILL.md`),
-      oldMode,
-      futureMode,
-    );
-  }
-  const movedMode = runFixtureChecker(futureModeFixture);
-  assert.equal(movedMode.status, 0, movedMode.stderr);
-});
-
-test("requires the Sending response size authority in each publishing skill", (t) => {
-  const publishingSkills = [
-    {
-      name: "qubrics-mcp-setup",
-      responseText: "its returned `max_size_bytes`",
-      requestText: "its requested `max_size_bytes`",
-    },
-    {
-      name: "qubrics-attachments",
-      responseText: "upload intent's returned `max_size_bytes`",
-      requestText: "upload intent's requested `max_size_bytes`",
-    },
-    {
-      name: "qubrics-send-email",
-      responseText: "upload intent's returned `max_size_bytes`",
-      requestText: "upload intent's requested `max_size_bytes`",
-    },
-    {
-      name: "qubrics-token-efficient-usage",
-      responseText: "upload intent's returned `max_size_bytes`",
-      requestText: "upload intent's requested `max_size_bytes`",
-    },
-  ];
-  const mutations = [
-    {
-      name: "returned field",
-      text: () => ["max_size_bytes", "max_attachment_bytes"],
-    },
-    {
-      name: "response relation",
-      text: (skill) => [skill.responseText, skill.requestText],
-    },
-  ];
-
-  for (const skill of publishingSkills) {
-    for (const mutation of mutations) {
-      const fixture = makeContractFixture(t);
-      const baseline = runFixtureChecker(fixture);
-      assert.equal(
-        baseline.status,
-        0,
-        `${skill.name} ${mutation.name} baseline: ${baseline.stderr}`,
-      );
-      const [currentText, replacement] = mutation.text(skill);
-      replaceFixtureText(
-        path.join(fixture.skillsRoot, `skills/${skill.name}/SKILL.md`),
-        currentText,
-        replacement,
-      );
-
-      const result = runFixtureChecker(fixture);
-      assert.equal(result.status, 1, `${skill.name} ${mutation.name}`);
-      assert.match(
-        result.stderr,
-        /MCP Sending limit authority guidance drift/,
-        `${skill.name} ${mutation.name}`,
-      );
-    }
+    const fixtureRoot = makeSkillsFixture(t);
+    appendToGettingStarted(fixtureRoot, text);
+    const result = runChecker(fixtureRoot);
+    assert.equal(result.status, 1, text);
+    assert.match(result.stderr, diagnostic, text);
   }
 });
 
-test("keeps MCP file_path guidance aligned in both contract directions", (t) => {
-  const schemaAddsFilePath = makeContractFixture(t);
-  let baseline = runFixtureChecker(schemaAddsFilePath);
-  assert.equal(baseline.status, 0, baseline.stderr);
-  mutateJson(contractPath(schemaAddsFilePath), (contract) => {
-    const uploadTool = contract.tools.by_surface.mailbox.find(
-      (tool) => tool.name === "mailbox_upload_attachment",
+test("requires the two-tool hosted MCP setup guidance", (t) => {
+  for (const [current, replacement, diagnostic] of [
+    ["exactly two tools", "two tools", /missing hosted MCP exactly two tools guidance/],
+    ["`endpoint_id`", "`id`", /missing hosted MCP execute endpoint_id input guidance/],
+  ]) {
+    const fixtureRoot = makeSkillsFixture(t);
+    replaceFixtureText(
+      path.join(fixtureRoot, "skills/qubrics-mcp-setup/SKILL.md"),
+      current,
+      replacement,
     );
-    assert.ok(uploadTool, "mailbox upload tool must exist");
-    uploadTool.input_schema.properties.file_path = { type: "string" };
-  });
-  let result = runFixtureChecker(schemaAddsFilePath);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /MCP file_path guidance drift/);
-
-  const guidanceRecommendsFilePath = makeContractFixture(t);
-  baseline = runFixtureChecker(guidanceRecommendsFilePath);
-  assert.equal(baseline.status, 0, baseline.stderr);
-  const attachmentPath = path.join(
-    guidanceRecommendsFilePath.skillsRoot,
-    "skills/qubrics-attachments/SKILL.md",
-  );
-  replaceFixtureText(
-    attachmentPath,
-    "MCP tools do not accept `file_path` or read shared filesystem roots",
-    "MCP tools accept and recommend `file_path` from shared filesystem roots",
-  );
-  result = runFixtureChecker(guidanceRecommendsFilePath);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /MCP file_path guidance drift/);
+    const result = runChecker(fixtureRoot);
+    assert.equal(result.status, 1, current);
+    assert.match(result.stderr, diagnostic, current);
+  }
 });
 
 test("derives CLI surface counts separately from the generated operations manifest", (t) => {

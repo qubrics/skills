@@ -4,34 +4,34 @@
     {
       "id": 0,
       "prompt": "I have an smx_mbx_ Qubrics key or smx_agent_ token and want my coding agent to make a harmless first mailbox call. What should it do?",
-      "expected_output": "The answer chooses the mailbox surface, refuses to request the raw key in chat, explains smx_agent_ is scope-limited, and recommends mailbox_get_me or qubrics mailbox:me:get --json as the first call.",
+      "expected_output": "The answer chooses the mailbox surface, refuses to request the raw key in chat, explains smx_agent_ is scope-limited, and recommends mailboxGetMe through MCP execute or qubrics mailbox:me:get --json as the first call.",
       "files": [],
       "expectations": [
         "The output says smx_mbx_ or scoped smx_agent_ works for mailbox work.",
         "The output does not ask the user to paste the API key.",
-        "The output names mailbox_get_me or qubrics mailbox:me:get --json.",
+        "The output names mailboxGetMe or qubrics mailbox:me:get --json.",
         "The output does not recommend a root key for mailbox work."
       ]
     },
     {
       "id": 1,
       "prompt": "I have an smx_root_ key and need to check that Qubrics management access works without creating anything.",
-      "expected_output": "The answer chooses the management surface and recommends a small read-only list call such as management_list_mailboxes or qubrics management:mailboxes:list --query limit=1 --json.",
+      "expected_output": "The answer chooses the management surface and recommends a small read-only list call such as managementListMailboxes or qubrics management:mailboxes:list --query limit=1 --json.",
       "files": [],
       "expectations": [
         "The output says smx_root_ is the key prefix for management work.",
         "The output recommends a read-only management first call.",
-        "The output includes management_list_mailboxes or qubrics management:mailboxes:list --query limit=1 --json.",
+        "The output includes managementListMailboxes or qubrics management:mailboxes:list --query limit=1 --json.",
         "The output avoids create, update, delete, or send operations."
       ]
     },
     {
       "id": 2,
       "prompt": "When should I use Qubrics MCP, the qubrics CLI, or a Qubrics SDK for setup?",
-      "expected_output": "The answer prioritises MCP for connected agents with curated tools, CLI for one-shot terminal work, and SDKs for application code.",
+      "expected_output": "The answer prioritises hosted MCP (search, then execute) for connected agents, CLI for one-shot terminal work, and SDKs for application code.",
       "files": [],
       "expectations": [
-        "The output recommends MCP first when a relevant server is connected and the tool is curated.",
+        "The output recommends MCP first when the hosted server is connected and search returns the needed operation.",
         "The output recommends the qubrics CLI with --json for one-shot terminal work.",
         "The output recommends SDKs for application code.",
         "The output does not claim MCP covers every Qubrics operation."

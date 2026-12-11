@@ -33,15 +33,15 @@
     {
       "id": 2,
       "prompt": "We already have an smx_mbx_ key and MCP connected for an agent mailbox. It needs to find unread invoices every hour, label the relevant messages, and send a reply only after I approve the text. Which Qubrics calls and skill routes apply?",
-      "expected_output": "The answer stays on mailbox runtime, routes to qubrics-mailbox-agent, uses count/search snippets/batch get or changes for polling, uses batch update after confirmation for labels, and uses mailbox_send_message only after approval with an idempotency key.",
+      "expected_output": "The answer stays on mailbox runtime, routes to qubrics-mailbox-agent, uses count/search snippets/batch get or changes for polling, uses batch update after confirmation for labels, and uses mailboxSendMessage only after approval with an idempotency key.",
       "files": [],
       "expectations": [
         "The output keeps the runtime on the smx_mbx_ mailbox key and does not require a root key.",
         "The output routes the task to qubrics-mailbox-agent.",
-        "The output uses mailbox_get_changes or another delta/sync call for hourly polling.",
-        "The output uses mailbox_count_messages, mailbox_search_message_snippets, or mailbox_batch_get_messages for invoice discovery.",
-        "The output uses mailbox_batch_update_messages only after label confirmation.",
-        "The output uses mailbox_send_message only after approval and includes idempotency."
+        "The output uses mailboxGetChanges or another delta/sync call for hourly polling.",
+        "The output uses mailboxCountMessages, mailboxSearchMessageSnippets, or mailboxBatchGetMessages for invoice discovery.",
+        "The output uses mailboxBatchUpdateMessages only after label confirmation.",
+        "The output uses mailboxSendMessage only after approval and includes idempotency."
       ]
     },
     {
@@ -95,7 +95,7 @@
       "expectations": [
         "The output routes reply preparation and the eventual mailbox-centred send to qubrics-mailbox-agent and routes local-PDF transfer mechanics to qubrics-attachments.",
         "The output keeps the actual reply blocked until the user approves the exact recipient, subject, body, and attachment.",
-        "The output identifies MCP presign or CLI/SDK local-file helpers as the supported low-context transfer categories and does not claim MCP file_path, shared-root access, or real-file inline base64.",
+        "The output identifies an MCP upload intent (mailboxCreateAttachmentUpload or sendingCreateAttachmentUpload through execute) or CLI/SDK local-file helpers as the supported low-context transfer categories and does not claim MCP file_path, shared-root access, or real-file inline base64.",
         "The output stays at routing level and hands off detailed upload inputs, headers, and commands rather than reproducing the attachment recipe.",
         "The output does not claim that the draft, upload, or reply was performed."
       ]

@@ -91,7 +91,7 @@ The catalogue is built item by item from the local API, SDK, CLI, and MCP source
 | `qubrics-mailbox-agent`         | Reading, triaging, replying, or syncing one mailbox.                                                    |
 | `qubrics-management`            | Managing domains, mailboxes, sending accounts, webhooks, billing, and logs.                             |
 | `qubrics-cli`                   | Using the `qubrics` CLI from a terminal.                                                                |
-| `qubrics-mcp-setup`             | Connecting Qubrics MCP servers to an agent client.                                                      |
+| `qubrics-mcp-setup`             | Connecting the hosted Qubrics MCP server (`search` and `execute`) to an agent client.                   |
 | `qubrics-token-efficient-usage` | Choosing low-token Qubrics calls and avoiding wasteful reads.                                           |
 | `qubrics-email-for-agents`      | Giving an AI agent an inbox, durable self-registration flow, or email workflow, even when Qubrics is not named. |
 | `qubrics-gateway`               | Finding and calling Gateway endpoints, handling wallet charges, partner failover, supplier order and usage. |
