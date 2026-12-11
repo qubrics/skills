@@ -10,7 +10,7 @@
     "sdk": "a548eb230d2f94f636a3c7c8ab57dacef134488b"
   },
   "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
-  "rationale": "Mailbox reads over hosted MCP now use search and execute with mailboxGetConnection, mailboxSearchMessageSnippets, mailboxListMessages, mailboxCountMessages and mailboxBatchGetMessages. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and CLI, SDK and authentication guidance is unchanged (source-review.md).",
+  "rationale": "Mailbox reads over hosted MCP now use search and execute with mailboxGetConnection, mailboxSearchMessageSnippets, mailboxListMessages, mailboxCountMessages and mailboxBatchGetMessages. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and the hosted MCP tools and sign-in options follow qubrics/qubrics#1390, qubrics/qubrics#1392 and spec A57 (source-review.md).",
   "evidence": [
     {
       "path": "skills/qubrics-agent-email-inbox/SKILL.md",
@@ -18,7 +18,7 @@
     },
     {
       "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
-      "sha256": "27dd2258d6c06f65a4459d51f28489ac4d0da19bc73874e288b468ce06483ba5"
+      "sha256": "8f52bb4a5d6e02ec3b49c4cc1e7edb7e5dc9cb8c404231b52bfd2d80704a07f9"
     }
   ]
 }
