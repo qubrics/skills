@@ -187,6 +187,19 @@ test("MCP namespace selection rejects missing or unsupported project identity", 
   }
 });
 
+test("an SDK without the retired MCP package passes unless a skill still selects its contract", (t) => {
+  const f = fixture(t);
+  rmSync(join(f.sdk, "packages/python/mcp"), { recursive: true });
+  f.descriptor.sources.sdk.revision = f.commit(f.sdk); f.save();
+  const retired = f.run("--inspect-candidate", f.candidate);
+  assert.notEqual(retired.status, 0);
+  assert.match(retired.stderr, /no longer has the retired MCP contract/);
+  for (const mapping of Object.values(f.policy.dependencies)) delete mapping.mcp;
+  f.json(join(f.skills, "skill-compatibility.json"), f.policy);
+  f.descriptor.skills.proposedRevision = f.commit(f.skills); f.save();
+  assert.deepEqual(f.inspect().sources.sdk.snapshots, {});
+});
+
 test("canonical Python selectors retain legacy acceptance and bind renamed public paths and scripts", (t) => {
   const f = fixture(t);
   const components = ["mailbox", "sending", "core", "mcp"];

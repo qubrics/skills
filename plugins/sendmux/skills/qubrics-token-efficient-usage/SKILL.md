@@ -291,4 +291,4 @@ When retrying application code, prefer SDK retry helpers only for safe reads or 
 - Mailbox read/search/sync/triage/reply details: `qubrics-mailbox-agent`.
 - Management domains, mailboxes, webhooks, billing, logs: `qubrics-management`.
 - CLI syntax and profiles: `qubrics-cli`.
-- MCP installation and client config: `qubrics-mcp-setup`.
+- Hosted MCP client config: `qubrics-mcp-setup`.

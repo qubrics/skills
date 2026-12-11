@@ -118,14 +118,17 @@ function pythonSourceFile(source, file) {
 function sdkContracts(source, base) {
   assert(source?.root, "Missing SDK source");
   const sdk = committed(resolve(base, source.root), source.revision);
-  const { root: mcpRoot } = pythonPackage(sdk, "mcp");
-  const mcp = JSON.parse(sdk.read(`${mcpRoot}/mcp-contract.json`));
-  assert(Object.keys(mcp.tools?.by_surface ?? {}).length > 0, "Missing MCP tool contract");
-  assert(Object.keys(mcp.provenance?.sources ?? {}).length > 0, "Missing MCP contract provenance");
-  for (const [file, digest] of Object.entries(mcp.provenance.sources)) {
-    assert(hash(sdk.read(`${mcpRoot}/${safePath(file)}`)) === digest, `Stale MCP contract provenance: ${file}`);
+  // The local MCP package is retired. Only a legacy lane that still selects its contract needs it.
+  const mcpRoot = sdk.files("packages/python/mcp/pyproject.toml").length ? pythonPackage(sdk, "mcp").root : null;
+  const mcp = mcpRoot ? JSON.parse(sdk.read(`${mcpRoot}/mcp-contract.json`)) : null;
+  if (mcp) {
+    assert(Object.keys(mcp.tools?.by_surface ?? {}).length > 0, "Missing MCP tool contract");
+    assert(Object.keys(mcp.provenance?.sources ?? {}).length > 0, "Missing MCP contract provenance");
+    for (const [file, digest] of Object.entries(mcp.provenance.sources)) {
+      assert(hash(sdk.read(`${mcpRoot}/${safePath(file)}`)) === digest, `Stale MCP contract provenance: ${file}`);
+    }
+    delete mcp.provenance;
   }
-  delete mcp.provenance;
   const match = sdk.read(`${cliRoot}/generated/operations.ts`).match(/export const operations = ([\s\S]*?) as const satisfies/);
   assert(match, "Missing CLI operations contract");
   // Generated values are JSON. Quote only the outer identifier keys; never
@@ -133,7 +136,7 @@ function sdkContracts(source, base) {
   const operations = JSON.parse(match[1].replace(/^  ([A-Za-z_$][\w$]*):/gm, '  "$1":').replace(/,\s*}$/, "}"));
   assert(Object.keys(operations).length > 0, "Empty CLI operations contract");
   const cli = { operations, source: sdk };
-  const snapshots = Object.fromEntries(["app", "sending"].map((name) => [`openapi-${name}.json`, hash(sdk.read(`${mcpRoot}/openapi/openapi-${name}.json`))]));
+  const snapshots = mcpRoot ? Object.fromEntries(["app", "sending"].map((name) => [`openapi-${name}.json`, hash(sdk.read(`${mcpRoot}/openapi/openapi-${name}.json`))])) : {};
   return { contracts: { mcp, cli, source: sdk }, identity: { revision: source.revision, snapshots } };
 }
 
@@ -204,6 +207,7 @@ function selectedContracts(mapping, contracts) {
       }));
     }
   }
+  if (mapping.mcp?.length || mapping.mcpSetup || mapping.mcpCatalog) assert(contracts.mcp, "The SDK revision no longer has the retired MCP contract this skill selects");
   if (mapping.mcp?.length) {
     const tools = Object.values(contracts.mcp.tools.by_surface).flat();
     selected.mcp = mapping.mcp.map((name) => {

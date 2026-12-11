@@ -96,7 +96,7 @@ API key header:
 Client notes:
 
 - Cline IDE extension: open **Configure MCP Servers**. For the Qubrics entry, set `type` to `streamableHttp`; omission defaults to legacy SSE. Use literal `${env:NAME}` references in `headers`.
-- Cline CLI: use the `cline mcp` wizard rather than assuming the IDE's config path or interpolation. Use explicit `type: "streamableHttp"` and `url`. The CLI does not expand `${env:NAME}` in MCP JSON; do not configure an API key header through an unexpanded secret reference.
+- Cline CLI: use the `cline mcp` wizard rather than assuming the IDE's config path or interpolation. Use explicit `type: "streamableHttp"` and `url`. Use **Authorize OAuth** in the wizard for hosted OAuth. The CLI does not expand `${env:NAME}` in MCP JSON; do not configure an API key header through an unexpanded secret reference. Without OAuth, the user types the `Authorization: Bearer <key>` header into the wizard's remote-server header prompt, which saves it in the user-level `~/.cline/data/settings/cline_mcp_settings.json`, never a project file. Do not pass the key with `cline mcp add --header`, which puts it in process arguments. If the user will not store the key there, use the `qubrics` CLI or an SDK instead of MCP.
 
 ## Claude Code
 

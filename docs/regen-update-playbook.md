@@ -6,9 +6,9 @@ Use this playbook before publishing the pack, and whenever the Qubrics OpenAPI, 
 
 - Skills pack: `/path/to/sendmux-skills`
 - Docs/OpenAPI snapshots: `/path/to/sendmux-docs`
-- SDK/CLI/MCP packages: `/path/to/sendmux-sdk`
+- SDK/CLI packages: `/path/to/sendmux-sdk`
 
-Set both source paths in the shell you use for the drift checks. Use an SDK checkout at the release documented in the MCP setup skill.
+Set both source paths in the shell you use for the drift checks. Use an SDK checkout at `releaseInputs.sdkRevision` in `skill-compatibility.json`.
 
 ```bash
 export SENDMUX_DOCS=/path/to/sendmux-docs
@@ -28,10 +28,10 @@ The script checks that:
 - Sending OpenAPI still exposes `POST /emails/send` and `POST /emails/send/batch`.
 - Mailbox OpenAPI still exposes batch, count, snippet, changes, event, and query-changes endpoints.
 - CLI metadata still exposes the `qubrics` and compatibility `sendmux` binaries and `mailbox`, `management`, `profiles`, and `sending` topics.
-- MCP curation still contains the low-token mailbox, management, and sending tools taught by the skills.
+- The MCP setup skill teaches the hosted server as exactly two tools, `search` and `execute`. No skill names a retired per-operation MCP tool, the retired local MCP package or its settings, and every operation id written as code or as an `execute` `endpoint_id` exists in the pinned OpenAPI documents.
 - SDK package manifests still use the names referenced by the skills.
 - The pack still contains all 11 expected skill folders and catalogue entries.
-- The skill corpus still teaches key prefixes, idempotency, conditional requests, cursor pagination, MCP servers, and efficient tool aliases.
+- The skill corpus still teaches key prefixes, idempotency, conditional requests, cursor pagination, the hosted MCP server, and efficient operation ids.
 
 If the script fails, treat the error as a source-to-skill drift signal. Update the affected skill text, evals, README, or metadata, then rerun the script.
 
@@ -51,7 +51,7 @@ If the script fails, treat the error as a source-to-skill drift signal. Update t
    - Mailbox API or `@qubrics/mailbox`: `qubrics-mailbox-agent`, `qubrics-token-efficient-usage`, `qubrics-email-for-agents`.
    - Management API or `@qubrics/management`: `qubrics-management`, `qubrics-token-efficient-usage`, `qubrics-email-for-agents`.
    - CLI package: `qubrics-cli`, plus task skills that include CLI examples.
-   - MCP package: `qubrics-mcp-setup`, plus task skills that name MCP tools.
+   - Hosted MCP server (`search` and `execute`): `qubrics-mcp-setup`, plus task skills that name operation ids for `execute`.
    - Install or catalogue metadata: `README.md`, `skills.sh.json`, and affected `agents/openai.yaml` files.
 
 3. Update affected files surgically:

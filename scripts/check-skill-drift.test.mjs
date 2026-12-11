@@ -21,25 +21,11 @@ const checkerPath = path.join(repoRoot, "scripts/check-skill-drift.mjs");
 const sdkRoot =
   process.env.SENDMUX_SDK ||
   "/Users/rj/Desktop/GIT-REPOS/sendmux-sdk";
-function mcpSourceRoot(root) {
-  const project = readFileSync(path.join(root, "packages/python/mcp/pyproject.toml"), "utf8").split(/^\[project\][ \t]*$/m)[1]?.split(/^\[/m)[0];
-  const name = project?.match(/^name[ \t]*=[ \t]*(["'])([^"'\r\n]+)\1[ \t]*(?:#.*)?$/m)?.[2];
-  assert.ok(name === "sendmux-mcp" || name === "qubrics-mcp", "fixture requires a supported MCP identity");
-  return `packages/python/mcp/${name === "qubrics-mcp" ? "qubrics/mcp" : "sendmux_mcp"}`;
-}
-const sourceMcpRoot = mcpSourceRoot(sdkRoot);
+const releaseInputs = JSON.parse(readFileSync(path.join(repoRoot, "skill-compatibility.json"), "utf8")).releaseInputs;
 const appOpenApi =
-  process.env.SENDMUX_APP_OPENAPI ||
-  path.join(
-    sdkRoot,
-    `${sourceMcpRoot}/openapi/openapi-app.json`,
-  );
+  process.env.SENDMUX_APP_OPENAPI || path.join(repoRoot, releaseInputs.app.openapi);
 const sendingOpenApi =
-  process.env.SENDMUX_SENDING_OPENAPI ||
-  path.join(
-    sdkRoot,
-    `${sourceMcpRoot}/openapi/openapi-sending.json`,
-  );
+  process.env.SENDMUX_SENDING_OPENAPI || path.join(repoRoot, releaseInputs.sending.openapi);
 const publicSkillEntries = [
   "SKILL.md",
   "evals",
@@ -67,12 +53,6 @@ const minimalSdkFiles = [
   "packages/python/sending/pyproject.toml",
   "packages/python/mailbox/pyproject.toml",
   "packages/python/management/pyproject.toml",
-  "packages/python/mcp/pyproject.toml",
-  `${sourceMcpRoot}/curation.py`,
-  `${sourceMcpRoot}/config.py`,
-  `${sourceMcpRoot}/hosted.py`,
-  `${sourceMcpRoot}/mcp-contract.json`,
-  "packages/python/mcp/README.md",
   ...["sdk", "sending", "mailbox", "management"].map((component) => {
     const directory = `packages/ruby/${component}`;
     const name = existsSync(path.join(sdkRoot, `${directory}/qubrics-${component}.gemspec`))
@@ -163,13 +143,6 @@ function mutateJson(filePath, mutate) {
   writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function contractPath(fixture) {
-  return path.join(
-    fixture.sdkRoot,
-    `${mcpSourceRoot(fixture.sdkRoot)}/mcp-contract.json`,
-  );
-}
-
 function replaceFixtureText(filePath, currentText, replacement) {
   const text = readFileSync(filePath, "utf8");
   const updated = text.replaceAll(currentText, replacement);
@@ -237,50 +210,12 @@ const argvDirectUpload = [
   "  --data-binary @./report.pdf",
 ].join("\n");
 
-test("accepts the documented generic SENDMUX_API_KEY alongside surface keys", (t) => {
+test("accepts the CLI-documented SENDMUX_API_KEY and QUBRICS_API_KEY", (t) => {
   const fixture = makeContractFixture(t);
   const file = path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md");
-  writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_API_KEY\n`);
+  writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_API_KEY QUBRICS_API_KEY\n`);
   const result = runFixtureChecker(fixture);
   assert.equal(result.status, 0, result.stderr);
-});
-
-test("MCP Python roots follow exact project identities and reject unknown names without a path fallback", (t) => {
-  const fixture = makeContractFixture(t);
-  const originalRoot = mcpSourceRoot(fixture.sdkRoot);
-  const canonicalRoot = "packages/python/mcp/qubrics/mcp";
-  if (originalRoot !== canonicalRoot) {
-    mkdirSync(path.dirname(path.join(fixture.sdkRoot, canonicalRoot)), { recursive: true });
-    renameSync(path.join(fixture.sdkRoot, originalRoot), path.join(fixture.sdkRoot, canonicalRoot));
-  }
-  for (const component of ["sdk", "sending", "mailbox", "management", "mcp"]) {
-    const file = path.join(fixture.sdkRoot, `packages/python/${component}/pyproject.toml`);
-    writeFileSync(file, readFileSync(file, "utf8").replace(/^name\s*=\s*["'][^"']+["']/m, `name = "qubrics-${component}"`));
-  }
-  const pyproject = path.join(fixture.sdkRoot, "packages/python/mcp/pyproject.toml");
-  writeFileSync(pyproject, `[tool.fixture]\nname = "sendmux-mcp"\n${readFileSync(pyproject, "utf8")}`);
-  mutateJson(contractPath(fixture), (contract) => { contract.package.identity = "qubrics-mcp"; });
-  let result = runFixtureChecker(fixture);
-  assert.equal(result.status, 0, result.stderr);
-
-  const legacyRoot = path.join(fixture.sdkRoot, "packages/python/mcp/sendmux_mcp");
-  renameSync(path.join(fixture.sdkRoot, canonicalRoot), legacyRoot);
-  replaceFixtureText(pyproject, 'name = "qubrics-mcp"', 'name = "sendmux-mcp"');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 0, result.stderr);
-
-  replaceFixtureText(pyproject, 'name = "sendmux-mcp"', 'name = "sendmux-mcp" trailing');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 1, "malformed project identity must fail closed");
-  assert.match(result.stderr, /Unsupported MCP project.name: null/);
-  replaceFixtureText(pyproject, 'name = "sendmux-mcp" trailing', 'name = "sendmux-mcp" # valid comment');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 0, result.stderr);
-
-  replaceFixtureText(pyproject, 'name = "sendmux-mcp"', 'name = "other-mcp"');
-  result = runFixtureChecker(fixture);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /Unsupported MCP project.name/);
 });
 
 test("accepts legacy and Qubrics Ruby gemspec filenames only with matching package names", (t) => {
@@ -306,49 +241,24 @@ test("accepts legacy and Qubrics Ruby gemspec filenames only with matching packa
   }
 });
 
-test("rejects a bogus surface API key even when SDK prose mentions it", (t) => {
+test("rejects an env var the CLI does not document", (t) => {
   const fixture = makeContractFixture(t);
-  for (const relativePath of [
-    "skills/qubrics-mcp-setup/SKILL.md",
-    "sdk/packages/python/mcp/README.md",
-  ]) {
-    const file = path.join(fixture.skillsRoot, relativePath);
-    writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_BOGUS_API_KEY\n`);
-  }
+  const file = path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md");
+  writeFileSync(file, `${readFileSync(file, "utf8")}\nSENDMUX_BOGUS_API_KEY\n`);
   const result = runFixtureChecker(fixture);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /undocumented env var SENDMUX_BOGUS_API_KEY/);
   t.diagnostic("SENDMUX_BOGUS_API_KEY rejected with exit 1");
 });
 
-test("validates Qubrics environment aliases against declared MCP surfaces", (t) => {
-  const fixture = makeContractFixture(t);
-  const skill = path.join(fixture.skillsRoot, "skills/qubrics-mcp-setup/SKILL.md");
-  writeFileSync(skill, `${readFileSync(skill, "utf8")}\nQUBRICS_API_KEY QUBRICS_MAILBOX_API_KEY\n`);
-  const valid = runFixtureChecker(fixture);
-  assert.equal(valid.status, 0, valid.stderr);
-  const readme = path.join(fixture.sdkRoot, "packages/python/mcp/README.md");
-  writeFileSync(readme, `${readFileSync(readme, "utf8")}\nQUBRICS_BOGUS_API_KEY\n`);
-  writeFileSync(skill, `${readFileSync(skill, "utf8")}\nQUBRICS_BOGUS_API_KEY\n`);
-  const bogus = runFixtureChecker(fixture);
-  assert.equal(bogus.status, 1);
-  assert.match(bogus.stderr, /undocumented env var QUBRICS_BOGUS_API_KEY/);
-});
-
-test("rejects a surface API key after its surface is removed from SDK SURFACES", (t) => {
-  const fixture = makeContractFixture(t);
-  replaceFixtureText(
-    path.join(fixture.sdkRoot, mcpSourceRoot(fixture.sdkRoot), "config.py"),
-    'SURFACES: tuple[Surface, ...] = ("mailbox", "management", "sending")',
-    'SURFACES: tuple[Surface, ...] = ("management", "sending")',
-  );
-  const readme = path.join(fixture.sdkRoot, "packages/python/mcp/README.md");
-  writeFileSync(readme, `${readFileSync(readme, "utf8")}\nSENDMUX_MAILBOX_API_KEY\n`);
-  appendToGettingStarted(fixture.skillsRoot, "SENDMUX_MAILBOX_API_KEY");
-  const result = runFixtureChecker(fixture);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /undocumented env var SENDMUX_MAILBOX_API_KEY/);
-  t.diagnostic("Removed mailbox surface key rejected with exit 1");
+test("rejects the retired per-surface MCP API key settings", (t) => {
+  for (const envName of ["QUBRICS_MAILBOX_API_KEY", "SENDMUX_SENDING_API_KEY"]) {
+    const fixture = makeContractFixture(t);
+    appendToGettingStarted(fixture.skillsRoot, envName);
+    const result = runFixtureChecker(fixture);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, new RegExp(`names retired local MCP package or setting ${envName}`));
+  }
 });
 
 test("rejects a stale PHP Composer name on the renamed SDK candidate", (t) => {
@@ -649,11 +559,13 @@ test("rejects substring matches for sync fields", (t) => {
 
 test("rejects retired MCP tools, the retired local MCP package and unknown execute operations", (t) => {
   const baselineRoot = makeSkillsFixture(t);
+  appendToGettingStarted(baselineRoot, "Pass `mailbox_ids`, `mailbox_email` and `sending_accounts`; build a sendingClient with mailboxClientOptions.");
   const baseline = runChecker(baselineRoot);
   assert.equal(baseline.status, 0, baseline.stderr);
 
   for (const [text, diagnostic] of [
     ["Call `mailbox_search_message_snippets` first.", /names retired MCP tool mailbox_search_message_snippets/],
+    ["Call `mailboxWaitForMessage`.", /names unknown operation mailboxWaitForMessage/],
     ["Call `qubrics_sending_send_email`.", /names retired MCP tool qubrics_sending_send_email/],
     ["Run `pip install qubrics-mcp`.", /names retired local MCP package or setting qubrics-mcp\b/],
     ["Run `qubrics-mcp-mailbox`.", /names retired local MCP package or setting qubrics-mcp-mailbox/],

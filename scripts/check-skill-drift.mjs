@@ -90,14 +90,37 @@ const hostedMcpSetupGuidance = [
   ["execute endpoint_id input", /`endpoint_id`/],
   ["execute params input", /`params`/],
 ];
-// Retired per-operation MCP tool names and the retired local MCP package.
-const retiredMcpToolName = /\b(?:qubrics_)?(?:mailbox|management|sending)_[a-z]+(?:_[a-z]+)*\b/g;
-const retiredMcpPackage = /\b(?:qubrics|sendmux)-mcp(?:-(?:mailbox|management|sending|hosted))?(?![\w-])|\b(?:QUBRICS|SENDMUX)_MCP_[A-Z_]+\b/g;
-// An execute endpoint_id or SDK function name, both equal to a public OpenAPI operationId.
-const operationIdToken = /\b(?:mailbox|management|sending)[A-Z][A-Za-z]+\b/g;
+// Retired per-operation MCP tool names (local and qubrics_-prefixed hosted forms), the retired
+// local MCP package and its per-surface settings.
+const retiredMcpTools = [
+  "mailbox_batch_delete_messages", "mailbox_batch_get_messages", "mailbox_batch_update_messages",
+  "mailbox_control_draft_schedule", "mailbox_count_messages", "mailbox_create_draft",
+  "mailbox_delete_draft", "mailbox_get_attachment", "mailbox_get_attachment_text",
+  "mailbox_get_changes", "mailbox_get_connection", "mailbox_get_draft", "mailbox_get_identity",
+  "mailbox_get_me", "mailbox_get_message", "mailbox_get_sender_choices", "mailbox_get_session",
+  "mailbox_get_thread", "mailbox_list_body", "mailbox_list_content", "mailbox_list_drafts",
+  "mailbox_list_folders", "mailbox_list_granted_mailboxes", "mailbox_list_identities",
+  "mailbox_list_messages", "mailbox_list_thread_messages", "mailbox_list_threads",
+  "mailbox_read_attachment", "mailbox_request_attachment_text", "mailbox_search_message_snippets",
+  "mailbox_send_draft", "mailbox_send_message", "mailbox_update_draft", "mailbox_update_identity",
+  "mailbox_upload_attachment", "mailbox_wait_for_message", "management_check_mailbox_availability",
+  "management_create_domain", "management_create_mailbox", "management_create_mailbox_key",
+  "management_create_webhook", "management_delete_mailbox_key", "management_get_connection",
+  "management_get_domain", "management_get_domain_zone_file", "management_get_email_log",
+  "management_get_email_metrics", "management_get_mailbox", "management_get_mailbox_cost_usage",
+  "management_get_spend_summary", "management_list_domains", "management_list_email_logs",
+  "management_list_mailboxes", "management_list_webhooks", "management_resume_mailbox",
+  "management_suspend_mailbox", "management_test_webhook", "management_update_mailbox",
+  "management_verify_domain", "sending_create_attachment_upload", "sending_get_attachment",
+  "sending_get_connection", "sending_send_email", "sending_send_email_batch",
+  "sending_upload_attachment",
+];
+const retiredMcpToolName = new RegExp(`\\b(?:qubrics_)?(?:${retiredMcpTools.join("|")})\\b`, "g");
+const retiredMcpPackage = /\b(?:qubrics|sendmux)-mcp(?:-(?:mailbox|management|sending|hosted))?(?![\w-])|\b(?:QUBRICS|SENDMUX)_(?:MCP_[A-Z_]+|(?:MAILBOX|MANAGEMENT|SENDING)_API_KEY)\b/g;
+// An operation id written as code or as an execute endpoint_id; both equal a public OpenAPI operationId.
+const operationIdToken = /(?:`|"endpoint_id":\s*")((?:mailbox|management|sending)[A-Z][A-Za-z]+)(?=[`"])/g;
 
 const allowedSkillOnlyEnv = new Set(["QUBRICS_ROOT_KEY", "QUBRICS_MBX_KEY", "SENDMUX_ROOT_KEY", "SENDMUX_MBX_KEY"]);
-const allowedUnderscoreIdentifiers = new Set(["mailbox_id"]);
 
 const tsPackages = {
   "packages/ts/sdk/package.json": ["@sendmux/sdk", "@qubrics/sdk"],
@@ -119,7 +142,6 @@ const pythonPackages = {
   "packages/python/sending/pyproject.toml": ["sendmux-sending", "qubrics-sending"],
   "packages/python/mailbox/pyproject.toml": ["sendmux-mailbox", "qubrics-mailbox"],
   "packages/python/management/pyproject.toml": ["sendmux-management", "qubrics-management"],
-  "packages/python/mcp/pyproject.toml": ["sendmux-mcp", "qubrics-mcp"],
 };
 
 const rubyPackages = Object.fromEntries(
@@ -185,14 +207,6 @@ const forbiddenAgentOnboardingPatterns = [
 ];
 
 const failures = [];
-const mcpRoot = readMcpRoot();
-
-function readMcpRoot() {
-  const name = tomlProjectName(fullPath(sdkRoot, "packages/python/mcp/pyproject.toml"));
-  if (name === "sendmux-mcp") return "packages/python/mcp/sendmux_mcp";
-  if (name === "qubrics-mcp") return "packages/python/mcp/qubrics/mcp";
-  throw new Error(`Unsupported MCP project.name: ${name}`);
-}
 
 function fail(message) {
   failures.push(message);
@@ -934,9 +948,7 @@ function assertHostedMcpGuidance() {
     const text = readText(filePath);
     const relativePath = path.relative(skillsRoot, filePath);
     for (const [name] of text.matchAll(retiredMcpToolName)) {
-      if (!allowedUnderscoreIdentifiers.has(name)) {
-        fail(`${relativePath} names retired MCP tool ${name}`);
-      }
+      fail(`${relativePath} names retired MCP tool ${name}`);
     }
     for (const [name] of text.matchAll(retiredMcpPackage)) {
       fail(`${relativePath} names retired local MCP package or setting ${name}`);
@@ -953,7 +965,7 @@ function assertExecuteOperationsExist() {
     ),
   );
   for (const filePath of walkCorpusFiles(fullPath(skillsRoot, "skills"))) {
-    for (const [name] of readText(filePath).matchAll(operationIdToken)) {
+    for (const [, name] of readText(filePath).matchAll(operationIdToken)) {
       if (!operationIds.has(name)) {
         fail(`${path.relative(skillsRoot, filePath)} names unknown operation ${name}`);
       }
@@ -962,38 +974,14 @@ function assertExecuteOperationsExist() {
 }
 
 function assertOfficialSendmuxEnvOnly() {
-  const configText = readText(fullPath(sdkRoot, `${mcpRoot}/config.py`));
-  const surfacesDeclaration = configText.match(/^SURFACES:[^\n=]*=\s*\(([^)]*)\)/m)?.[1];
-  const surfaces = [...(surfacesDeclaration || "").matchAll(/["']([^"']+)["']/g)].map((match) => match[1]);
-  const keyTemplate = configText.match(/env_value\(f["']([^"']*\{surface\.upper\(\)\}[^"']*)["']\)/)?.[1];
-  const keyParts = keyTemplate?.split("{surface.upper()}") || [];
-  const qubricsAliases = configText.includes('name.replace("SENDMUX_", "QUBRICS_", 1)');
-  if (surfaces.length === 0 || keyParts.length !== 2) {
-    fail("SDK MCP per-surface environment declaration is missing or unusable");
-  }
-  const surfaceKeys = new Set(surfaces.map((surface) => keyTemplate?.replace("{surface.upper()}", surface.toUpperCase())));
   const sourceText = [
-    configText,
-    readText(fullPath(sdkRoot, `${mcpRoot}/hosted.py`)),
-    readText(fullPath(sdkRoot, "packages/python/mcp/README.md")),
     readText(fullPath(sdkRoot, "packages/ts/cli/src/base-command.ts")),
     readText(fullPath(sdkRoot, "packages/ts/cli/src/profiles.ts")),
     readText(fullPath(sdkRoot, "packages/ts/cli/README.md")),
   ].join("\n");
-  const corpusFiles = walkCorpusFiles(fullPath(skillsRoot, "skills"));
-
-  for (const filePath of corpusFiles) {
-    const text = readText(filePath);
-    for (const match of text.matchAll(/\b(?:QUBRICS|SENDMUX)_[A-Z0-9_]+\b/g)) {
-      const envName = match[0];
-      if (allowedSkillOnlyEnv.has(envName)) continue;
-      const legacyName = envName.replace(/^QUBRICS_/, "SENDMUX_");
-      const isQubrics = envName.startsWith("QUBRICS_");
-      const isSurfaceKey = keyParts.length === 2 && legacyName.length > keyParts[0].length + keyParts[1].length && legacyName.startsWith(keyParts[0]) && legacyName.endsWith(keyParts[1]);
-      const documented = isSurfaceKey
-        ? surfaceKeys.has(legacyName) && (!isQubrics || qubricsAliases)
-        : sourceText.includes(envName) || (isQubrics && qubricsAliases && configText.includes(legacyName));
-      if (!documented) {
+  for (const filePath of walkCorpusFiles(fullPath(skillsRoot, "skills"))) {
+    for (const [envName] of readText(filePath).matchAll(/\b(?:QUBRICS|SENDMUX)_[A-Z0-9_]+\b/g)) {
+      if (!allowedSkillOnlyEnv.has(envName) && !sourceText.includes(envName)) {
         fail(`${path.relative(skillsRoot, filePath)} uses undocumented env var ${envName}`);
       }
     }
