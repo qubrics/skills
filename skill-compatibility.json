@@ -4765,6 +4765,13 @@
       "contractDigest": "e961e0d9c341119bff6ab5f76a6c88f4a33a9d143d034abf869358456184d965",
       "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-token-efficient-usage.json",
       "sha256": "f6e9a276e8770bd4915916a23f4dac9bb28782379833640cf0366d38e9029fa9"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "e36ba3daa52c5ece94614a3df422a07b5a23d983f13f79d6adaf365ed4fa1e86",
+      "contractDigest": "70e9f8652585611d08cb59cd8b36e7ed3a2b2c9e5a7e8c5363efe149d45a3fe1",
+      "record": "evidence/skill-compatibility/reviews/key-gap-fix-1477-20261214/qubrics-management.json",
+      "sha256": "22b3d33d7b1644c9b72eaee9a40aa6507d484953e5652733e3ca735c6e79e040"
     }
   ],
   "releaseInputs": {
