@@ -45,7 +45,7 @@ For user-approved access to an existing account, use OAuth login through `qubric
 | Manage domains, mailboxes, API keys, providers, webhooks, logs, billing, or metrics | `smx_int_` or older `smx_root_`                                         | Management MCP, CLI, or SDK.                                                                        |
 | Let an agent register itself and invite its owner                                   | No existing key                                                         | CLI `agent:register`, then `agent:invite-owner` when the owner was not invited during registration. |
 
-For API-key authentication, use separate Management and Mailbox keys with separate clients or profiles. The SDK Mailbox and Sending clients, the CLI mailbox and sending commands and the MCP server accept `smx_mbx_` keys, `smx_agent_` tokens and `smx_int_` keys, and the API checks the key's permissions and mailboxes. Give an `smx_int_` key the Mailbox or Sending permissions it needs; an `smx_root_` key works on Management only. The PHP SDK does not yet accept `smx_int_` keys on any surface; from PHP, call the API directly with an `smx_int_` key until the next PHP release.
+For API-key authentication, give each `smx_int_` key only the permissions and mailboxes its job needs, and use separate clients or profiles for Management and Mailbox work. The SDK Mailbox and Sending clients, the CLI mailbox and sending commands and the MCP server accept `smx_mbx_` keys, `smx_agent_` tokens and `smx_int_` keys, and the API checks the key's permissions and mailboxes. Give an `smx_int_` key the Mailbox or Sending permissions it needs; an `smx_root_` key works on Management only. The PHP SDK does not yet accept `smx_int_` keys on any surface; from PHP, call the API directly with an `smx_int_` key until the next PHP release.
 
 Every new API key is one kind of key (`smx_int_`). The creator picks a starting point (Full access, Read only, Sending, Mailbox access, Mailbox integration or Custom), then permissions by category or single permission, optional resources (mailboxes, sending accounts, delivery groups), an optional spend limit and an optional expiry. Create one in the dashboard under API Keys, with `POST /keys`, or with `qubrics management:create-api-key --body '<json>'`; read the permission catalogue with `GET /permissions` or `qubrics management:list-permissions`. A key never grants more than it holds. A key limited to more than one mailbox sends through the Mailbox API only. Existing keys keep their access; an existing key reaches Enrichment only after its owner adds that permission.
 
@@ -105,7 +105,7 @@ Use the one package matching the task; do not install all three unless the proje
 
 After connection validation, use the harmless call for the same credential and surface. The CLI examples include profile creation and the connection check in order; MCP and SDK examples below show the subsequent call.
 
-### Mailbox key, mailbox work
+### Mailbox-scoped key, mailbox work
 
 MCP tool:
 

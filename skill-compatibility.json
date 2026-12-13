@@ -4702,6 +4702,69 @@
       "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
       "record": "evidence/skill-compatibility/reviews/php-int-note-1477-20261213/qubrics-getting-started.json",
       "sha256": "8695c7b0e5ff6255adee113c65fa28ceb20c10cc3b9cd55084e1494fb1b7ca51"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "b88a34778fc88893036eb2a06427799352447c016cec51d333627357c7ec5206",
+      "contractDigest": "3cdbb5353bc01de4b03c5512b3fc0635d6181ec38e07d53a4c07ed8d95e8ae0d",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-attachments.json",
+      "sha256": "381af1a344fc17717db83e2abdbb04db8f860dd89f057a851b287bdd035029e8"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "90de6b1319a9d355584643a874517cc5ccb1a9f27ad5e770dd16bdefd8e6ac04",
+      "contractDigest": "2408c599ce4c5a01f0e39d26547086013bef41d952bfbafeaca44a64d289c228",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-cli.json",
+      "sha256": "e46007bcd53d4f5fcacd3cdd93f6580a3feb06670325248e03236acc2d1d8f3d"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "8b47f543b509027a2f0b1ad12b75f2964cfeb7afd2849336a9a06bc5e570e0e3",
+      "contractDigest": "d42e9ff1c9a0a8b4a8011a710fdb6f6b70ee92f43d276c340a1dc94c990cdf26",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-email-for-agents.json",
+      "sha256": "97cd121d3e9047bc7086f2ae9d9d3b026c61532c0715a6f714c4902ad57d7b81"
+    },
+    {
+      "skill": "qubrics-email-for-ai-agents",
+      "skillDigest": "fa76da9f20b82bb890274e9804407e8d322e2eaf3e6129e83313dc3c2955aebf",
+      "contractDigest": "48896de70977b5f785ef674dc472ed7e6c11375edc8585672cc2954dbd113e3a",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-email-for-ai-agents.json",
+      "sha256": "d8dd5bc7c0641876e10d3c585734c724c47efbb86391c292d167f093f97c9223"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "8c41670cb7f80cc8ecb48419daeb7df39b7427aad04dc5f48981981ad8df0b30",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-getting-started.json",
+      "sha256": "729c8745adc673db327cdce8b797968656fda7feb2cc3974b76a953548d7fb06"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "46d0f307b3f31820740527a39c3b3cccc1be5ce820c2c1d6c4f6db24ba030efa",
+      "contractDigest": "fc933e004fef74cf1bcb9de97240deb387cb22e91617223d87c9c458144c14d2",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-mailbox-agent.json",
+      "sha256": "239844275b122bd12ceab122f2e03641c77ee64bc57b86d430898322a9c58166"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "cedf86025af74b43116d77e61413538adae26fe77f4d295e3a797bbf65ba5c48",
+      "contractDigest": "70e9f8652585611d08cb59cd8b36e7ed3a2b2c9e5a7e8c5363efe149d45a3fe1",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-management.json",
+      "sha256": "a385dc3e80231123e54cc3f0fd8a13e6b5a2244a657798128a612be62eefe387"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "34e7ef712429f1299a318a81c8466541fca52df58b536244ed977994332750e1",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-mcp-setup.json",
+      "sha256": "f0613fce23618bacebda18d837d73f65f8e008af59165c9737a859a6bcf71fa1"
+    },
+    {
+      "skill": "qubrics-token-efficient-usage",
+      "skillDigest": "fada79e8805fe98bb90b0874a074a8de2b256d3bbead9a6c35fc1c085a9962d5",
+      "contractDigest": "e961e0d9c341119bff6ab5f76a6c88f4a33a9d143d034abf869358456184d965",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-token-efficient-usage.json",
+      "sha256": "f6e9a276e8770bd4915916a23f4dac9bb28782379833640cf0366d38e9029fa9"
     }
   ],
   "releaseInputs": {

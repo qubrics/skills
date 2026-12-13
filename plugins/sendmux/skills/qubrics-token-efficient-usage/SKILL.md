@@ -279,7 +279,7 @@ Good candidates:
 
 - `sending:send` and `sending:send:batch`.
 - `mailbox:send-message`.
-- Management creates, mailbox key creation, suspend/resume, provider mutations, webhook create/rotate/test.
+- Management creates, API key and mail password key creation, suspend/resume, provider mutations, webhook create/rotate/test.
 
 When retrying application code, prefer SDK retry helpers only for safe reads or idempotent writes. Non-idempotent writes should fail rather than risk duplicate side effects.
 

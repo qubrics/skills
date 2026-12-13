@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-getting-started",
+  "skillDigest": "8c41670cb7f80cc8ecb48419daeb7df39b7427aad04dc5f48981981ad8df0b30",
+  "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477 (14 Dec 2026)",
+  "rationale": "Skill text and evals now teach smx_int_ keys with scopes and resources for new work, older smx_root_ keys for Management only, and smx_mbx_ keys as the mail password option. Every command, tool, flag and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-getting-started/SKILL.md",
+      "sha256": "c63c215897f0b775ea3511ce28940d463210dd9c8f3bfc293584a46da50e167b"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/source-review.md",
+      "sha256": "a64faea004f77baa607dedb0abdb11ba4d9154ad703a189cea3029b88707abff"
+    }
+  ]
+}
