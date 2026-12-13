@@ -189,7 +189,7 @@ For an IMAP or SMTP client only, create a mail password key for the mailbox:
 QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics management:create-mailbox-key \
   --path public_id=mbx_abc \
   --idempotency-key "$IDEMPOTENCY_KEY" \
-  --body '{"app_name":"mail-client"}' \
+  --body '{"app_name":"agent-runtime"}' \
   --json
 ```
 
