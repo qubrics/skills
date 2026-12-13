@@ -9,7 +9,7 @@ metadata:
 
 # Qubrics mailbox agent
 
-Use this skill for mailbox-scoped workflows with an `smx_mbx_` key, scoped `smx_agent_` token, or REST OAuth grant with Mailbox access: read, search, triage, reply when allowed, and sync one mailbox.
+Use this skill for mailbox-scoped workflows with an `smx_mbx_` key, an `smx_int_` key with Mailbox permissions, a scoped `smx_agent_` token, or a REST OAuth grant with Mailbox access: read, search, triage, reply when allowed, and sync one mailbox.
 
 ## Boundaries
 
@@ -35,7 +35,7 @@ For an existing OAuth CLI profile, a complete validation and selection answer us
 
 ## Efficient defaults
 
-When recommending mailbox calls, name the usable credential (`smx_mbx_` key, scoped `smx_agent_` token or Mailbox OAuth), selected mailbox and required permissions before the calls. For a saved-draft workflow, include the approval boundary for the final recipients, subject, bodies and attachments even when the user only asks for preparation. For a saved-draft send or retry, state that `mailbox.read` and `email.send` authorise sending; `mailbox.drafts.write` authorises editing and cannot substitute for sending permission.
+When recommending mailbox calls, name the usable credential (`smx_mbx_` key, `smx_int_` key with Mailbox permissions, scoped `smx_agent_` token or Mailbox OAuth), selected mailbox and required permissions before the calls. For a saved-draft workflow, include the approval boundary for the final recipients, subject, bodies and attachments even when the user only asks for preparation. For a saved-draft send or retry, state that `mailbox.read` and `email.send` authorise sending; `mailbox.drafts.write` authorises editing and cannot substitute for sending permission.
 
 | Task                               | Preferred call                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -170,7 +170,7 @@ QUBRICS_API_KEY="$QUBRICS_MBX_KEY" qubrics mailbox:batch-delete-messages \
 
 ## Reply or send from the mailbox
 
-This section applies to send-capable `smx_mbx_` credentials or Mailbox OAuth grants with `email.send`. A durable self-registered agent profile must wait for owner acceptance and approval, then send through `qubrics-send-email`; `sending:*` CLI commands exchange for the delegated token automatically.
+This section applies to send-capable `smx_mbx_` credentials, `smx_int_` keys with `email.send`, or Mailbox OAuth grants with `email.send`. A durable self-registered agent profile must wait for owner acceptance and approval, then send through `qubrics-send-email`; `sending:*` CLI commands exchange for the delegated token automatically.
 
 Before composing, read the identity:
 
