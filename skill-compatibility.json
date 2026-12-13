@@ -4695,6 +4695,13 @@
       "contractDigest": "9dd7c05d42a6ffbbcb68aa99fc72e07673e4687b3a920d58d26a204187aebc34",
       "record": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/qubrics-send-email.json",
       "sha256": "34ea04a83f5f82928998c32590464be7cd9476768c73824923e355a60b3f6f79"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "7f181d10025dfb58dacc66f02b21eea65b11e940641db2e374dd50ea2dfba771",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/php-int-note-1477-20261213/qubrics-getting-started.json",
+      "sha256": "8695c7b0e5ff6255adee113c65fa28ceb20c10cc3b9cd55084e1494fb1b7ca51"
     }
   ],
   "releaseInputs": {

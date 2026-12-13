@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-getting-started",
+  "skillDigest": "7f181d10025dfb58dacc66f02b21eea65b11e940641db2e374dd50ea2dfba771",
+  "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477 (13 Dec 2026)",
+  "rationale": "Only skill text changed: one sentence says the released PHP SDK (qubrics/core v3.0.0) does not yet accept smx_int_ keys, so PHP callers use the API directly. Every command, tool, flag and request shape the skill names is unchanged.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-getting-started/SKILL.md",
+      "sha256": "99ed596ae5f79ef4bfd3bdbabbb97d6aa4b71e3a99e7784894865c0ab7bc7135"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/php-int-note-1477-20261213/source-review.md",
+      "sha256": "c9dfc957d28e61e604c38d33ce764ca9766d399655cd784c7fab49f18f06a14d"
+    }
+  ]
+}
