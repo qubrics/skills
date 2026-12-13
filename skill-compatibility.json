@@ -4674,6 +4674,27 @@
       "contractDigest": "e961e0d9c341119bff6ab5f76a6c88f4a33a9d143d034abf869358456184d965",
       "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-token-efficient-usage.json",
       "sha256": "0f4524fe99bbefc4ae73be286af4aadaa33e67ef7f64a89873ffe76f1c1aa90d"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "ef7a861f67a42e6519fe0e94c7abb659844d2782aa30c575f12fa6387fe13caf",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/qubrics-getting-started.json",
+      "sha256": "7ec86f60b6c7fc7df0812e049288e4f5229212e9bccb3d8f01aeedf9b9dcf9e6"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "0c7f98ec30a0718af4d8ad290a6ca0d023146eac3c3016b1e078cc9a3e55d375",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/qubrics-mcp-setup.json",
+      "sha256": "f456abd090f3e592a1c3b554e4fbc86085bafa10ff5e40a91e8a7bece2243b11"
+    },
+    {
+      "skill": "qubrics-send-email",
+      "skillDigest": "b76a814c602d9d871d62ba0887af97397c4ba57929c007560c90285e2c043b27",
+      "contractDigest": "9dd7c05d42a6ffbbcb68aa99fc72e07673e4687b3a920d58d26a204187aebc34",
+      "record": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/qubrics-send-email.json",
+      "sha256": "34ea04a83f5f82928998c32590464be7cd9476768c73824923e355a60b3f6f79"
     }
   ],
   "releaseInputs": {
