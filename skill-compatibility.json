@@ -4520,6 +4520,160 @@
       "contractDigest": "d87d3afad58b0e985bd121eef76357e0a6fcd4d05cc32e089500c8cbab721c37",
       "record": "evidence/skill-compatibility/reviews/sdk-1364-20261211/qubrics-cli.json",
       "sha256": "658187bf43d7ce4e9d4998a2c986bff5bef8e1fd45790b4d97a33bd3932bd42c"
+    },
+    {
+      "skill": "agent-email-inbox",
+      "skillDigest": "956a19a3f81906299d19f35afa0a8dba4a5bd1f1275a45d02ba1d407579f0347",
+      "contractDigest": "46b7b8425cff078d352e5b5475529fa9484d153abd6d3a0f0c7268063ff5fcc6",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-agent-email-inbox.json",
+      "sha256": "8f22c690eec2c8e0f565ecc912ea6e6ded99542b622b048cad4f0535eff7347e"
+    },
+    {
+      "skill": "email-for-ai-agents",
+      "skillDigest": "6f2c0908457404bb6aacc4cdcf18ce49b9054cbd873939b7b3e417224fd4d1d9",
+      "contractDigest": "c244c0018947d5a49c982aa5fcd0dedb9361c6dedd358050dbb61a2b1a5aeca8",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-email-for-ai-agents.json",
+      "sha256": "72c4ba363b513c505ab64f977bec5a44a302d3ba4509ec3b7665f2a6b6ee7423"
+    },
+    {
+      "skill": "sendmux-attachments",
+      "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+      "contractDigest": "f77a33778286644cba937d7c884fca579bc72c8dd7e7ef86a7b5bec5f7d62e52",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-attachments.json",
+      "sha256": "81b3fbce633d345625837ad21674a68ca16d6067cad74fc4127c69924f106da9"
+    },
+    {
+      "skill": "sendmux-cli",
+      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+      "contractDigest": "dd5b71706f91cba8c7e29f5ac90acd28e21d46b59b33959fec5830da2dfa6b79",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-cli.json",
+      "sha256": "5f0c2cb16a842e57f1b2c5d55813e3bbca413674e45950c7d1384ce812876f54"
+    },
+    {
+      "skill": "sendmux-email-for-agents",
+      "skillDigest": "411f7cc5d798a8e0abc7f48dd3561adc64bf5a71435c8c9283d0943f269a6cec",
+      "contractDigest": "438fa6b679aee6f6f3da545d66042889b33153b15386749cdbe389188afb28af",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-email-for-agents.json",
+      "sha256": "89a6439eff5bad4dbf01f44aff3d05e8dc3bd6cd5b659ceadc328b6cf420648b"
+    },
+    {
+      "skill": "sendmux-getting-started",
+      "skillDigest": "aec42bf3c8c21038749fbef5d3753bd689bf74edfcabd79c56b500ea6bf2e21b",
+      "contractDigest": "487ce94bff95e7ae6ced9ee27de0cd8d5f9e5a73a77e9a771d662b03e2ea8ac4",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-getting-started.json",
+      "sha256": "839d6f4d33cea4a6840ffe27a884cb6725e56b738b160163696a3263fab81f3b"
+    },
+    {
+      "skill": "sendmux-mailbox-agent",
+      "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
+      "contractDigest": "9dd1bdd5307442b6d386593342f74f659240e3cbfe3d57204bd7008242be0f36",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-mailbox-agent.json",
+      "sha256": "017870df7b4c0bb565fd113ecbe4ce2bf8b7f09cc2d9044aacc8bf55a859c2a0"
+    },
+    {
+      "skill": "sendmux-management",
+      "skillDigest": "a82945bdb1521932eef71cfe05264e006ebffd52fde7859c0cc4cfedef72abea",
+      "contractDigest": "ade3a7db0084ddf86024823ab0040a3f70223ac4c200ebd3b1c9d9f57da56628",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-management.json",
+      "sha256": "12e5a900d535a38fefc4cb57753256f1f9b6a9d93d17eded5f1c33a3fd0a39ca"
+    },
+    {
+      "skill": "sendmux-mcp-setup",
+      "skillDigest": "cabb71c6b068c8223d53e0ea5e0a39c788e1bff606b5fdfb48b141e6c530c224",
+      "contractDigest": "3f8a7e2ee09d10ed2b7cf814cca6d06f5cf08eb8ee9edf6d61ffa8480753d2af",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-mcp-setup.json",
+      "sha256": "5c9dc7e9bf10cdc348edc565ddc005a3d78c111fa9d7b3fca9db7b20532fccc9"
+    },
+    {
+      "skill": "sendmux-send-email",
+      "skillDigest": "853bac285313fe319a7bf94bf67636793a818e7d616a8938bb81b33ef460ccb3",
+      "contractDigest": "b4e75bafdc2d9b3992b0e173efad059018a0443ad6845f671ab88ac2cd276ad4",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-send-email.json",
+      "sha256": "8a77bf9e66a69ca540c6b60d68458ee355a8a020b474542c85ac79c40c11383c"
+    },
+    {
+      "skill": "sendmux-token-efficient-usage",
+      "skillDigest": "ece1d30c9a91b3b24376c0ab41d991741b60f9314064da63b0f74da35104a3cb",
+      "contractDigest": "8f5ea508896add2b3c122aec3564587ce0f888ebd109b4eefe63a1fca1ed8b08",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-token-efficient-usage.json",
+      "sha256": "1d13c318a475f495d4130377e076459e308e3953fce8973ff6756318d64e5242"
+    },
+    {
+      "skill": "qubrics-agent-email-inbox",
+      "skillDigest": "4a72427ac606f9ad94b4760e039d49ad7918b3f92d3b1d70ae8dfe87ac83ac86",
+      "contractDigest": "ddcfc837e9f251ed077ca1b5772862af9fda9db2edb85b0f94b1f5603640a41e",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-agent-email-inbox.json",
+      "sha256": "32c2219f2c561317284372fa2ff328056b29accea441267b46853895f71cf79d"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "2ea0a7d83dce72d3de2f2b3fc21cd3adcb02d78e53f4714ff85426df0d793d47",
+      "contractDigest": "3cdbb5353bc01de4b03c5512b3fc0635d6181ec38e07d53a4c07ed8d95e8ae0d",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-attachments.json",
+      "sha256": "8187705c8dc387dd9fbeead6208a028a003f73659613644d29d61d2c84f9bf59"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "d8bf41aee509929cb49840c1a4d791447436f50a878a4fbcc8087cee3e19f78c",
+      "contractDigest": "2408c599ce4c5a01f0e39d26547086013bef41d952bfbafeaca44a64d289c228",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-cli.json",
+      "sha256": "6b2c00428621d3701ad48f53c87dda0bed9d4693f8d171e30557156aba959e82"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "48f39ec146a8088063c8ef68124c1c1b78045f2d9c76318ff774b7b6ee485e86",
+      "contractDigest": "d42e9ff1c9a0a8b4a8011a710fdb6f6b70ee92f43d276c340a1dc94c990cdf26",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-email-for-agents.json",
+      "sha256": "fda0e87216abff0c458bc349f431a068db253e1e233ae3ee8478fa41fa029665"
+    },
+    {
+      "skill": "qubrics-email-for-ai-agents",
+      "skillDigest": "bb7c1d2dececb3955dc5c7c446e5bebb84b329643678791cae4c0147bc6769ac",
+      "contractDigest": "48896de70977b5f785ef674dc472ed7e6c11375edc8585672cc2954dbd113e3a",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-email-for-ai-agents.json",
+      "sha256": "5597696489b9c963e1c60164040f6509546b68e06221bcaf25bdfb475c7979b3"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "e2143766509ceb8eb8d6015ff735c75489c38b50434d27d6a328af00473b4827",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-getting-started.json",
+      "sha256": "55a41993b5258cb429793c6516298e91e20ba01360428d0e4a06c3842b65f1c8"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "df515b33f1740e08ab5eaf1610e2254d8d910e704538fab545376ff93c2c3423",
+      "contractDigest": "fc933e004fef74cf1bcb9de97240deb387cb22e91617223d87c9c458144c14d2",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-mailbox-agent.json",
+      "sha256": "b5c7e29698034aeed93ba443b81ded7b0cdd83518ec0c3add40c0787c5cbb28b"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "10dc39887e2e9a2dedb7d850be00faf37d067887ae6f9f0468ac8a207f8f2a33",
+      "contractDigest": "70e9f8652585611d08cb59cd8b36e7ed3a2b2c9e5a7e8c5363efe149d45a3fe1",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-management.json",
+      "sha256": "c18327c62aae883d76ffb6d3b16c6b89c77704d902b92ee3024946cb9427cb29"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "c13e5e1d625006bf461c66707d7ad65687c0a5e3c2ed7e04c4616f892eb23435",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-mcp-setup.json",
+      "sha256": "011f06cdff25e2e171e41e86e69377386688077ba998f80a51b0e32c716598f4"
+    },
+    {
+      "skill": "qubrics-send-email",
+      "skillDigest": "91a8237a89c7c06b814b53d8fe81197766b499df35a1f8f6462e58aa9d2d352d",
+      "contractDigest": "9dd7c05d42a6ffbbcb68aa99fc72e07673e4687b3a920d58d26a204187aebc34",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-send-email.json",
+      "sha256": "a7ec39fb00480189627284d86b54dd9e82407f3d490f456d25ad825cb52d9458"
+    },
+    {
+      "skill": "qubrics-token-efficient-usage",
+      "skillDigest": "aa5b3c8a82524e6a169dc5fdf4ef5720d492e7728d009d4125517c377db77564",
+      "contractDigest": "e961e0d9c341119bff6ab5f76a6c88f4a33a9d143d034abf869358456184d965",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-token-efficient-usage.json",
+      "sha256": "0f4524fe99bbefc4ae73be286af4aadaa33e67ef7f64a89873ffe76f1c1aa90d"
     }
   ],
   "releaseInputs": {
