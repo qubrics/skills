@@ -4678,7 +4678,7 @@
   ],
   "releaseInputs": {
     "publishedRevision": "9d8059b10111943ce08860217a27222f43507686",
-    "sdkRevision": "a548eb230d2f94f636a3c7c8ab57dacef134488b",
+    "sdkRevision": "29ee85501c47befcc8417d09d71f1401023d0622",
     "app": {
       "revision": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
       "openapi": "evidence/skill-compatibility/contracts/app-21b34cda-20261210/app-openapi.json",
