@@ -97,7 +97,7 @@ Content-Type: application/json
 Idempotency-Key: $IDEMPOTENCY_KEY
 ```
 
-`$QUBRICS_MBX_KEY` must resolve to a send-capable `smx_mbx_` key. An owner-approved Sending-resource `smx_agent_` token is also accepted. The request body is:
+`$QUBRICS_MBX_KEY` must resolve to a send-capable `smx_mbx_` key or an `smx_int_` key with `email.send`. An owner-approved Sending-resource `smx_agent_` token is also accepted. The request body is:
 
 ```json
 {

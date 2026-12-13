@@ -210,7 +210,7 @@ Use `management:get-connection` as the first Management check; the list example 
 
 ### Sending work
 
-The Sending HTTP API needs a send-capable `smx_mbx_` key, an owner-approved agent profile, or a REST OAuth grant with Sending access and `email.send`. Use `sending:get-connection` to validate the credential. Do not send a real email as a health check unless the user explicitly asks to send one and provides the message details.
+The Sending HTTP API needs a send-capable `smx_mbx_` key, an `smx_int_` key with `email.send`, an owner-approved agent profile, or a REST OAuth grant with Sending access and `email.send`. Use `sending:get-connection` to validate the credential. Do not send a real email as a health check unless the user explicitly asks to send one and provides the message details.
 
 CLI package/API discovery:
 
