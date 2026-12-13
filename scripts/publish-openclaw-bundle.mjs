@@ -247,6 +247,12 @@ export async function publishSkillDir(
       return result;
     }
 
+    // A re-run after a partial publish finds earlier skills already at this version.
+    if (output.includes(`Version ${options.version} already exists.`)) {
+      console.error(`${path.basename(skillDir)} ${options.version} is already on ClawHub; skipping.`);
+      return result;
+    }
+
     const retry = planRateLimitRetry({
       output,
       bufferSeconds: options.rateLimitBufferSeconds,
