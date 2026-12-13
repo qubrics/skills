@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mcp-setup",
+  "skillDigest": "0c7f98ec30a0718af4d8ad290a6ca0d023146eac3c3016b1e078cc9a3e55d375",
+  "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (13 Dec 2026)",
+  "rationale": "Skill text updated for qubrics-sdk#493: the local Mailbox and Sending MCP tools now accept an smx_int_ key with Mailbox permissions or email.send beside smx_mbx_ keys and smx_agent_ tokens, matching create_server at this SDK revision. No tool, request or response shape changed.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mcp-setup/SKILL.md",
+      "sha256": "280298ab3fa38c545e753c5a3acca3d97f8b6c4938f4b3773d537e5cda62f11c"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/source-review.md",
+      "sha256": "dbc1783a221d0c4f3b6e49833c85f2df74e7684813a8f3aa5d103cd3b49f4d4d"
+    }
+  ]
+}
