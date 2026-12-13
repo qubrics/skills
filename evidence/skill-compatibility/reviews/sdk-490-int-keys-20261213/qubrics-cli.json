@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-cli",
+  "skillDigest": "ef5f37c6f8f6d610d8b83d0876c40e3df153ef0d2b39a7699045a763ede764dc",
+  "contractDigest": "2408c599ce4c5a01f0e39d26547086013bef41d952bfbafeaca44a64d289c228",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "29ee85501c47befcc8417d09d71f1401023d0622"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (13 Dec 2026)",
+  "rationale": "Skill text updated in this change to match qubrics-sdk#490: wherever it lists Mailbox or Sending credentials it now names an smx_int_ key with Mailbox permissions or email.send beside smx_mbx_ and smx_agent_. No command, tool or request shape changed (source-review.md). The Management command count is 64, matching the generated CLI operations manifest at this SDK revision (management:request-resource-limit-increase added).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-cli/SKILL.md",
+      "sha256": "351731d5ec7eb3a7e61aad625ca7e5d36127cfebeaf5b8eb069fbafc3e1bc434"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/source-review.md",
+      "sha256": "854776c23b2ac7e639f48e0bed77c059ad21b260288256f765799f83ee212c26"
+    }
+  ]
+}

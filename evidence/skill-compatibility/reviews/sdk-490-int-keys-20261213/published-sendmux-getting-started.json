@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-getting-started",
+  "skillDigest": "aec42bf3c8c21038749fbef5d3753bd689bf74edfcabd79c56b500ea6bf2e21b",
+  "contractDigest": "487ce94bff95e7ae6ced9ee27de0cd8d5f9e5a73a77e9a771d662b03e2ea8ac4",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "29ee85501c47befcc8417d09d71f1401023d0622"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (13 Dec 2026)",
+  "rationale": "qubrics-sdk#490 lets the SDK Mailbox and Sending clients, the CLI and the MCP server also accept smx_int_ keys; smx_mbx_, smx_agent_ and smx_root_ behaviour is unchanged. This skill names smx_mbx_ or smx_agent_ for Mailbox and Sending and smx_root_ for Management, all still accepted, and claims no other prefix is refused, so its instructions stay valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-getting-started/SKILL.md",
+      "sha256": "d407453b70a792838608009e21f8bb08b2ced99f8bdc0def544215da6a7596fb"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/source-review.md",
+      "sha256": "854776c23b2ac7e639f48e0bed77c059ad21b260288256f765799f83ee212c26"
+    }
+  ]
+}

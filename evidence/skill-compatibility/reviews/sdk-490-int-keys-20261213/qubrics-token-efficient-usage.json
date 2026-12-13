@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-token-efficient-usage",
+  "skillDigest": "aa5b3c8a82524e6a169dc5fdf4ef5720d492e7728d009d4125517c377db77564",
+  "contractDigest": "e961e0d9c341119bff6ab5f76a6c88f4a33a9d143d034abf869358456184d965",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "29ee85501c47befcc8417d09d71f1401023d0622"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (13 Dec 2026)",
+  "rationale": "Skill text updated in this change to match qubrics-sdk#490: wherever it lists Mailbox or Sending credentials it now names an smx_int_ key with Mailbox permissions or email.send beside smx_mbx_ and smx_agent_. No command, tool or request shape changed (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-token-efficient-usage/SKILL.md",
+      "sha256": "36e95254127f8812db80368215ff2dd1f651a4ab2a87706d6da7dea6521d76e4"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/source-review.md",
+      "sha256": "854776c23b2ac7e639f48e0bed77c059ad21b260288256f765799f83ee212c26"
+    }
+  ]
+}

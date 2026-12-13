@@ -725,13 +725,13 @@ test("rejects a stale v2 Go module after accepting the v3 producer", (t) => {
     staleModule.stderr,
     /Go module expected sendmux\.ai\/go\/v3, found sendmux\.ai\/go\/v2\n/,
   );
-  replaceFixtureText(goMod, "module sendmux.ai/go/v2", "module qubrics.com/go/v4");
+  replaceFixtureText(goMod, "module sendmux.ai/go/v2", "module qubrics.com/go/v5");
   const renamedModule = runFixtureChecker(fixture);
   assert.equal(renamedModule.status, 0, renamedModule.stderr);
-  replaceFixtureText(goMod, "module qubrics.com/go/v4", "module qubrics.com/go/v3");
+  replaceFixtureText(goMod, "module qubrics.com/go/v5", "module qubrics.com/go/v4");
   const staleRenamed = runFixtureChecker(fixture);
   assert.equal(staleRenamed.status, 1);
-  assert.match(staleRenamed.stderr, /Go module expected qubrics\.com\/go\/v4, found qubrics\.com\/go\/v3\n/);
+  assert.match(staleRenamed.stderr, /Go module expected qubrics\.com\/go\/v5, found qubrics\.com\/go\/v4\n/);
 });
 
 test("requires consistent package publication guidance in the setup guide and case 7", (t) => {

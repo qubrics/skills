@@ -18,7 +18,7 @@ Before CLI setup, connection validation or account commands, start an isolated c
 For the documented keyless self-registration flow, complete `agent:register` first, then verify the newly saved profile before content reads, sending or other mutations. For existing credentials or profiles, before content reads or mutations, validate the selected surface's connection and verify its returned identity and any authorised mailbox selection against the intended account and credential. A permission grant alone does not establish the intended identity. If identity differs or cannot be verified, stop and resolve it with the user.
 
 - Do not ask the user to paste API keys.
-- For API-key profiles, use `smx_int_` or `smx_root_` for `management:*` and `smx_mbx_` or scoped `smx_agent_` for `mailbox:*`.
+- For API-key profiles, use `smx_int_` or `smx_root_` for `management:*` and `smx_mbx_`, scoped `smx_agent_` or an `smx_int_` key with Mailbox permissions for `mailbox:*`.
 - OAuth profiles require the operation's approved surface, scopes and mailbox access. REST OAuth tokens authenticate HTTP, not SMTP or IMAP.
 - Durable agent profiles can read and receive mail while active, but cannot send until an invited owner accepts and approves sending.
 - After owner approval, `sending:*` commands with an agent profile automatically exchange and cache a one-hour delegated token.
@@ -113,8 +113,8 @@ For API-key authentication, the CLI infers key kind from the prefix before sendi
 | Command surface | Required key                                                                      |
 | --------------- | --------------------------------------------------------------------------------- |
 | `management:*`  | `smx_int_` or `smx_root_`                                                         |
-| `mailbox:*`     | `smx_mbx_` or scoped `smx_agent_`                                                 |
-| `sending:*`     | Send-capable `smx_mbx_` key or owner-approved Sending-resource `smx_agent_` token |
+| `mailbox:*`     | `smx_mbx_`, scoped `smx_agent_`, or `smx_int_` with Mailbox permissions           |
+| `sending:*`     | Send-capable `smx_mbx_` key, `smx_int_` key with `email.send`, or owner-approved Sending-resource `smx_agent_` token |
 
 For an agent profile, `mailbox:*` uses the durable read credential. `sending:*` obtains a delegated token only after owner approval. `management:*` rejects agent profiles before the request.
 
@@ -131,7 +131,7 @@ Published `@qubrics/cli` 2.1.0 exposes these generated operation commands. It al
 
 | Surface    | Count | Examples                                                                                                                                                   |
 | ---------- | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Management |    63 | `management:domains:list`, `management:create-domain`, `management:create-mailbox`, `management:get-spend-summary`, `management:create-webhook`            |
+| Management |    64 | `management:domains:list`, `management:create-domain`, `management:create-mailbox`, `management:get-spend-summary`, `management:create-webhook`            |
 | Mailbox    |    53 | `mailbox:search-message-snippets`, `mailbox:batch-get-messages`, `mailbox:query-message-changes`, `mailbox:send-message`, `mailbox:list-granted-mailboxes` |
 | Sending    |     8 | `sending:get-open-api-spec`, `sending:send`, `sending:send:batch`, `sending:upload-attachment`, `sending:create-attachment-upload`, `sending:complete-attachment-upload`, `sending:get-attachment` |
 | OAuth      |     2 | `auth:login`, `auth:logout` |

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-agent-email-inbox",
+  "skillDigest": "4a72427ac606f9ad94b4760e039d49ad7918b3f92d3b1d70ae8dfe87ac83ac86",
+  "contractDigest": "ddcfc837e9f251ed077ca1b5772862af9fda9db2edb85b0f94b1f5603640a41e",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "29ee85501c47befcc8417d09d71f1401023d0622"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (13 Dec 2026)",
+  "rationale": "qubrics-sdk#490 lets the SDK Mailbox and Sending clients, the CLI and the MCP server also accept smx_int_ keys; existing key behaviour is unchanged. This skill names smx_mbx_ or smx_int_ only where both remain valid, so its instructions still apply (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-agent-email-inbox/SKILL.md",
+      "sha256": "ab96059b7bdde094db1b9c0e2b935b92ed0fe0ce9884578a8f037eaa69cf0dc3"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/source-review.md",
+      "sha256": "854776c23b2ac7e639f48e0bed77c059ad21b260288256f765799f83ee212c26"
+    }
+  ]
+}

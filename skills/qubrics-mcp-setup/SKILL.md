@@ -72,9 +72,9 @@ List the connected server's visible tools before choosing one. If the tool is un
 
 | Surface    | Key                                                                     | Tool count | Example tools                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------- | ---------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mailbox    | `smx_mbx_` or scoped `smx_agent_`                                       |         72 | `mailbox_list_granted_mailboxes`, `mailbox_search_message_snippets`, `mailbox_get_attachment`, `mailbox_upload_attachment`, `mailbox_wait_for_message` |
+| Mailbox    | `smx_mbx_`, scoped `smx_agent_`, or `smx_int_` with Mailbox permissions |         72 | `mailbox_list_granted_mailboxes`, `mailbox_search_message_snippets`, `mailbox_get_attachment`, `mailbox_upload_attachment`, `mailbox_wait_for_message` |
 | Management | `smx_int_` or older `smx_root_`                                         |         46 | `management_create_domain`, `management_create_mailbox`, `management_create_mailbox_key`, `management_get_spend_summary`, `management_create_webhook` |
-| Sending    | Send-capable `smx_mbx_` or owner-approved Sending-resource `smx_agent_` |         12 | `sending_send_email`, `sending_send_email_batch`, `sending_upload_attachment`, `sending_create_attachment_upload`, `sending_get_attachment`            |
+| Sending    | Send-capable `smx_mbx_`, `smx_int_` with `email.send`, or owner-approved Sending-resource `smx_agent_` |         12 | `sending_send_email`, `sending_send_email_batch`, `sending_upload_attachment`, `sending_create_attachment_upload`, `sending_get_attachment`            |
 
 The visible tools depend on the approved OAuth grant and selected surfaces. For multi-mailbox grants, call `mailbox_list_granted_mailboxes` first and pass the returned `mailbox_id` to mailbox tools when targeting a mailbox. A client listed in this guide is not automatically certified. Verify the chosen client separately.
 
@@ -454,7 +454,7 @@ After adding the server:
    - Sending: `sending_get_connection`; no email is sent.
    - These checks need no mailbox selector. Tool discovery alone does not validate the upstream credential.
 4. If local HTTP returns `401`, check the client `Authorization` header against `QUBRICS_MCP_HTTP_BEARER_TOKEN`. `SENDMUX_MCP_HTTP_BEARER_TOKEN` remains a compatibility alias.
-5. If the process exits before connecting, check the key family for the selected surface: Mailbox accepts `smx_mbx_` or appropriately scoped `smx_agent_`; Sending accepts send-capable `smx_mbx_` or owner-approved Sending-resource `smx_agent_`; Management requires `smx_int_` or `smx_root_`.
+5. If the process exits before connecting, check the key family for the selected surface: Mailbox accepts `smx_mbx_`, appropriately scoped `smx_agent_` or `smx_int_` with Mailbox permissions; Sending accepts send-capable `smx_mbx_`, `smx_int_` with `email.send` or owner-approved Sending-resource `smx_agent_`; Management requires `smx_int_` or `smx_root_`.
 
 ## Routing
 
