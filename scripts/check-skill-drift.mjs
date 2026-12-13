@@ -1453,7 +1453,7 @@ function assertSdkPackages() {
   if (!goModule) {
     fail(`Missing Go module declaration in ${goModPath}`);
   } else {
-    const expectedModule = goModule.startsWith("qubrics.com/") ? "qubrics.com/go/v4" : "sendmux.ai/go/v3";
+    const expectedModule = goModule.startsWith("qubrics.com/") ? "qubrics.com/go/v5" : "sendmux.ai/go/v3";
     if (goModule !== expectedModule) fail(`Go module expected ${expectedModule}, found ${goModule}`);
   }
 }
