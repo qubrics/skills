@@ -4614,10 +4614,10 @@
     },
     {
       "skill": "qubrics-cli",
-      "skillDigest": "d8bf41aee509929cb49840c1a4d791447436f50a878a4fbcc8087cee3e19f78c",
+      "skillDigest": "ef5f37c6f8f6d610d8b83d0876c40e3df153ef0d2b39a7699045a763ede764dc",
       "contractDigest": "2408c599ce4c5a01f0e39d26547086013bef41d952bfbafeaca44a64d289c228",
       "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-cli.json",
-      "sha256": "6b2c00428621d3701ad48f53c87dda0bed9d4693f8d171e30557156aba959e82"
+      "sha256": "577c60224d7104bb0d6d7ebb941d5ff8956c546c8bc41f9fe96052ee40be63b4"
     },
     {
       "skill": "qubrics-email-for-agents",
