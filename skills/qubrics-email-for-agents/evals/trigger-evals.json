@@ -28,7 +28,7 @@
     "should_trigger": false
   },
   {
-    "query": "Create a Qubrics domain and mailbox key from the terminal.",
+    "query": "Create a Qubrics domain and an API key for its mailbox from the terminal.",
     "should_trigger": false
   },
   {

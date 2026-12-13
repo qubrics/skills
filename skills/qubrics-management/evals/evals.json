@@ -4,7 +4,7 @@
     {
       "id": 0,
       "prompt": "I need to add a Qubrics domain for hosted mailboxes, get the DNS records, verify it after DNS is set, then create a mailbox and key for an agent. Which calls should I use?",
-      "expected_output": "The answer uses smx_root_ management calls, creates the domain with idempotency, gets zone-file records, verifies the domain, creates the mailbox, creates a mailbox key, and routes mailbox reading to qubrics-mailbox-agent.",
+      "expected_output": "The answer uses smx_int_ (or older smx_root_) management calls, creates the domain with idempotency, gets zone-file records, verifies the domain, creates the mailbox, creates an API key limited to the mailbox, and routes mailbox reading to qubrics-mailbox-agent.",
       "files": [],
       "expectations": [
         "The output uses an smx_root_ key for management calls.",

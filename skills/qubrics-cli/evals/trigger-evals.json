@@ -12,7 +12,7 @@
     "should_trigger": true
   },
   {
-    "query": "My qubrics command says it requires a mailbox key but I used smx_root_. Explain.",
+    "query": "My qubrics command says it requires a mailbox API key but I used smx_root_. Explain.",
     "should_trigger": true
   },
   {

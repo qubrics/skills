@@ -86,7 +86,7 @@ Revoking sending does not itself change the current inbox storage allocation.
 
 ## Profiles
 
-Create separate profiles for team (`smx_int_` or `smx_root_`) and mailbox keys.
+Create a profile per key. An `smx_int_` key works on every surface its permissions cover; an older `smx_root_` key works on Management only; a mail password key (`smx_mbx_`) works on Mailbox and Sending only.
 
 ```bash
 QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics profiles:set default --default --json
@@ -118,11 +118,10 @@ For API-key authentication, the CLI infers key kind from the prefix before sendi
 
 For an agent profile, `mailbox:*` uses the durable read credential. `sending:*` obtains a delegated token only after owner approval. `management:*` rejects agent profiles before the request.
 
-Wrong-key examples fail before network:
+Wrong-key examples fail before network. A mail password key (`smx_mbx_`) on a Management command fails with:
 
 ```text
 Command requires a root API key, but --api-key contains a mailbox API key.
-Command requires a sending API key, but --api-key contains a root API key.
 ```
 
 ## Command catalogue
@@ -178,7 +177,7 @@ Use `qubrics-attachments` for attachment-heavy flows and size/token trade-offs.
 
 ## Examples
 
-For workflows spanning Sending, Mailbox, and Management, state the classification explicitly: they are three command surfaces and may use three profiles, but the CLI has only `root` and `mailbox` API-key kinds. A send-capable mailbox key may populate both the mailbox and sending profiles; do not call those profiles different key kinds.
+For workflows spanning Sending, Mailbox, and Management, state the classification explicitly: they are three command surfaces and may use three profiles, but the CLI has only `root`, `integration` and `mailbox` API-key kinds. One `smx_int_` key with the needed permissions may populate all three profiles; do not call those profiles different key kinds.
 
 Create a domain:
 
