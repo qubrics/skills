@@ -27,6 +27,7 @@
   "envVars": {
     "QUBRICS_ACCESS_TOKEN": "Optional externally managed OAuth access token for CLI HTTP requests. The CLI does not refresh it.",
     "QUBRICS_API_KEY": "Optional Qubrics API key or scoped agent token used by CLI, SDK, HTTP, or MCP examples.",
+    "QUBRICS_INT_KEY": "Example secret-store variable for an smx_int_ API key. Pass its value through QUBRICS_API_KEY or the authorised request header.",
     "QUBRICS_ROOT_KEY": "Example secret-store variable for a team key (smx_int_ or smx_root_). Pass its value through QUBRICS_API_KEY or the authorised request header.",
     "QUBRICS_MBX_KEY": "Example secret-store variable for an API key with Mailbox or Sending permissions (`smx_int_`, or an `smx_mbx_` mail password key). Pass its value through QUBRICS_API_KEY or the authorised request header.",
     "QUBRICS_PROFILE": "Optional Qubrics CLI profile name.",

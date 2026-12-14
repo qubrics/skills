@@ -10,7 +10,7 @@
         "The output routes setup to qubrics-management or CLI-first durable agent registration.",
         "The output routes mailbox read/search/triage/reply work to qubrics-mailbox-agent.",
         "The output routes independent outbound notifications to qubrics-send-email.",
-        "The output separates smx_root_ admin keys from smx_mbx_ or smx_agent_ runtime credentials.",
+        "The output separates the team key that provisions the inbox (smx_int_, or an older smx_root_) from the runtime credential (a separately scoped smx_int_ or smx_mbx_ key, or an smx_agent_ token).",
         "The output says a durable agent profile can read indefinitely while active but cannot send until owner acceptance and approval.",
         "The output requires explicit human approval before sending drafted replies.",
         "The output mentions a token-efficient pattern such as count, snippets, batch, changes, idempotency, or cursor pagination."

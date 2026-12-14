@@ -108,7 +108,7 @@ const requiredMcpEnv = [
   "SENDMUX_MCP_HTTP_BEARER_TOKEN",
 ];
 
-const allowedSkillOnlyEnv = new Set(["QUBRICS_ROOT_KEY", "QUBRICS_MBX_KEY", "SENDMUX_ROOT_KEY", "SENDMUX_MBX_KEY"]);
+const allowedSkillOnlyEnv = new Set(["QUBRICS_INT_KEY", "QUBRICS_ROOT_KEY", "QUBRICS_MBX_KEY", "SENDMUX_ROOT_KEY", "SENDMUX_MBX_KEY"]);
 const allowedUnderscoreIdentifiers = new Set(["mailbox_id"]);
 
 const tsPackages = {
