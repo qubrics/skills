@@ -4835,6 +4835,13 @@
       "contractDigest": "d42e9ff1c9a0a8b4a8011a710fdb6f6b70ee92f43d276c340a1dc94c990cdf26",
       "record": "evidence/skill-compatibility/reviews/key-gap-1477-r2-20261214/qubrics-email-for-agents.json",
       "sha256": "877ff616a2d4a021095ce8af0e7e717feb12bca1ffb5647fe3827c57e3943f24"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "7364d62c09e2769663c222bf7277cc62dfbd945d788b45a07677237f2791ca72",
+      "contractDigest": "9195e62263f926e36177cd453a898f2ff03d0619de3d3813a353d819267609f9",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-r1-20261214/qubrics-email-for-agents.json",
+      "sha256": "9161f33529c80aaf09c07a2d67a9145c2685ef3185911d3acdef05c6b57793ce"
     }
   ],
   "releaseInputs": {

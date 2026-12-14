@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-email-for-agents",
+  "skillDigest": "7364d62c09e2769663c222bf7277cc62dfbd945d788b45a07677237f2791ca72",
+  "contractDigest": "9195e62263f926e36177cd453a898f2ff03d0619de3d3813a353d819267609f9",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "29131abfc5c0a2f0b2f0bcc57349b1e4f9e2e041"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (14 Dec 2026)",
+  "rationale": "v2.0.24 changed one eval assertion to name smx_int_ (or older smx_root_) for provisioning and a scoped smx_int_, smx_mbx_ or smx_agent_ credential at runtime, all accepted at SDK 29131abf. SKILL.md is unchanged and never mentions the content_type field qubrics-sdk#524 describes (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-email-for-agents/SKILL.md",
+      "sha256": "935c89d387a53dc73a07fb874457003293775fda088cbe495a4125c7f745fcdb"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-524-content-type-r1-20261214/source-review.md",
+      "sha256": "de6897d551166da9db04441dafe2605400dab3d73d955985ac746558c386434c"
+    }
+  ]
+}
