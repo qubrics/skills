@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-email-for-agents",
+  "skillDigest": "7364d62c09e2769663c222bf7277cc62dfbd945d788b45a07677237f2791ca72",
+  "contractDigest": "d42e9ff1c9a0a8b4a8011a710fdb6f6b70ee92f43d276c340a1dc94c990cdf26",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477 (14 Dec 2026)",
+  "rationale": "Eval 0 now grades a team key (smx_int_, or an older smx_root_) that provisions the inbox, kept separate from a scoped runtime credential, matching the skill body. Only the eval file changed; every command, tool and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-email-for-agents/evals/evals.json",
+      "sha256": "2cc84714dc8c516c38c3ca2cee0bb3a94ecd29a342021fd429e16183a9ca5b10"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-r2-20261214/source-review.md",
+      "sha256": "c9317efa444b131ab8d6f6864f78cb4375ddc8bf975703c2628c8aba8e29bcec"
+    }
+  ]
+}
