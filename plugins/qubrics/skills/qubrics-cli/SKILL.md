@@ -89,7 +89,7 @@ Revoking sending does not itself change the current inbox storage allocation.
 Create a profile per key. An `smx_int_` key works on every surface its permissions cover; an older `smx_root_` key works on Management only; a mail password key (`smx_mbx_`) works on Mailbox and Sending only.
 
 ```bash
-QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics profiles:set default --default --json
+QUBRICS_API_KEY="$QUBRICS_INT_KEY" qubrics profiles:set default --default --json
 QUBRICS_API_KEY="$QUBRICS_MBX_KEY" qubrics profiles:set mailbox --json
 QUBRICS_API_KEY="$QUBRICS_MBX_KEY" qubrics profiles:set sending --json
 qubrics profiles:list --json
@@ -98,7 +98,7 @@ qubrics profiles:show default --json
 
 Published `@qubrics/cli` 2.1.0 reads `QUBRICS_API_KEY`, then `SENDMUX_API_KEY`, for `profiles:set`; use the Qubrics name in the isolated child examples above, after populating the source variables through the user's secret store. The direct `--api-key` flag takes precedence, but do not expand a secret into that flag because the resulting value is visible in process arguments.
 
-Profile reads mask stored API keys and never reveal agent credentials. `profiles:set` reports `key_kind` as `root` or `mailbox`; `agent:register` creates a discriminated agent profile.
+Profile reads mask stored API keys and never reveal agent credentials. `profiles:set` reports `key_kind` as `integration` (`smx_int_`), `root` (`smx_root_`) or `mailbox` (`smx_mbx_` or `smx_agent_`); `agent:register` creates a discriminated agent profile.
 
 Published `@qubrics/cli` 2.1.0 prefers `QUBRICS_*` environment names and accepts `SENDMUX_*` names as compatibility fallbacks. Explicit flags take precedence, and a token plus an API key is an error. It reads `QUBRICS_ACCESS_TOKEN`, then `SENDMUX_ACCESS_TOKEN`, and rejects a simultaneous API key from `--api-key`, `QUBRICS_API_KEY` or `SENDMUX_API_KEY`. Otherwise:
 
