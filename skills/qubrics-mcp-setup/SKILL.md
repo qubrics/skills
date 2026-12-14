@@ -263,7 +263,7 @@ command = "qubrics-mcp-mailbox"
 env_vars = ["QUBRICS_API_KEY"]
 ```
 
-Run Codex with `QUBRICS_API_KEY` set to an `smx_mbx_` key.
+Run Codex with `QUBRICS_API_KEY` set to an `smx_int_` key with Mailbox permissions (an `smx_mbx_` mail password key also works).
 
 Combined stdio:
 
