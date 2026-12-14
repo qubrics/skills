@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-email-for-agents",
+  "skillDigest": "411f7cc5d798a8e0abc7f48dd3561adc64bf5a71435c8c9283d0943f269a6cec",
+  "contractDigest": "0cd9ba8d077b61dd8751ee8a11e14c989fb6f89e291e8a458ff0c24993cdd084",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "1ceba72d7f9bb305f24a54cf7a5bba3446fc50da"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (14 Dec 2026)",
+  "rationale": "qubrics-sdk#524 only adds a description and example to the attachment content_type string in the Mailbox contract. This skill never mentions content_type, and every tool it names keeps its shape, so its instructions stay valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-email-for-agents/SKILL.md",
+      "sha256": "24b28b74515ea9f63221fad9739e9927baef1a34b4e414aae0df94bce9ec0f7f"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/source-review.md",
+      "sha256": "a84bc5b95cee66dc43dee55fbf00e5c810eef6ca73589272543e99c75488789c"
+    }
+  ]
+}
