@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mcp-setup",
+  "skillDigest": "a31201150fddf536e2d9a00a72ec5a8cae32b0f53d81a3d25572af94ce910639",
+  "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477 (14 Dec 2026)",
+  "rationale": "Eval 1 and the Codex Mailbox example now teach smx_int_ keys for new work, older smx_root_ keys for Management only, and smx_mbx_ keys as the mail password option, matching the skill body. Every command, tool, flag and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mcp-setup/SKILL.md",
+      "sha256": "d499087a0753693b887c0d80a41f398b2c930f94e12ae8392e376922ff2c36e2"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-r1-20261214/source-review.md",
+      "sha256": "8113f8f81531ef0f67f7e1ca4e35b34b307485654f2568516449a65045a40cb9"
+    }
+  ]
+}

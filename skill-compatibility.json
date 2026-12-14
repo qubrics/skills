@@ -4772,6 +4772,13 @@
       "contractDigest": "70e9f8652585611d08cb59cd8b36e7ed3a2b2c9e5a7e8c5363efe149d45a3fe1",
       "record": "evidence/skill-compatibility/reviews/key-gap-fix-1477-20261214/qubrics-management.json",
       "sha256": "22b3d33d7b1644c9b72eaee9a40aa6507d484953e5652733e3ca735c6e79e040"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "a31201150fddf536e2d9a00a72ec5a8cae32b0f53d81a3d25572af94ce910639",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r1-20261214/qubrics-mcp-setup.json",
+      "sha256": "854f344b92984c68e72391615eb6cf6ccb1522f11f619aa3436e8ec590a49c6b"
     }
   ],
   "releaseInputs": {
