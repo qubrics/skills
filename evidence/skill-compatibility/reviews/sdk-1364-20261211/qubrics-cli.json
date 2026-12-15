@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-cli",
+  "skillDigest": "896afcb521099d5c1e9af431df8130b94653698b0550630b1370e6a2855f826f",
+  "contractDigest": "d87d3afad58b0e985bd121eef76357e0a6fcd4d05cc32e089500c8cbab721c37",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "ce15e84f2bd0b77c598ef8c704ca872dac0c8aff"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (11 Dec 2026)",
+  "rationale": "The SDK adds one Management CLI operation, management:request-resource-limit-increase, which needs a root key. Existing commands are unchanged. The skill names no limit-increase command, sends command discovery through --help, and already maps management:* to root or integration keys, so its instructions still apply (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-cli/SKILL.md",
+      "sha256": "3b84e212d466f9b6103216b36e479d02f39a2fb0e9fb198361902432c790eccc"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-1364-20261211/source-review.md",
+      "sha256": "c0882c32741317dd8b1bf52ffa36f69b879435ce03ab39cc0f44033097440501"
+    }
+  ]
+}

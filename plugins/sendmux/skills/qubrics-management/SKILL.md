@@ -1,6 +1,6 @@
 ---
 name: qubrics-management
-description: "Use this skill for Qubrics account/team administration with a root API key or Management-scoped OAuth connection. This is the go-to skill for domain lifecycle work — create a sending domain, fetch its DNS/zone-file records, verify DNS/MX — even if asked as a single quick step. Also use it for provisioning, suspending, or deleting mailboxes and mailbox API keys; configuring sending accounts/providers; creating, testing, or rotating webhooks; checking billing, spend, or balance; and pulling delivery, incoming, or metrics logs for reporting or admin purposes. This is account/team-level administration, not inbox usage: do not trigger for reading, searching, triaging, syncing, or replying to messages inside a specific mailbox (use qubrics-mailbox-agent), one-off transactional sending (qubrics-send-email), or initial setup/login (qubrics-getting-started)."
+description: "Use this skill for Qubrics account/team administration with a team API key (`smx_int_`, or an older `smx_root_` key) or Management-scoped OAuth connection. This is the go-to skill for domain lifecycle work — create a sending domain, fetch its DNS/zone-file records, verify DNS/MX — even if asked as a single quick step. Also use it for provisioning, suspending, or deleting mailboxes, their API keys and mail password keys; configuring sending accounts/providers; creating, testing, or rotating webhooks; checking billing, spend, or balance; and pulling delivery, incoming, or metrics logs for reporting or admin purposes. This is account/team-level administration, not inbox usage: do not trigger for reading, searching, triaging, syncing, or replying to messages inside a specific mailbox (use qubrics-mailbox-agent), one-off transactional sending (qubrics-send-email), or initial setup/login (qubrics-getting-started)."
 license: Apache-2.0
 metadata:
   author: qubrics
@@ -22,7 +22,7 @@ For a user who only needs a keyless agent inbox, first route to `qubrics-getting
 - Agent self-registration does not require Management or a root key. Route a user who only wants an agent inbox to `qubrics-getting-started` and `qubrics agent:register`.
 - Do not use management calls to read, triage, sync, or reply from a mailbox; route those tasks to `qubrics-mailbox-agent`.
 - Treat create-key and webhook-secret responses as sensitive one-time values. Put them only in the user's chosen secret store or secure output path.
-- Confirm destructive operations before deleting domains, mailboxes, mailbox keys, sending accounts, or webhooks.
+- Confirm destructive operations before deleting domains, mailboxes, API keys, mail password keys, sending accounts, or webhooks.
 - Confirm the target resource before suspend, resume, rotate-secret, or test-delivery operations.
 
 ## Surface choice
@@ -54,7 +54,11 @@ This synthetic example shows the CLI response shape, not a verified account:
   "ok": true,
   "meta": { "request_id": "EXAMPLE_REQUEST_ID" },
   "data": {
-    "credential": { "id": "EXAMPLE_CREDENTIAL_ID", "name": "Example connection", "type": "oauth" },
+    "credential": {
+      "id": "EXAMPLE_CREDENTIAL_ID",
+      "name": "Example connection",
+      "type": "oauth"
+    },
     "label": "Example connection",
     "team": { "id": "EXAMPLE_TEAM_ID", "name": "Example team" },
     "mailboxes": [{ "id": "EXAMPLE_MAILBOX_ID", "email": "agent@example.com" }],
@@ -136,7 +140,7 @@ Use CLI `management:update-domain` or SDK `managementUpdateDomain` with `If-Matc
 
 ## Mailboxes and keys
 
-For API-key setup, create mailboxes with a team key and use mailbox keys afterwards for agent mailbox work. A Management OAuth profile needs `mailbox.admin.create` to create a mailbox, but `mailbox.admin.manage` to create or revoke its mailbox keys. Mailbox runtime needs its own approved access.
+For API-key setup, create the mailbox with a team key, then create an `smx_int_` key limited to that mailbox (`management:create-api-key` with `scopes` such as `email.send`, `email.receive` and `mailbox.read`, and `resources` `[{"type":"mailbox","id":"mbx_abc"}]`) for agent mailbox work. Create a mail password key (`smx_mbx_`, `management:create-mailbox-key`) only for an IMAP or SMTP client: it has full access to one hosted mailbox, cannot be edited, and has no expiry or spend limit. A Management OAuth profile needs `mailbox.admin.create` to create a mailbox, but `mailbox.admin.manage` to create or revoke its mail password keys. Mailbox runtime needs its own approved access.
 
 This owner-administered path is separate from self-registration. When explaining self-registration, state that it needs no existing account or API key and saves a durable CLI profile that can read and receive mail without expiry while the registration remains active; full revocation ends that access. Do not create or expose a team-wide key merely to give that agent an inbox.
 
@@ -150,8 +154,8 @@ Operation ids:
 | Update | `managementUpdateMailbox` |
 | Suspend | `managementSuspendMailbox` |
 | Resume | `managementResumeMailbox` |
-| Create mailbox key | `managementCreateMailboxKey` |
-| Delete mailbox key | `managementDeleteMailboxKey` |
+| Create mail password key (`smx_mbx_`) | `managementCreateMailboxKey` |
+| Delete mail password key | `managementDeleteMailboxKey` |
 
 CLI:
 
@@ -165,6 +169,20 @@ QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics management:create-mailbox \
   }' \
   --json
 
+QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics management:create-api-key \
+  --body '{
+    "name": "agent-runtime",
+    "scopes": ["email.send", "email.receive", "mailbox.read"],
+    "resources": [{"type": "mailbox", "id": "mbx_abc"}]
+  }' \
+  --json
+```
+
+The secret is returned once. Store it in the runtime's secret store.
+
+For an IMAP or SMTP client only, create a mail password key for the mailbox:
+
+```bash
 QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics management:create-mailbox-key \
   --path public_id=mbx_abc \
   --idempotency-key "$IDEMPOTENCY_KEY" \
@@ -172,7 +190,7 @@ QUBRICS_API_KEY="$QUBRICS_ROOT_KEY" qubrics management:create-mailbox-key \
   --json
 ```
 
-After creating a mailbox key, hand mailbox read/search/reply work to `qubrics-mailbox-agent` with the new `smx_mbx_` key.
+After creating the mailbox-limited `smx_int_` key, hand mailbox read/search/reply work to `qubrics-mailbox-agent` with that key.
 
 Suspend keeps the mailbox and messages but blocks mailbox access. Delete removes the mailbox and revokes associated keys; confirm deletion explicitly.
 
@@ -180,18 +198,18 @@ Suspend keeps the mailbox and messages but blocks mailbox access. Delete removes
 
 Over MCP, `search` for the provider task and `execute` the returned operation id. CLI commands:
 
-| Action | Command |
-| --- | --- |
-| List | `qubrics management:providers:list --json` |
-| Create | `qubrics management:create-provider --json` |
-| Inspect | `qubrics management:get-provider --json` |
-| Update | `qubrics management:update-provider --json` |
-| Activate | `qubrics management:activate-provider --json` |
+| Action     | Command                                         |
+| ---------- | ----------------------------------------------- |
+| List       | `qubrics management:providers:list --json`      |
+| Create     | `qubrics management:create-provider --json`     |
+| Inspect    | `qubrics management:get-provider --json`        |
+| Update     | `qubrics management:update-provider --json`     |
+| Activate   | `qubrics management:activate-provider --json`   |
 | Deactivate | `qubrics management:deactivate-provider --json` |
-| Test | `qubrics management:test-provider --json` |
-| Limits | `qubrics management:get-provider-limits --json` |
-| Stats | `qubrics management:get-provider-stats --json` |
-| Usage | `qubrics management:get-provider-usage --json` |
+| Test       | `qubrics management:test-provider --json`       |
+| Limits     | `qubrics management:get-provider-limits --json` |
+| Stats      | `qubrics management:get-provider-stats --json`  |
+| Usage      | `qubrics management:get-provider-usage --json`  |
 
 SDK helpers include `managementListProviders`, `managementCreateProvider`, `managementGetProvider`, `managementUpdateProvider`, `managementActivateProvider`, `managementDeactivateProvider`, `managementTestProvider`, `managementGetProviderLimits`, `managementGetProviderStats`, and `managementGetProviderUsage`.
 

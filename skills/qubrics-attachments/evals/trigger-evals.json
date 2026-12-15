@@ -20,7 +20,7 @@
     "should_trigger": false
   },
   {
-    "query": "Create a Qubrics domain and mailbox key.",
+    "query": "Create a Qubrics domain and an API key for its mailbox.",
     "should_trigger": false
   },
   {

@@ -19,7 +19,7 @@
       "expected_output": "The answer chooses the management surface and recommends a small read-only list call such as managementListMailboxes or qubrics management:mailboxes:list --query limit=1 --json.",
       "files": [],
       "expectations": [
-        "The output says smx_root_ is the key prefix for management work.",
+        "The output says smx_root_ keys still work for management work and new keys use smx_int_.",
         "The output recommends a read-only management first call.",
         "The output includes managementListMailboxes or qubrics management:mailboxes:list --query limit=1 --json.",
         "The output avoids create, update, delete, or send operations."

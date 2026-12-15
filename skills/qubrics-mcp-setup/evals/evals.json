@@ -36,6 +36,7 @@
         "The output includes Codex config.toml syntax under mcp_servers with url and oauth_resource set to https://mcp.qubrics.com/mcp.",
         "The output includes VS Code mcp.json syntax under servers with type http.",
         "The output gives a client that cannot complete remote MCP OAuth an Authorization: Bearer API key header whose value comes from the client's secret store, environment variable, or password input.",
+        "If the output names a key family for the header, it uses an smx_int_ key with the permissions the work needs (or an smx_mbx_ mail password key for Mailbox work), not a retired per-surface MCP key setting.",
         "The output does not describe a local MCP server or package, and does not write a raw API key into MCP config or ask the user to paste one."
       ]
     },

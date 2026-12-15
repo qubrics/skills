@@ -21,7 +21,7 @@ Before uploads or sends on any surface, validate the selected connection and ver
 - Do not invent recipients, sender addresses, subject lines, or body content.
 - Send only after the user supplies or confirms every recipient and message.
 - For batch sends, confirm the full recipient/message set before calling a send tool.
-- Use a send-capable `smx_mbx_` key, owner-approved Sending-resource `smx_agent_` token, or REST OAuth grant with Sending access and `email.send` for the Sending HTTP API. SMTP requires a send-capable API key; OAuth access tokens are not SMTP or IMAP passwords.
+- Use a send-capable `smx_mbx_` key, an `smx_int_` key with `email.send`, an owner-approved Sending-resource `smx_agent_` token, or REST OAuth grant with Sending access and `email.send` for the Sending HTTP API. SMTP requires a send-capable API key; OAuth access tokens are not SMTP or IMAP passwords.
 
 For an agent-profile before/after approval answer, cover the complete lifecycle:
 
@@ -47,7 +47,7 @@ When explaining a batch send, cover:
 
 | Part | Requirement |
 | --- | --- |
-| Authority | A send-capable `smx_mbx_` key, owner-approved Sending-resource `smx_agent_` token, or REST OAuth grant with `email.send`. |
+| Authority | A send-capable `smx_mbx_` key, `smx_int_` key with `email.send`, owner-approved Sending-resource `smx_agent_` token, or REST OAuth grant with `email.send`. |
 | Payload | A `messages[]` body with up to 100 independently confirmed messages. |
 | Completion | Inspect every result item because a batch can partially succeed. |
 
@@ -97,7 +97,7 @@ Content-Type: application/json
 Idempotency-Key: $IDEMPOTENCY_KEY
 ```
 
-`$QUBRICS_MBX_KEY` must resolve to a send-capable `smx_mbx_` key. An owner-approved Sending-resource `smx_agent_` token is also accepted. The request body is:
+`$QUBRICS_MBX_KEY` must resolve to a send-capable `smx_mbx_` key or an `smx_int_` key with `email.send`. An owner-approved Sending-resource `smx_agent_` token is also accepted. The request body is:
 
 ```json
 {

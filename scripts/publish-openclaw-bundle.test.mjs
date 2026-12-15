@@ -7,6 +7,7 @@ import {
   isNewSkillRateLimitError,
   parseRateLimitResetSeconds,
   planRateLimitRetry,
+  publishSkillDir,
 } from "./publish-openclaw-bundle.mjs";
 
 for (const dryRun of [false, true]) {
@@ -34,6 +35,15 @@ for (const dryRun of [false, true]) {
     }
   });
 }
+
+test("treats the configured version already on ClawHub as published, and other versions as failures", async () => {
+  const options = { version: "2.0.21", owner: "o", clawhubBin: "clawhub", dryRun: false };
+  const exists = (version) => async () => ({ code: 1, stdout: "", stderr: `Error: Version ${version} already exists. Increment the version number and try again.` });
+
+  const result = await publishSkillDir("skills/qubrics-cli", options, exists("2.0.21"));
+  assert.equal(result.code, 1);
+  await assert.rejects(publishSkillDir("skills/qubrics-cli", options, exists("2.0.20")), /clawhub publish failed/);
+});
 
 test("detects ClawHub new-skill rate-limit failures", () => {
   const stderr = [

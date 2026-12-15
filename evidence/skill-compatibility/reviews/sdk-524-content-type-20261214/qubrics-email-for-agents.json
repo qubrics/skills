@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-email-for-agents",
+  "skillDigest": "8b47f543b509027a2f0b1ad12b75f2964cfeb7afd2849336a9a06bc5e570e0e3",
+  "contractDigest": "9195e62263f926e36177cd453a898f2ff03d0619de3d3813a353d819267609f9",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "1ceba72d7f9bb305f24a54cf7a5bba3446fc50da"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (14 Dec 2026)",
+  "rationale": "qubrics-sdk#524 only adds a description and example to the attachment content_type string in the Mailbox contract. This skill never mentions content_type, and every tool it names keeps its shape, so its instructions stay valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-email-for-agents/SKILL.md",
+      "sha256": "935c89d387a53dc73a07fb874457003293775fda088cbe495a4125c7f745fcdb"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/source-review.md",
+      "sha256": "a84bc5b95cee66dc43dee55fbf00e5c810eef6ca73589272543e99c75488789c"
+    }
+  ]
+}

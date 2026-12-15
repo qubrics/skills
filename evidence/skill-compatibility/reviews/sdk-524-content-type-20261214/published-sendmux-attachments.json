@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-attachments",
+  "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+  "contractDigest": "8e6c0b469a3b14ebb791dcc789ddd9ebb77c91475f14d18432ffa6d6633f0fb5",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "1ceba72d7f9bb305f24a54cf7a5bba3446fc50da"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (14 Dec 2026)",
+  "rationale": "qubrics-sdk#524 only describes the attachment content_type string as a bare type/subtype media type and rejects parameters such as ; charset=utf-8. Every content_type this skill shows is the bare application/pdf, so its instructions stay valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-attachments/SKILL.md",
+      "sha256": "e11b75adf28dc87d6583cbbff09ed143d40bbf35f079a1902504e69d07ea88af"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/source-review.md",
+      "sha256": "a84bc5b95cee66dc43dee55fbf00e5c810eef6ca73589272543e99c75488789c"
+    }
+  ]
+}

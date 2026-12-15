@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mailbox-agent",
+  "skillDigest": "46d0f307b3f31820740527a39c3b3cccc1be5ce820c2c1d6c4f6db24ba030efa",
+  "contractDigest": "c6ef75d95f20ffbbe096966c90d55d13e2329299060184e859b976e284a112cb",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "1ceba72d7f9bb305f24a54cf7a5bba3446fc50da"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (14 Dec 2026)",
+  "rationale": "qubrics-sdk#524 only describes the attachment content_type string as a bare type/subtype media type and rejects parameters. This skill's presigned-upload example uses the bare application/pdf, so its instructions stay valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mailbox-agent/SKILL.md",
+      "sha256": "af5797233a44366a1ad1c446fe7ed47c025ffd1e0399d4178a0fcefa3f804f67"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/source-review.md",
+      "sha256": "a84bc5b95cee66dc43dee55fbf00e5c810eef6ca73589272543e99c75488789c"
+    }
+  ]
+}

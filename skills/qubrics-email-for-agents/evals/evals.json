@@ -4,13 +4,13 @@
     {
       "id": 0,
       "prompt": "I am building an assistant that needs its own email address. It should receive client mail, find invoice messages, draft replies for a human to approve, and sometimes send outbound status notifications. What Qubrics workflow and skills should I use?",
-      "expected_output": "The answer routes self-service setup to CLI-first durable agent registration or owner-managed setup to qubrics-management, runtime mailbox work to qubrics-mailbox-agent, notifications to qubrics-send-email with a send-capable mailbox key or owner-approved agent profile, MCP setup when appropriate, and token efficiency to qubrics-token-efficient-usage; it requires approval before sending drafts.",
+      "expected_output": "The answer routes self-service setup to CLI-first durable agent registration or owner-managed setup to qubrics-management, runtime mailbox work to qubrics-mailbox-agent, notifications to qubrics-send-email with an API key holding email.send or an owner-approved agent profile, MCP setup when appropriate, and token efficiency to qubrics-token-efficient-usage; it requires approval before sending drafts.",
       "files": [],
       "expectations": [
         "The output routes setup to qubrics-management or CLI-first durable agent registration.",
         "The output routes mailbox read/search/triage/reply work to qubrics-mailbox-agent.",
         "The output routes independent outbound notifications to qubrics-send-email.",
-        "The output separates smx_root_ admin keys from smx_mbx_ or smx_agent_ runtime credentials.",
+        "The output separates the team key that provisions the inbox (smx_int_, or an older smx_root_) from the runtime credential (a separately scoped smx_int_ or smx_mbx_ key, or an smx_agent_ token).",
         "The output says a durable agent profile can read indefinitely while active but cannot send until owner acceptance and approval.",
         "The output requires explicit human approval before sending drafted replies.",
         "The output mentions a token-efficient pattern such as count, snippets, batch, changes, idempotency, or cursor pagination."
@@ -36,7 +36,7 @@
       "expected_output": "The answer stays on mailbox runtime, routes to qubrics-mailbox-agent, uses count/search snippets/batch get or changes for polling, uses batch update after confirmation for labels, and uses mailboxSendMessage only after approval with an idempotency key.",
       "files": [],
       "expectations": [
-        "The output keeps the runtime on the smx_mbx_ mailbox key and does not require a root key.",
+        "The output keeps the runtime on a key limited to the agent mailbox and does not require a full-access team key.",
         "The output routes the task to qubrics-mailbox-agent.",
         "The output uses mailboxGetChanges or another delta/sync call for hourly polling.",
         "The output uses mailboxCountMessages, mailboxSearchMessageSnippets, or mailboxBatchGetMessages for invoice discovery.",

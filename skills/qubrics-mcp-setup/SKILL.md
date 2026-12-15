@@ -20,7 +20,7 @@ Before `execute` reads content or changes account state, validate the selected c
 - If the agent has no Qubrics credential, route inbox creation to `qubrics-getting-started` and `qubrics agent:register`; configure MCP only after the user chooses MCP and an authorised OAuth sign-in or secret-backed API key exists.
 - Connect with remote MCP over HTTP. Prefer the Qubrics OAuth sign-in when the client supports remote MCP OAuth.
 - For a client or framework without remote MCP OAuth, send a Qubrics API key as `Authorization: Bearer <key>`. Read the key from the client's secret store or environment configuration; do not write raw keys into checked-in MCP config or process arguments.
-- For an API key, pick the key family for the work: `smx_mbx_` keys or scoped `smx_agent_` tokens for Mailbox work; send-capable `smx_mbx_` keys or owner-approved Sending-resource `smx_agent_` tokens for Sending work; `smx_int_` keys (or older `smx_root_` keys) for Management work.
+- For an API key, pick the key family for the work: `smx_int_` keys with Mailbox permissions, `smx_mbx_` keys or scoped `smx_agent_` tokens for Mailbox work; `smx_int_` keys with `email.send`, send-capable `smx_mbx_` keys or owner-approved Sending-resource `smx_agent_` tokens for Sending work; `smx_int_` keys (or older `smx_root_` keys) for Management work.
 - There is no local Qubrics MCP server to install or run.
 - MCP configuration shapes are client-specific. If no client is selected, explain the endpoint and OAuth steps in prose instead of emitting a generic `mcpServers` object; provide configuration only for a named client.
 
@@ -146,6 +146,8 @@ url = "https://mcp.qubrics.com/mcp"
 bearer_token_env_var = "QUBRICS_API_KEY"
 ```
 
+Run Codex with `QUBRICS_API_KEY` loaded from the secret store, set to an `smx_int_` key with the permissions the work needs (an `smx_mbx_` mail password key also works for Mailbox work).
+
 ## VS Code And GitHub Copilot
 
 VS Code stores MCP config in `.vscode/mcp.json` or user profile `mcp.json` under `servers`.
@@ -230,7 +232,7 @@ After adding the server:
    - Sending: `sendingGetConnection`; no email is sent.
    - These checks need no mailbox selector. Tool discovery alone does not validate the credential.
 4. If the server returns `401` with an API key header, check that the client expands the key reference and sends `Authorization: Bearer <key>`. Do not ask the user to paste the key.
-5. If `search` never returns an operation you need, check the approved grant's scopes, or the API key's permissions and selected mailboxes. Do not guess an `endpoint_id`.
+5. If `search` never returns an operation you need, check the approved grant's scopes, or the API key's family, permissions and selected mailboxes against the key families above. Do not guess an `endpoint_id`.
 
 The visible operations depend on the approved OAuth grant, or on the API key's permissions and selected mailboxes. A client listed in this guide is not automatically certified. Verify the chosen client separately.
 

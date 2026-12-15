@@ -4337,79 +4337,345 @@
       "sha256": "8be0a9ebccb8e2ae62a4bd1d9673db98de010f7da51158bbb535d013938ff185"
     },
     {
+      "skill": "sendmux-cli",
+      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+      "contractDigest": "a246835fdcd29f3bc8ec64687e849f03c3360691b7fbd4733b30a40b12801d8b",
+      "record": "evidence/skill-compatibility/reviews/sdk-1364-20261211/published-sendmux-cli.json",
+      "sha256": "e2b80a3d19aa817ad6044873b4d3f75d79565c7ee9f3d001ad25a53c0a47451e"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "896afcb521099d5c1e9af431df8130b94653698b0550630b1370e6a2855f826f",
+      "contractDigest": "d87d3afad58b0e985bd121eef76357e0a6fcd4d05cc32e089500c8cbab721c37",
+      "record": "evidence/skill-compatibility/reviews/sdk-1364-20261211/qubrics-cli.json",
+      "sha256": "658187bf43d7ce4e9d4998a2c986bff5bef8e1fd45790b4d97a33bd3932bd42c"
+    },
+    {
+      "skill": "agent-email-inbox",
+      "skillDigest": "956a19a3f81906299d19f35afa0a8dba4a5bd1f1275a45d02ba1d407579f0347",
+      "contractDigest": "46b7b8425cff078d352e5b5475529fa9484d153abd6d3a0f0c7268063ff5fcc6",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-agent-email-inbox.json",
+      "sha256": "8f22c690eec2c8e0f565ecc912ea6e6ded99542b622b048cad4f0535eff7347e"
+    },
+    {
+      "skill": "email-for-ai-agents",
+      "skillDigest": "6f2c0908457404bb6aacc4cdcf18ce49b9054cbd873939b7b3e417224fd4d1d9",
+      "contractDigest": "c244c0018947d5a49c982aa5fcd0dedb9361c6dedd358050dbb61a2b1a5aeca8",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-email-for-ai-agents.json",
+      "sha256": "72c4ba363b513c505ab64f977bec5a44a302d3ba4509ec3b7665f2a6b6ee7423"
+    },
+    {
+      "skill": "sendmux-attachments",
+      "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+      "contractDigest": "f77a33778286644cba937d7c884fca579bc72c8dd7e7ef86a7b5bec5f7d62e52",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-attachments.json",
+      "sha256": "81b3fbce633d345625837ad21674a68ca16d6067cad74fc4127c69924f106da9"
+    },
+    {
+      "skill": "sendmux-cli",
+      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+      "contractDigest": "dd5b71706f91cba8c7e29f5ac90acd28e21d46b59b33959fec5830da2dfa6b79",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-cli.json",
+      "sha256": "5f0c2cb16a842e57f1b2c5d55813e3bbca413674e45950c7d1384ce812876f54"
+    },
+    {
+      "skill": "sendmux-email-for-agents",
+      "skillDigest": "411f7cc5d798a8e0abc7f48dd3561adc64bf5a71435c8c9283d0943f269a6cec",
+      "contractDigest": "438fa6b679aee6f6f3da545d66042889b33153b15386749cdbe389188afb28af",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-email-for-agents.json",
+      "sha256": "89a6439eff5bad4dbf01f44aff3d05e8dc3bd6cd5b659ceadc328b6cf420648b"
+    },
+    {
+      "skill": "sendmux-getting-started",
+      "skillDigest": "aec42bf3c8c21038749fbef5d3753bd689bf74edfcabd79c56b500ea6bf2e21b",
+      "contractDigest": "487ce94bff95e7ae6ced9ee27de0cd8d5f9e5a73a77e9a771d662b03e2ea8ac4",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-getting-started.json",
+      "sha256": "839d6f4d33cea4a6840ffe27a884cb6725e56b738b160163696a3263fab81f3b"
+    },
+    {
+      "skill": "sendmux-mailbox-agent",
+      "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
+      "contractDigest": "9dd1bdd5307442b6d386593342f74f659240e3cbfe3d57204bd7008242be0f36",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-mailbox-agent.json",
+      "sha256": "017870df7b4c0bb565fd113ecbe4ce2bf8b7f09cc2d9044aacc8bf55a859c2a0"
+    },
+    {
+      "skill": "sendmux-management",
+      "skillDigest": "a82945bdb1521932eef71cfe05264e006ebffd52fde7859c0cc4cfedef72abea",
+      "contractDigest": "ade3a7db0084ddf86024823ab0040a3f70223ac4c200ebd3b1c9d9f57da56628",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-management.json",
+      "sha256": "12e5a900d535a38fefc4cb57753256f1f9b6a9d93d17eded5f1c33a3fd0a39ca"
+    },
+    {
+      "skill": "sendmux-mcp-setup",
+      "skillDigest": "cabb71c6b068c8223d53e0ea5e0a39c788e1bff606b5fdfb48b141e6c530c224",
+      "contractDigest": "3f8a7e2ee09d10ed2b7cf814cca6d06f5cf08eb8ee9edf6d61ffa8480753d2af",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-mcp-setup.json",
+      "sha256": "5c9dc7e9bf10cdc348edc565ddc005a3d78c111fa9d7b3fca9db7b20532fccc9"
+    },
+    {
+      "skill": "sendmux-send-email",
+      "skillDigest": "853bac285313fe319a7bf94bf67636793a818e7d616a8938bb81b33ef460ccb3",
+      "contractDigest": "b4e75bafdc2d9b3992b0e173efad059018a0443ad6845f671ab88ac2cd276ad4",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-send-email.json",
+      "sha256": "8a77bf9e66a69ca540c6b60d68458ee355a8a020b474542c85ac79c40c11383c"
+    },
+    {
+      "skill": "sendmux-token-efficient-usage",
+      "skillDigest": "ece1d30c9a91b3b24376c0ab41d991741b60f9314064da63b0f74da35104a3cb",
+      "contractDigest": "8f5ea508896add2b3c122aec3564587ce0f888ebd109b4eefe63a1fca1ed8b08",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/published-sendmux-token-efficient-usage.json",
+      "sha256": "1d13c318a475f495d4130377e076459e308e3953fce8973ff6756318d64e5242"
+    },
+    {
       "skill": "qubrics-agent-email-inbox",
-      "skillDigest": "fbb452892603ea48dfcbba8a766ec8defb52be380d71aaf00d1683894bfe1287",
-      "contractDigest": "b8630fdcdde0a6c7fa22f4a30ac929e34c5fe289e41e69feec942dd7b0722a3f",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-agent-email-inbox.json",
-      "sha256": "100de5c56e0898da980d315e5353e7d5d1fa0b0dedc551314c70ad406e9c3894"
+      "skillDigest": "4a72427ac606f9ad94b4760e039d49ad7918b3f92d3b1d70ae8dfe87ac83ac86",
+      "contractDigest": "ddcfc837e9f251ed077ca1b5772862af9fda9db2edb85b0f94b1f5603640a41e",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-agent-email-inbox.json",
+      "sha256": "32c2219f2c561317284372fa2ff328056b29accea441267b46853895f71cf79d"
     },
     {
       "skill": "qubrics-attachments",
-      "skillDigest": "9a5c7fc8847b02d4c7558d724aaa7bb83714588edac61d9c705ea2c3c8c1fe6c",
-      "contractDigest": "f858895befce3e40a8220fcb0f55c08ba127e85a2d1805f9c10e2b357fd1bbaa",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-attachments.json",
-      "sha256": "6929cde997692f842ccc968871bad32cf45c3305ebfda63a32b929352f1cf38f"
+      "skillDigest": "2ea0a7d83dce72d3de2f2b3fc21cd3adcb02d78e53f4714ff85426df0d793d47",
+      "contractDigest": "3cdbb5353bc01de4b03c5512b3fc0635d6181ec38e07d53a4c07ed8d95e8ae0d",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-attachments.json",
+      "sha256": "8187705c8dc387dd9fbeead6208a028a003f73659613644d29d61d2c84f9bf59"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "ef5f37c6f8f6d610d8b83d0876c40e3df153ef0d2b39a7699045a763ede764dc",
+      "contractDigest": "2408c599ce4c5a01f0e39d26547086013bef41d952bfbafeaca44a64d289c228",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-cli.json",
+      "sha256": "577c60224d7104bb0d6d7ebb941d5ff8956c546c8bc41f9fe96052ee40be63b4"
     },
     {
       "skill": "qubrics-email-for-agents",
-      "skillDigest": "a955afce565faaa5b41bc61eacc3229ff06d58195f4905075fc8e978f8cbc353",
-      "contractDigest": "cd092b0ff62bb1e669b259c405e1b9c0719b7d461be1e0968ca28bc254247552",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-email-for-agents.json",
-      "sha256": "ba81a318cbe1eadd3adb5f63f35e576d1970f77bffbf089df7d389a99174a74f"
+      "skillDigest": "48f39ec146a8088063c8ef68124c1c1b78045f2d9c76318ff774b7b6ee485e86",
+      "contractDigest": "d42e9ff1c9a0a8b4a8011a710fdb6f6b70ee92f43d276c340a1dc94c990cdf26",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-email-for-agents.json",
+      "sha256": "fda0e87216abff0c458bc349f431a068db253e1e233ae3ee8478fa41fa029665"
     },
     {
       "skill": "qubrics-email-for-ai-agents",
-      "skillDigest": "835cf229a8285702a05047a03e7e534fe8a84ca04ef6312b342641f59e92c17d",
-      "contractDigest": "fa4755075ec671deac5725e93e08e669a20184ae7f7d1cca45058e4dc558d081",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-email-for-ai-agents.json",
-      "sha256": "9f7ca774799adddaeb6246880aca0cd1de3e6bc880f47c60a9a1110c770b4a28"
+      "skillDigest": "bb7c1d2dececb3955dc5c7c446e5bebb84b329643678791cae4c0147bc6769ac",
+      "contractDigest": "48896de70977b5f785ef674dc472ed7e6c11375edc8585672cc2954dbd113e3a",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-email-for-ai-agents.json",
+      "sha256": "5597696489b9c963e1c60164040f6509546b68e06221bcaf25bdfb475c7979b3"
     },
     {
       "skill": "qubrics-getting-started",
-      "skillDigest": "e22b74e8360ca1179795502d88c3d2573abc0145fc82431dabbf69014bb92a99",
-      "contractDigest": "791accb7d0cdc49f3c33f1bed515ce631ce4b322c456e4e571e8759518d0b1ce",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-getting-started.json",
-      "sha256": "07463df9441f754a6aefff43f1732dbc516fb224565d9b57241125a9a0974cdb"
+      "skillDigest": "e2143766509ceb8eb8d6015ff735c75489c38b50434d27d6a328af00473b4827",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-getting-started.json",
+      "sha256": "55a41993b5258cb429793c6516298e91e20ba01360428d0e4a06c3842b65f1c8"
     },
     {
       "skill": "qubrics-mailbox-agent",
-      "skillDigest": "5ad063c9688ee3947d9e7500c5f80d656d50165e83bbb87a1f2bb8a83af290ee",
-      "contractDigest": "2364534face41be30a195efe3f455c177c50ab1b3ab9f49e674427371ab24724",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-mailbox-agent.json",
-      "sha256": "7d149843ee5837a1be9cb075f5d20d71667aac2dd385f2f862835e83ab0ea66d"
+      "skillDigest": "df515b33f1740e08ab5eaf1610e2254d8d910e704538fab545376ff93c2c3423",
+      "contractDigest": "fc933e004fef74cf1bcb9de97240deb387cb22e91617223d87c9c458144c14d2",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-mailbox-agent.json",
+      "sha256": "b5c7e29698034aeed93ba443b81ded7b0cdd83518ec0c3add40c0787c5cbb28b"
     },
     {
       "skill": "qubrics-management",
-      "skillDigest": "72114350a4e795ec1581e289e229f29210b7e794d2e72f714d00441e7b121bec",
-      "contractDigest": "8f0677aef15ee4cc730f4f0fab895a7f6a4e0972e538035b6abad979fc260bd0",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-management.json",
-      "sha256": "7f4aee7b7622bf9283850b3a4c674f1b771e4b9f916019ecc0087f78ad143af2"
+      "skillDigest": "10dc39887e2e9a2dedb7d850be00faf37d067887ae6f9f0468ac8a207f8f2a33",
+      "contractDigest": "70e9f8652585611d08cb59cd8b36e7ed3a2b2c9e5a7e8c5363efe149d45a3fe1",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-management.json",
+      "sha256": "c18327c62aae883d76ffb6d3b16c6b89c77704d902b92ee3024946cb9427cb29"
     },
     {
       "skill": "qubrics-mcp-setup",
-      "skillDigest": "4a1a74e822d6c2f012e56020dee0899f97f4e4ed2d558b836f94e7dc23eac983",
-      "contractDigest": "a724e7bcf59b25ca71f2bd86cbd7a44af075938a7e9e4e490b02cd0b7044eb91",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-mcp-setup.json",
-      "sha256": "587dd5fb2aa877b8aa7b73692b457a18b611eb9bb6803343bbd890528d018d1e"
+      "skillDigest": "c13e5e1d625006bf461c66707d7ad65687c0a5e3c2ed7e04c4616f892eb23435",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-mcp-setup.json",
+      "sha256": "011f06cdff25e2e171e41e86e69377386688077ba998f80a51b0e32c716598f4"
     },
     {
       "skill": "qubrics-send-email",
-      "skillDigest": "c8725b92a7388a8553c226d96ce909bbb0aa81bdebfdad51cf770ab5c52a0b57",
-      "contractDigest": "d61c96793d6812bfcce1743464c5c078bf825465c7411ebb75d132318869e884",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-send-email.json",
-      "sha256": "fd8604e4dd8ed717d75fe1626ec74e5240451fee7e27b397f3707e67fb3cac24"
+      "skillDigest": "91a8237a89c7c06b814b53d8fe81197766b499df35a1f8f6462e58aa9d2d352d",
+      "contractDigest": "9dd7c05d42a6ffbbcb68aa99fc72e07673e4687b3a920d58d26a204187aebc34",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-send-email.json",
+      "sha256": "a7ec39fb00480189627284d86b54dd9e82407f3d490f456d25ad825cb52d9458"
     },
     {
       "skill": "qubrics-token-efficient-usage",
-      "skillDigest": "1815a3701d3d635bd4d6a311f11e66f78d4e1a21b6997ec4cdf9c74d37a223bc",
-      "contractDigest": "f7bdc9b81bfd6a8d9dbce99950e8f4b78943091e2c36827bf483fb76591a86b8",
-      "record": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/qubrics-token-efficient-usage.json",
-      "sha256": "1e8b592ca2df9189eff655680e3f24cf23b3e3a2aaefd5815eb48c5348fce648"
+      "skillDigest": "aa5b3c8a82524e6a169dc5fdf4ef5720d492e7728d009d4125517c377db77564",
+      "contractDigest": "e961e0d9c341119bff6ab5f76a6c88f4a33a9d143d034abf869358456184d965",
+      "record": "evidence/skill-compatibility/reviews/sdk-490-int-keys-20261213/qubrics-token-efficient-usage.json",
+      "sha256": "0f4524fe99bbefc4ae73be286af4aadaa33e67ef7f64a89873ffe76f1c1aa90d"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "ef7a861f67a42e6519fe0e94c7abb659844d2782aa30c575f12fa6387fe13caf",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/qubrics-getting-started.json",
+      "sha256": "7ec86f60b6c7fc7df0812e049288e4f5229212e9bccb3d8f01aeedf9b9dcf9e6"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "0c7f98ec30a0718af4d8ad290a6ca0d023146eac3c3016b1e078cc9a3e55d375",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/qubrics-mcp-setup.json",
+      "sha256": "f456abd090f3e592a1c3b554e4fbc86085bafa10ff5e40a91e8a7bece2243b11"
+    },
+    {
+      "skill": "qubrics-send-email",
+      "skillDigest": "b76a814c602d9d871d62ba0887af97397c4ba57929c007560c90285e2c043b27",
+      "contractDigest": "9dd7c05d42a6ffbbcb68aa99fc72e07673e4687b3a920d58d26a204187aebc34",
+      "record": "evidence/skill-compatibility/reviews/sdk-493-int-keys-20261213/qubrics-send-email.json",
+      "sha256": "34ea04a83f5f82928998c32590464be7cd9476768c73824923e355a60b3f6f79"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "7f181d10025dfb58dacc66f02b21eea65b11e940641db2e374dd50ea2dfba771",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/php-int-note-1477-20261213/qubrics-getting-started.json",
+      "sha256": "8695c7b0e5ff6255adee113c65fa28ceb20c10cc3b9cd55084e1494fb1b7ca51"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "b88a34778fc88893036eb2a06427799352447c016cec51d333627357c7ec5206",
+      "contractDigest": "3cdbb5353bc01de4b03c5512b3fc0635d6181ec38e07d53a4c07ed8d95e8ae0d",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-attachments.json",
+      "sha256": "381af1a344fc17717db83e2abdbb04db8f860dd89f057a851b287bdd035029e8"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "90de6b1319a9d355584643a874517cc5ccb1a9f27ad5e770dd16bdefd8e6ac04",
+      "contractDigest": "2408c599ce4c5a01f0e39d26547086013bef41d952bfbafeaca44a64d289c228",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-cli.json",
+      "sha256": "e46007bcd53d4f5fcacd3cdd93f6580a3feb06670325248e03236acc2d1d8f3d"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "8b47f543b509027a2f0b1ad12b75f2964cfeb7afd2849336a9a06bc5e570e0e3",
+      "contractDigest": "d42e9ff1c9a0a8b4a8011a710fdb6f6b70ee92f43d276c340a1dc94c990cdf26",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-email-for-agents.json",
+      "sha256": "97cd121d3e9047bc7086f2ae9d9d3b026c61532c0715a6f714c4902ad57d7b81"
+    },
+    {
+      "skill": "qubrics-email-for-ai-agents",
+      "skillDigest": "fa76da9f20b82bb890274e9804407e8d322e2eaf3e6129e83313dc3c2955aebf",
+      "contractDigest": "48896de70977b5f785ef674dc472ed7e6c11375edc8585672cc2954dbd113e3a",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-email-for-ai-agents.json",
+      "sha256": "d8dd5bc7c0641876e10d3c585734c724c47efbb86391c292d167f093f97c9223"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "8c41670cb7f80cc8ecb48419daeb7df39b7427aad04dc5f48981981ad8df0b30",
+      "contractDigest": "9a7984feb07ba729253757a46a75997c40be8687a10f2f298ed1139f8e9a19fa",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-getting-started.json",
+      "sha256": "729c8745adc673db327cdce8b797968656fda7feb2cc3974b76a953548d7fb06"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "46d0f307b3f31820740527a39c3b3cccc1be5ce820c2c1d6c4f6db24ba030efa",
+      "contractDigest": "fc933e004fef74cf1bcb9de97240deb387cb22e91617223d87c9c458144c14d2",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-mailbox-agent.json",
+      "sha256": "239844275b122bd12ceab122f2e03641c77ee64bc57b86d430898322a9c58166"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "cedf86025af74b43116d77e61413538adae26fe77f4d295e3a797bbf65ba5c48",
+      "contractDigest": "70e9f8652585611d08cb59cd8b36e7ed3a2b2c9e5a7e8c5363efe149d45a3fe1",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-management.json",
+      "sha256": "a385dc3e80231123e54cc3f0fd8a13e6b5a2244a657798128a612be62eefe387"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "34e7ef712429f1299a318a81c8466541fca52df58b536244ed977994332750e1",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-mcp-setup.json",
+      "sha256": "f0613fce23618bacebda18d837d73f65f8e008af59165c9737a859a6bcf71fa1"
+    },
+    {
+      "skill": "qubrics-token-efficient-usage",
+      "skillDigest": "fada79e8805fe98bb90b0874a074a8de2b256d3bbead9a6c35fc1c085a9962d5",
+      "contractDigest": "e961e0d9c341119bff6ab5f76a6c88f4a33a9d143d034abf869358456184d965",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-20261214/qubrics-token-efficient-usage.json",
+      "sha256": "f6e9a276e8770bd4915916a23f4dac9bb28782379833640cf0366d38e9029fa9"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "e36ba3daa52c5ece94614a3df422a07b5a23d983f13f79d6adaf365ed4fa1e86",
+      "contractDigest": "70e9f8652585611d08cb59cd8b36e7ed3a2b2c9e5a7e8c5363efe149d45a3fe1",
+      "record": "evidence/skill-compatibility/reviews/key-gap-fix-1477-20261214/qubrics-management.json",
+      "sha256": "22b3d33d7b1644c9b72eaee9a40aa6507d484953e5652733e3ca735c6e79e040"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "a31201150fddf536e2d9a00a72ec5a8cae32b0f53d81a3d25572af94ce910639",
+      "contractDigest": "bd953e8508339541044e008077a163d1f10684d743183f6d95f741f1b053853e",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r1-20261214/qubrics-mcp-setup.json",
+      "sha256": "854f344b92984c68e72391615eb6cf6ccb1522f11f619aa3436e8ec590a49c6b"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "b88a34778fc88893036eb2a06427799352447c016cec51d333627357c7ec5206",
+      "contractDigest": "d1928b2b41db5fb2f48e82af24979ddc4e5eb653c426c55eeab548e7369897b3",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/qubrics-attachments.json",
+      "sha256": "1ec7796ce5916e2624a54c4b52a1204e3dabb3d67ba67f00e40b36b04adf59cb"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "8b47f543b509027a2f0b1ad12b75f2964cfeb7afd2849336a9a06bc5e570e0e3",
+      "contractDigest": "9195e62263f926e36177cd453a898f2ff03d0619de3d3813a353d819267609f9",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/qubrics-email-for-agents.json",
+      "sha256": "e1a4f5a9b05f6d68428d96ddb1bbd86d4e3cdae18ced6192559d22c6d26114b2"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "46d0f307b3f31820740527a39c3b3cccc1be5ce820c2c1d6c4f6db24ba030efa",
+      "contractDigest": "c6ef75d95f20ffbbe096966c90d55d13e2329299060184e859b976e284a112cb",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/qubrics-mailbox-agent.json",
+      "sha256": "3d7f77a925bb97c4da7ca19944d6b7b1ac748dfbfa230e5faf2a494a34060bfc"
+    },
+    {
+      "skill": "sendmux-attachments",
+      "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+      "contractDigest": "8e6c0b469a3b14ebb791dcc789ddd9ebb77c91475f14d18432ffa6d6633f0fb5",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/published-sendmux-attachments.json",
+      "sha256": "bdc81c84726c903baf1be9cd0b09468dc66d6819bcb7dc7e8f53ce2afe3f07ea"
+    },
+    {
+      "skill": "sendmux-email-for-agents",
+      "skillDigest": "411f7cc5d798a8e0abc7f48dd3561adc64bf5a71435c8c9283d0943f269a6cec",
+      "contractDigest": "0cd9ba8d077b61dd8751ee8a11e14c989fb6f89e291e8a458ff0c24993cdd084",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/published-sendmux-email-for-agents.json",
+      "sha256": "941ed1b65fd87dcf9c23e9ae23838ba2381d95387dacb0200374281b5bed23fd"
+    },
+    {
+      "skill": "sendmux-mailbox-agent",
+      "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
+      "contractDigest": "0183755537c28d8dc6a15d534e220060200c102bb940b6cfdbff2380e1163bf9",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-20261214/published-sendmux-mailbox-agent.json",
+      "sha256": "155dce8a8bcaf1397434d0fff62beded3c25ba5b80da1e1f35cd87990e9d7ed3"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "fd3b801245c8b95f802b2cb2f8444294b277798062f67f9b1739da93b32d991a",
+      "contractDigest": "2408c599ce4c5a01f0e39d26547086013bef41d952bfbafeaca44a64d289c228",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r2-20261214/qubrics-cli.json",
+      "sha256": "8b9e380de57f4f6101e111f5f5ec48cab8ea5a9906957885cc59411be55c3b8f"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "7364d62c09e2769663c222bf7277cc62dfbd945d788b45a07677237f2791ca72",
+      "contractDigest": "d42e9ff1c9a0a8b4a8011a710fdb6f6b70ee92f43d276c340a1dc94c990cdf26",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r2-20261214/qubrics-email-for-agents.json",
+      "sha256": "877ff616a2d4a021095ce8af0e7e717feb12bca1ffb5647fe3827c57e3943f24"
+    },
+    {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "7364d62c09e2769663c222bf7277cc62dfbd945d788b45a07677237f2791ca72",
+      "contractDigest": "9195e62263f926e36177cd453a898f2ff03d0619de3d3813a353d819267609f9",
+      "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-r1-20261214/qubrics-email-for-agents.json",
+      "sha256": "9161f33529c80aaf09c07a2d67a9145c2685ef3185911d3acdef05c6b57793ce"
     }
   ],
   "releaseInputs": {
     "publishedRevision": "9d8059b10111943ce08860217a27222f43507686",
-    "sdkRevision": "a548eb230d2f94f636a3c7c8ab57dacef134488b",
+    "sdkRevision": "43e405a02bef470853d1f9a418fc9494901619ca",
     "app": {
       "revision": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
       "openapi": "evidence/skill-compatibility/contracts/app-21b34cda-20261210/app-openapi.json",

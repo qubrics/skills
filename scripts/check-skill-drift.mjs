@@ -120,7 +120,7 @@ const retiredMcpPackage = /\b(?:qubrics|sendmux)-mcp(?:-(?:mailbox|management|se
 // An operation id written as code or as an execute endpoint_id; both equal a public OpenAPI operationId.
 const operationIdToken = /(?:`|"endpoint_id":\s*")((?:mailbox|management|sending)[A-Z][A-Za-z]+)(?=[`"])/g;
 
-const allowedSkillOnlyEnv = new Set(["QUBRICS_ROOT_KEY", "QUBRICS_MBX_KEY", "SENDMUX_ROOT_KEY", "SENDMUX_MBX_KEY"]);
+const allowedSkillOnlyEnv = new Set(["QUBRICS_INT_KEY", "QUBRICS_ROOT_KEY", "QUBRICS_MBX_KEY", "SENDMUX_ROOT_KEY", "SENDMUX_MBX_KEY"]);
 
 const tsPackages = {
   "packages/ts/sdk/package.json": ["@sendmux/sdk", "@qubrics/sdk"],
@@ -999,7 +999,7 @@ function assertSdkPackages() {
   if (!goModule) {
     fail(`Missing Go module declaration in ${goModPath}`);
   } else {
-    const expectedModule = goModule.startsWith("qubrics.com/") ? "qubrics.com/go/v4" : "sendmux.ai/go/v3";
+    const expectedModule = goModule.startsWith("qubrics.com/") ? "qubrics.com/go/v5" : "sendmux.ai/go/v3";
     if (goModule !== expectedModule) fail(`Go module expected ${expectedModule}, found ${goModule}`);
   }
 }

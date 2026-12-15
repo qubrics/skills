@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-cli",
+  "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+  "contractDigest": "a246835fdcd29f3bc8ec64687e849f03c3360691b7fbd4733b30a40b12801d8b",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "ce15e84f2bd0b77c598ef8c704ca872dac0c8aff"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-pricing-cutover-1364 (11 Dec 2026)",
+  "rationale": "The SDK adds one Management CLI operation, management:request-resource-limit-increase, which needs a root key. Existing commands are unchanged. The skill names no limit-increase command, sends command discovery through --help, and already maps management:* to root or integration keys, so its instructions still apply (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-cli/SKILL.md",
+      "sha256": "7cd602f71a2dd19ae3ac33053490e3b01308cc25347a6c7fee7385573ec55400"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-1364-20261211/source-review.md",
+      "sha256": "c0882c32741317dd8b1bf52ffa36f69b879435ce03ab39cc0f44033097440501"
+    }
+  ]
+}

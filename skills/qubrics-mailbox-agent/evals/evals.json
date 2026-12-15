@@ -10,7 +10,7 @@
         "The output uses mailboxCountMessages or mailboxSearchMessageSnippets before reading full messages.",
         "The output names mailboxBatchGetMessages or mailbox:batch-get-messages for selected IDs.",
         "The output avoids full mailbox listing as the first step.",
-        "The output uses an smx_mbx_ mailbox key or scoped smx_agent_ token."
+        "The output uses an smx_int_ key with Mailbox permissions, an smx_mbx_ mail password key or a scoped smx_agent_ token."
       ]
     },
     {

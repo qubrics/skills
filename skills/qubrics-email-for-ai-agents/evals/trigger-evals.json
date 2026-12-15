@@ -68,7 +68,7 @@
     "should_trigger": false
   },
   {
-    "query": "Register a custom sending domain, verify DNS and create a Qubrics root API key.",
+    "query": "Register a custom sending domain, verify DNS and create a Qubrics API key.",
     "should_trigger": false
   },
   {
