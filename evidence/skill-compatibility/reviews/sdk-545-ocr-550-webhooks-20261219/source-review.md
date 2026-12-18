@@ -12,7 +12,7 @@ Contract changes since the last reviewed SDK (`29131abf`):
 
 Per skill:
 
-- `mailbox-agent`: every command, tool and SDK call it names is unchanged and still valid, because `ocr` is optional. The published `sendmux-mailbox-agent` at `9d8059b1` still says "OCR is unavailable". That line is now stale, but following it never sends a wrong request. This branch replaces the line in the proposed `qubrics-mailbox-agent` with the `ocr=true` opt-in, using the contract's own wording.
+- `mailbox-agent`: every command, tool and SDK call it names is unchanged and still valid, because `ocr` is optional. Both lanes still say "OCR is unavailable". That line is now stale, but following it never sends a wrong request. It stays here because the release-input SDK `43e405a0` has no `ocr` parameter. Describing the opt-in belongs to the OCR launch, qubrics/qubrics#1272.
 - `management`: it names `management:rotate-webhook-secret` and `managementRotateWebhookSecret`, both unchanged. It never names a webhook header or signature format.
 - `mcp-setup`: it describes hosted OAuth at `https://mcp.qubrics.com/mcp` and local servers. It makes no claim about token revocation or the attachment text tools.
 
