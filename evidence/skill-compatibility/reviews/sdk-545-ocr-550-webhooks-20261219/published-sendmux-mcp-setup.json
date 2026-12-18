@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-mcp-setup",
+  "skillDigest": "cabb71c6b068c8223d53e0ea5e0a39c788e1bff606b5fdfb48b141e6c530c224",
+  "contractDigest": "8d3174da10db3aaa8ffa3815536f6341c8e422543c4c64d395e4de87c55cd047",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d235c090972b6799b495fad76c60041236923b3a"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (19 Dec 2026)",
+  "rationale": "qubrics-sdk#547 rejects revoked hosted OAuth tokens and #545 adds an optional ocr argument; the skill's hosted OAuth and local server setup steps are unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-mcp-setup/SKILL.md",
+      "sha256": "4d749ee80029bfd22ea4d76949bf28aaede1ffd30340a00ca4acba814b12d0c1"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/source-review.md",
+      "sha256": "2a76560d4f19b9c86737a1e8cec565936360abe80ac8ffe1a920f8526f39b57a"
+    }
+  ]
+}

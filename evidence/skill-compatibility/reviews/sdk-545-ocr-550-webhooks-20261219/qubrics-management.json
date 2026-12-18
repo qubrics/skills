@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-management",
+  "skillDigest": "e36ba3daa52c5ece94614a3df422a07b5a23d983f13f79d6adaf365ed4fa1e86",
+  "contractDigest": "d0f50767b52d1c324d23e15d6b1f657641006c53e116bb89da27cfed3cb5e289",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d235c090972b6799b495fad76c60041236923b3a"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (19 Dec 2026)",
+  "rationale": "qubrics-sdk#550 changes webhook header descriptions only; the skill names rotate-webhook-secret calls that are unchanged and never names a webhook header or signature format (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-management/SKILL.md",
+      "sha256": "83adcdf34e7c8adfe3ef8ca1b3965f00ba06727718c47f827529bcca0c1190e3"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/source-review.md",
+      "sha256": "2a76560d4f19b9c86737a1e8cec565936360abe80ac8ffe1a920f8526f39b57a"
+    }
+  ]
+}

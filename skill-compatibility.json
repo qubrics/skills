@@ -4842,6 +4842,48 @@
       "contractDigest": "9195e62263f926e36177cd453a898f2ff03d0619de3d3813a353d819267609f9",
       "record": "evidence/skill-compatibility/reviews/sdk-524-content-type-r1-20261214/qubrics-email-for-agents.json",
       "sha256": "9161f33529c80aaf09c07a2d67a9145c2685ef3185911d3acdef05c6b57793ce"
+    },
+    {
+      "skill": "sendmux-mailbox-agent",
+      "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
+      "contractDigest": "17b38cc30909213b4b4793b41025bb50651df9d57bf4a2be615cec5612569be3",
+      "record": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/published-sendmux-mailbox-agent.json",
+      "sha256": "132d18a3c470b3f54901979bb69f071f079cd468465d5fb31c4b5eae88578f05"
+    },
+    {
+      "skill": "sendmux-management",
+      "skillDigest": "a82945bdb1521932eef71cfe05264e006ebffd52fde7859c0cc4cfedef72abea",
+      "contractDigest": "eb870626c6fed5578448b01afd08850587cf1aee56602f9f205b7f2386a2d3b7",
+      "record": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/published-sendmux-management.json",
+      "sha256": "9e151f7e75502d16977b22769e7c6eb4693f22f09c062a209c46b62df8c6a0ff"
+    },
+    {
+      "skill": "sendmux-mcp-setup",
+      "skillDigest": "cabb71c6b068c8223d53e0ea5e0a39c788e1bff606b5fdfb48b141e6c530c224",
+      "contractDigest": "8d3174da10db3aaa8ffa3815536f6341c8e422543c4c64d395e4de87c55cd047",
+      "record": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/published-sendmux-mcp-setup.json",
+      "sha256": "03afb3fe9acf36f2779ec733561a5f4fd4b5a23f0a562261c0527ec878c30aca"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "9442ed8e4b3e08a4d0b29a095e6e5c2ab9ef7b2a793619d90edb5f52c887a2f8",
+      "contractDigest": "22ebfbe7b6af92802bab32f18bc587707119c43fbc9cc7877920326dbbefe91b",
+      "record": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/qubrics-mailbox-agent.json",
+      "sha256": "f4392f922ec4b2bc0eb514fc30d741e302bdb33f93a63295a6d6b627b9031a78"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "e36ba3daa52c5ece94614a3df422a07b5a23d983f13f79d6adaf365ed4fa1e86",
+      "contractDigest": "d0f50767b52d1c324d23e15d6b1f657641006c53e116bb89da27cfed3cb5e289",
+      "record": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/qubrics-management.json",
+      "sha256": "4c6e01d8dccf3fed52c45378139f448566d14b7a4097b2457630be6a7ddee02a"
+    },
+    {
+      "skill": "qubrics-mcp-setup",
+      "skillDigest": "a31201150fddf536e2d9a00a72ec5a8cae32b0f53d81a3d25572af94ce910639",
+      "contractDigest": "89e477dce8b390599087cc2651bc72d04d2fb432271ef5f2b3bb15e5b3a39709",
+      "record": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/qubrics-mcp-setup.json",
+      "sha256": "76a33819a51c044f074a8c73ba699944dc43f952b6138a1da0b3b9ccc8443f3f"
     }
   ],
   "releaseInputs": {
