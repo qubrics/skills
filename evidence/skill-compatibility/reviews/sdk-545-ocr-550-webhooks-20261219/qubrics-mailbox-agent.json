@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mailbox-agent",
+  "skillDigest": "46d0f307b3f31820740527a39c3b3cccc1be5ce820c2c1d6c4f6db24ba030efa",
+  "contractDigest": "22ebfbe7b6af92802bab32f18bc587707119c43fbc9cc7877920326dbbefe91b",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d235c090972b6799b495fad76c60041236923b3a"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (19 Dec 2026)",
+  "rationale": "qubrics-sdk#545 adds an optional ocr query parameter to both attachment text calls; omitting it keeps standard extraction and every command, tool and SDK call the skill names is unchanged (source-review.md). Its 'OCR is unavailable' line is now stale but sends no wrong request; describing the opt-in belongs to qubrics#1272.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mailbox-agent/SKILL.md",
+      "sha256": "af5797233a44366a1ad1c446fe7ed47c025ffd1e0399d4178a0fcefa3f804f67"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/source-review.md",
+      "sha256": "3a4f9fb3d2c1002361f30f08c48ab97d795b5114d3ebb1d713023efa2c7f5cbf"
+    }
+  ]
+}

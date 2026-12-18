@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mcp-setup",
+  "skillDigest": "a31201150fddf536e2d9a00a72ec5a8cae32b0f53d81a3d25572af94ce910639",
+  "contractDigest": "89e477dce8b390599087cc2651bc72d04d2fb432271ef5f2b3bb15e5b3a39709",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d235c090972b6799b495fad76c60041236923b3a"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (19 Dec 2026)",
+  "rationale": "qubrics-sdk#547 rejects revoked hosted OAuth tokens and #545 adds an optional ocr argument; the skill's hosted OAuth and local server setup steps are unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mcp-setup/SKILL.md",
+      "sha256": "d499087a0753693b887c0d80a41f398b2c930f94e12ae8392e376922ff2c36e2"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/source-review.md",
+      "sha256": "3a4f9fb3d2c1002361f30f08c48ab97d795b5114d3ebb1d713023efa2c7f5cbf"
+    }
+  ]
+}
