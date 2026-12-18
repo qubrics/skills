@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-management",
+  "skillDigest": "a82945bdb1521932eef71cfe05264e006ebffd52fde7859c0cc4cfedef72abea",
+  "contractDigest": "eb870626c6fed5578448b01afd08850587cf1aee56602f9f205b7f2386a2d3b7",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d235c090972b6799b495fad76c60041236923b3a"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (19 Dec 2026)",
+  "rationale": "qubrics-sdk#550 changes webhook header descriptions only; the skill names rotate-webhook-secret calls that are unchanged and never names a webhook header or signature format (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-management/SKILL.md",
+      "sha256": "d6cb879e97cc0e374d9d50e1c7523f1099e6ad6753f2d0df49f54e02241442bc"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/source-review.md",
+      "sha256": "3a4f9fb3d2c1002361f30f08c48ab97d795b5114d3ebb1d713023efa2c7f5cbf"
+    }
+  ]
+}
