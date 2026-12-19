@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-token-efficient-usage",
+  "skillDigest": "8dc007e4944db39afbc7815d29748c47dbe2cbc38c9e2862d00171c13f0256b1",
+  "contractDigest": "f7cea957e103f8c3d535675c22951ed6c520ca965c7189b98772463a4fb7dea1",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "Surface and cheapest-call tables name operation ids used as execute endpoint_id values and SDK functions; MCP uploads use upload intents through execute. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and the hosted MCP tools and sign-in options follow qubrics/qubrics#1390, qubrics/qubrics#1392 and spec A57 (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-token-efficient-usage/SKILL.md",
+      "sha256": "eebb54dd4987bbdc467704d743f535985d900621fad4a58659aa23ecee5733b9"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "a0478a3f463428c2a0f1df283cd3d5b7126700090abe2747ff9e3c5754128ac5"
+    }
+  ]
+}

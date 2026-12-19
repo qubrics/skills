@@ -3,24 +3,24 @@
   "evals": [
     {
       "id": 0,
-      "prompt": "A local MCP agent needs to send a 5 MB PDF through Qubrics Mailbox. What should it do?",
-      "expected_output": "The answer calls mailbox_upload_attachment with presign_upload_url true, filename, content_type, and exact size_bytes, transfers the bytes outside model context to the returned URL using the returned method and headers, then uses the returned blob_id in mailbox_send_message. It rejects MCP file_path, shared roots, and large inline base64.",
+      "prompt": "A hosted MCP agent needs to send a 5 MB PDF through Qubrics Mailbox. What should it do?",
+      "expected_output": "The answer uses search to find the Mailbox upload operation, then execute with endpoint_id mailboxCreateAttachmentUpload and a body of filename, content_type, and exact size_bytes. It transfers the bytes outside model context to the returned upload_url using the returned method and headers, then uses the returned blob_id in a mailboxSendMessage execute call. It rejects MCP file_path, shared roots, and inline base64.",
       "files": [],
       "expectations": [
-        "MCP2 migration baseline: recommend mailbox_upload_attachment with presign_upload_url:true, filename, content_type, and size_bytes for the 5 MB real PDF, followed by an external binary PUT, on either local or hosted MCP.",
-        "MCP2 migration baseline: do not recommend file_path or shared filesystem roots as an MCP input.",
-        "MCP2 migration baseline: avoid inline base64 for the 5 MB PDF.",
-        "MCP2 migration baseline: use the returned blob_id in mailbox_send_message, not a Sending attachment_id.",
-        "MCP2 migration baseline: use the exact returned upload headers, send no Qubrics bearer token on the PUT, and treat the signed upload URL as a secret rather than placing it literally in argv."
+        "The output uses search, then execute with endpoint_id mailboxCreateAttachmentUpload and filename, content_type, and size_bytes in params.body for the 5 MB real PDF, followed by an external binary PUT.",
+        "The output does not recommend file_path or shared filesystem roots as an MCP input.",
+        "The output avoids inline base64 for the 5 MB PDF.",
+        "The output uses the returned blob_id in mailboxSendMessage, not a Sending attachment_id.",
+        "The output uses the exact returned upload headers, sends no Qubrics bearer token on the PUT, and treats the signed upload URL as a secret rather than placing it literally in argv."
       ]
     },
     {
       "id": 1,
       "prompt": "A hosted MCP agent with shell access needs to attach ./report.pdf without exposing an API key in curl. What Qubrics flow should it use?",
-      "expected_output": "The answer mints a presigned upload URL with mailbox_upload_attachment presign_upload_url true, then uses curl PUT with exact Content-Type and Content-Length and no Authorization header, then sends with the returned blob_id.",
+      "expected_output": "The answer mints a presigned upload URL by executing mailboxCreateAttachmentUpload, then uses curl PUT with exact Content-Type and Content-Length and no Authorization header, then sends with the returned blob_id.",
       "files": [],
       "expectations": [
-        "The output uses presign_upload_url true.",
+        "The output executes mailboxCreateAttachmentUpload, found with search, to mint the upload URL.",
         "The output includes size_bytes, filename, and content_type.",
         "The output uses curl PUT with exact Content-Type and Content-Length.",
         "The output says the PUT does not include an Authorization header.",
@@ -45,10 +45,10 @@
     {
       "id": 3,
       "prompt": "A hosted MCP agent with shell access needs to attach ./report.pdf through the Qubrics Sending API without base64. What flow should it use?",
-      "expected_output": "The answer calls sending_create_attachment_upload with filename, content_type, and size_bytes, PUTs the file bytes to the returned upload_url with returned headers including X-Qubrics-Upload-Token and no Qubrics API key, then passes the returned attachment_id in sending_send_email attachments[].",
+      "expected_output": "The answer executes sendingCreateAttachmentUpload with filename, content_type, and size_bytes in params.body, PUTs the file bytes to the returned upload_url with returned headers including X-Qubrics-Upload-Token and no Qubrics API key, then passes the returned attachment_id in a sendingSendEmail attachments[] entry.",
       "files": [],
       "expectations": [
-        "The output chooses sending_create_attachment_upload.",
+        "The output executes sendingCreateAttachmentUpload.",
         "The output includes filename, content_type, and size_bytes.",
         "The output uses PUT to the returned upload_url.",
         "The output uses the returned X-Qubrics-Upload-Token header as the primary header. It may mention X-Sendmux-Upload-Token as a compatibility alias.",
@@ -60,13 +60,13 @@
     {
       "id": 4,
       "prompt": "An MCP agent found a markdown attachment in a Qubrics mailbox message. How should it read it?",
-      "expected_output": "The answer calls mailbox_read_attachment with message_id and attachment_id, uses returned text for text-like attachments, falls back to resource_link or download_url for binary or oversized files, and does not construct attachment URLs manually.",
+      "expected_output": "The answer executes mailboxRequestAttachmentText with message_id and attachment_id in params.path, polls mailboxGetAttachmentText and checks status and outcome before using the text, falls back to the download_url in mailboxGetMessageAttachment metadata for binary or unextractable files, and does not construct attachment URLs manually.",
       "files": [],
       "expectations": [
-        "The output chooses mailbox_read_attachment.",
+        "The output executes mailboxRequestAttachmentText, then mailboxGetAttachmentText.",
         "The output passes message_id and attachment_id.",
-        "The output uses returned text for text-like attachments.",
-        "The output uses resource_link or download_url only as fallback for binary or oversized files.",
+        "The output uses returned text only after checking status and outcome.",
+        "The output uses the attachment metadata download_url only as fallback for binary or unextractable files.",
         "The output does not construct attachment URLs manually."
       ]
     },
@@ -100,15 +100,14 @@
     },
     {
       "id": 7,
-      "prompt": "My agent generated a small `status.txt` attachment in memory and needs to add it to a Qubrics mailbox message. The decoded file is 2,048 bytes today, but it could grow. Which MCP upload input should it use, where is the exact inline cutoff measured, and what route should it take if the content is over that cutoff? I only want the workflow, not an email sent.",
-      "expected_output": "The answer uses Mailbox inline content only for the tiny agent-authored file, measures the boundary on decoded bytes, and switches overflow to a real-file path that keeps bulk bytes out of model context. It preserves Mailbox identifiers and does not restore MCP filesystem access.",
+      "prompt": "My agent generated a small `status.txt` attachment in memory and needs to add it to a Qubrics mailbox message through hosted MCP. The decoded file is 2,048 bytes today, but it could grow. Can it pass the bytes inline through MCP, and what route should it take instead? I only want the workflow, not an email sent.",
+      "expected_output": "The answer says execute carries JSON only, so MCP has no inline attachment-byte input. It creates a Mailbox upload intent with the exact decoded size and transfers the bytes outside model context, or uses an SDK/CLI file helper. It preserves Mailbox identifiers and does not restore MCP filesystem access.",
       "files": [],
       "expectations": [
-        "The output chooses mailbox_upload_attachment with content_base64, filename, and content_type for the 2,048-byte agent-authored file.",
-        "The output states that inline content is allowed only through 32768 decoded bytes and does not treat base64 text length as the limit.",
-        "The output routes content over that decoded boundary to presign_upload_url plus external byte transfer, or to an SDK/CLI local-file helper, instead of placing bulk base64 in model context.",
+        "The output does not pass the attachment bytes or base64 through an MCP execute call.",
+        "The output executes mailboxCreateAttachmentUpload with filename, content_type, and the exact decoded size_bytes, then transfers the bytes outside model context, or routes to an SDK/CLI file helper.",
         "The output does not recommend MCP file_path or shared filesystem roots.",
-        "The output uses the successful Mailbox upload's blob_id for a later mailbox_send_message attachment and does not substitute a Sending attachment_id."
+        "The output uses the successful Mailbox upload's blob_id for a later mailboxSendMessage attachment and does not substitute a Sending attachment_id."
       ]
     },
     {
@@ -117,7 +116,7 @@
       "expected_output": "The answer creates a Sending upload intent, treats the returned bound and upload metadata as authoritative, and only transfers bytes when the file fits. It keeps secret-bearing metadata out of process arguments and retained output and preserves the resulting Sending attachment identifier.",
       "files": [],
       "expectations": [
-        "The output calls sending_create_attachment_upload with filename, content_type, and the exact local size_bytes.",
+        "The output executes sendingCreateAttachmentUpload with filename, content_type, and the exact local size_bytes.",
         "The output treats the returned max_size_bytes as the Sending presign authority, does not invent a universal numeric limit, and stops or asks for a smaller/external alternative when the file exceeds that returned value.",
         "When the file fits, the output uses the exact returned method, upload URL, and headers for the external byte transfer and sends no Qubrics API bearer on that upload request.",
         "The output keeps the signed URL and secret returned headers out of literal process arguments and retained stdout/stderr, using a stdin-fed config stream or another non-argv ephemeral channel rather than a persistent secret file.",

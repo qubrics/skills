@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-email-for-ai-agents",
+  "skillDigest": "ec0f714489dad715a323055f640f098d7e0095a2ae779bcf75c9c30915073566",
+  "contractDigest": "0c5e52f2147db5ec2db2336c155eaca11fc96e2a5e74a7d011614d06811ba179",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "The Sending connection check and approved send run through execute with sendingGetConnection and sendingSendEmail, with Idempotency-Key in params.headers. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and the hosted MCP tools and sign-in options follow qubrics/qubrics#1390, qubrics/qubrics#1392 and spec A57 (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-email-for-ai-agents/SKILL.md",
+      "sha256": "90d10f6f1ebef3bb730ca4719fe05988555962b48055591ad6d3a0291cfdbe17"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "a0478a3f463428c2a0f1df283cd3d5b7126700090abe2747ff9e3c5754128ac5"
+    }
+  ]
+}
