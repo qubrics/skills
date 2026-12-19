@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-mailbox-agent",
+  "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
+  "contractDigest": "17b38cc30909213b4b4793b41025bb50651df9d57bf4a2be615cec5612569be3",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "d235c090972b6799b495fad76c60041236923b3a"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-rebrand-finish-1536 (19 Dec 2026)",
+  "rationale": "qubrics-sdk#545 adds an optional ocr query parameter to both attachment text calls; omitting it keeps standard extraction and every command, tool and SDK call the skill names is unchanged (source-review.md). Its 'OCR is unavailable' line is now stale but sends no wrong request; describing the opt-in belongs to qubrics#1272.",
+  "evidence": [
+    {
+      "path": "skills/sendmux-mailbox-agent/SKILL.md",
+      "sha256": "368ef6d17bfe8a6c2e6947795f91ff472f6119a903750540af18b47688378923"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-545-ocr-550-webhooks-20261219/source-review.md",
+      "sha256": "3a4f9fb3d2c1002361f30f08c48ab97d795b5114d3ebb1d713023efa2c7f5cbf"
+    }
+  ]
+}
