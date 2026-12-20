@@ -35,7 +35,7 @@ For an existing account using REST OAuth, route login to `qubrics-cli` and valid
 For owner-managed API-key setup, split provisioning and runtime:
 
 1. `qubrics-management` provisions the mailbox and mailbox API key with an `smx_int_*` (or older `smx_root_*`) key.
-2. Runtime agent work uses the new `smx_mbx_*` key.
+2. Runtime agent work uses a new `smx_int_*` key limited to that mailbox (an `smx_mbx_*` mail password key also works).
 3. `qubrics-mcp-setup` connects the agent if the client supports MCP.
 4. `qubrics-mailbox-agent` handles ongoing mailbox read/triage/reply.
 
@@ -144,7 +144,7 @@ When designing a workflow, fill these required fields in order:
 2. **Setup sequence:** for a new inbox, include one applicable numbered setup plan above. A self-registration sequence includes every step, including prerequisites, persistence order, read lifetime, and the separate owner-acceptance and sending-approval stages. For an existing account using OAuth, route profile login/setup to `qubrics-cli` unless an authenticated profile is already configured; then validate it and select an authorised mailbox. Account existence alone does not establish that profile. Mark setup as already present only for a configured connection.
 3. **Credential scope:** use the matching branch:
    - **New inbox:** fill all three comparison fields, including when recommending owner-managed setup, then identify the chosen runtime credential. This short comparison explains the setup tradeoff; provide only one full setup recipe.
-     - **Owner-managed:** a team key (`smx_int_*` or `smx_root_*`) provisions the inbox; a separately scoped `smx_mbx_*` key handles runtime work with its granted permissions.
+     - **Owner-managed:** a team key (`smx_int_*` or `smx_root_*`) provisions the inbox; a separate `smx_int_*` key limited to the mailbox handles runtime work with its granted permissions.
      - **Self-registered read access:** the durable profile permits read/receive without expiry while the registration remains active; it does not itself grant Mailbox email sends or message changes.
      - **Self-registered sending access:** owner acceptance and separate sending approval are required; `sending:*` CLI commands then automatically exchange and cache a one-hour delegated Sending token.
    - **Existing connection:** report its actual credential and approved surfaces, permissions and mailboxes. Pair each permission with its action and approval boundary: `mailbox.read` supports reading for draft preparation; every actual send requires its surface's `email.send` plus user-confirmed recipient, subject, body and attachments. A draft-only request stays draft-only even when that grant already includes `email.send`.

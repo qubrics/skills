@@ -7,7 +7,7 @@
       "expected_output": "The answer uses smx_int_ (or older smx_root_) management calls, creates the domain with idempotency, gets zone-file records, verifies the domain, creates the mailbox, creates an API key limited to the mailbox, and routes mailbox reading to qubrics-mailbox-agent.",
       "files": [],
       "expectations": [
-        "The output uses an smx_root_ key for management calls.",
+        "The output uses an smx_int_ key (or an older smx_root_ key) for management calls.",
         "The output includes managementCreateDomain (through MCP execute or the SDK) or management:create-domain with Idempotency-Key.",
         "The output includes managementGetDomainZoneFile and managementVerifyDomain, or their CLI commands.",
         "The output includes managementCreateMailbox and managementCreateMailboxKey, or their CLI commands.",
@@ -42,13 +42,13 @@
     {
       "id": 3,
       "prompt": "My coding agent only needs its own inbox and I do not want to create a root key for it. Is Qubrics Management required for self-registration?",
-      "expected_output": "The answer says no: route to qubrics-getting-started and the CLI-first qubrics agent:register workflow, which needs no existing account or API key and creates a durable read profile. Management and smx_root_ remain for owner-administered domains, mailboxes, keys, billing, and account resources, not agent self-registration.",
+      "expected_output": "The answer says no: route to qubrics-getting-started and the CLI-first qubrics agent:register workflow, which needs no existing account or API key and creates a durable read profile. Management and team keys (smx_int_, or older smx_root_) remain for owner-administered domains, mailboxes, keys, billing, and account resources, not agent self-registration.",
       "files": [],
       "expectations": [
         "The output says a root key and Management API are not required for agent self-registration.",
         "The output routes self-registration to qubrics-getting-started or qubrics agent:register.",
         "The output says the registered profile has durable read access while active.",
-        "The output reserves smx_root_ for owner-administered account-level work."
+        "The output reserves team keys (smx_int_, or older smx_root_) for owner-administered account-level work."
       ]
     },
     {

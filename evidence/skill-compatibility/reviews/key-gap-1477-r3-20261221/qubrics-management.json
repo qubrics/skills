@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-management",
+  "skillDigest": "31fdea2cb250ac70bbb429bca2bb2c246508ea10158451bfeff7643e6f44cacc",
+  "contractDigest": "2a6d1e48f678d833c1c726efa7cacac9e8098eea30e86ac215826a00e8ff9228",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477-r3 (21 Dec 2026)",
+  "rationale": "Evals 0 and 3 now grade a team key (smx_int_, or an older smx_root_) for management calls and owner-administered work, matching the skill body. Only the eval file changed; every command, tool and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-management/evals/evals.json",
+      "sha256": "03eb97b42d7d35d289049908549a4962a9810e52890d4abe6dcf655e6b1fa4c3"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/source-review.md",
+      "sha256": "4fd9be181cbea18d1f1eedd745023ce64216061812589ca98373321fb0e2cdec"
+    }
+  ]
+}

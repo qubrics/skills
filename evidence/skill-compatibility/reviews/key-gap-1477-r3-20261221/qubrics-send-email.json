@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-send-email",
+  "skillDigest": "92533827c65b62d9328d8d96cdd6d02005e4483004d500a39e8c5011e6cd1e45",
+  "contractDigest": "18e78f5cfed4bb31c9302f38b6dd04399205a98a808c3ed172f1d9bb80ce75fb",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477-r3 (21 Dec 2026)",
+  "rationale": "Evals 0 and 1 now accept an smx_int_ key with email.send beside a send-capable smx_mbx_ key or owner-approved Sending-resource smx_agent_ token, matching the skill body. Only the eval file changed; every command, tool and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-send-email/evals/evals.json",
+      "sha256": "2235a79f9397d1d8dd3e62b90942423adbc57fede08b925b0b49d0be937f2eef"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/source-review.md",
+      "sha256": "4fd9be181cbea18d1f1eedd745023ce64216061812589ca98373321fb0e2cdec"
+    }
+  ]
+}
