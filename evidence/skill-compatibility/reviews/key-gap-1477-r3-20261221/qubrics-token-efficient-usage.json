@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-token-efficient-usage",
+  "skillDigest": "c9f72da0439c4e0facfb1e8cfae347d585c2f71d3879d7a5cc78bfa52f2e9455",
+  "contractDigest": "f7cea957e103f8c3d535675c22951ed6c520ca965c7189b98772463a4fb7dea1",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477-r3 (21 Dec 2026)",
+  "rationale": "Eval 0 now accepts an smx_int_ key with email.send beside a send-capable smx_mbx_ key or owner-approved Sending-resource smx_agent_ token, matching the skill body. Only the eval file changed; every command, tool and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-token-efficient-usage/evals/evals.json",
+      "sha256": "e556f414f716112917b20f69b227b7003ceedb071aecc46b5effe65f6fa6d0a1"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/source-review.md",
+      "sha256": "4fd9be181cbea18d1f1eedd745023ce64216061812589ca98373321fb0e2cdec"
+    }
+  ]
+}

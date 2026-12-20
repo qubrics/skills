@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-email-for-agents",
+  "skillDigest": "b4bfba3e9caedc806f56766055608980ec29b2c79677c30dd32ffd7ffdbe0188",
+  "contractDigest": "d9b5364225ffa02f4f9abc912741cb9e1a5c26ab5f54c69d48ceace106745c77",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477-r3 (21 Dec 2026)",
+  "rationale": "The owner-managed runtime step and the credential-scope branch now name a new smx_int_ key limited to the mailbox, with an smx_mbx_ mail password key as the alternative, matching line 77 of the same skill. Every command, tool and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-email-for-agents/SKILL.md",
+      "sha256": "921625b27f08dc0599f1e2ee94be7211078c0bacfb7dd7264bae7a3903575c62"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/source-review.md",
+      "sha256": "4fd9be181cbea18d1f1eedd745023ce64216061812589ca98373321fb0e2cdec"
+    }
+  ]
+}

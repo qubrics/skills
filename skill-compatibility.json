@@ -4673,6 +4673,41 @@
       "sha256": "9161f33529c80aaf09c07a2d67a9145c2685ef3185911d3acdef05c6b57793ce"
     },
     {
+      "skill": "qubrics-email-for-agents",
+      "skillDigest": "b4bfba3e9caedc806f56766055608980ec29b2c79677c30dd32ffd7ffdbe0188",
+      "contractDigest": "d9b5364225ffa02f4f9abc912741cb9e1a5c26ab5f54c69d48ceace106745c77",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/qubrics-email-for-agents.json",
+      "sha256": "134796efa98c407fb0ad51c687eec0f6ddee372ae1ff91451f2edbebdbfaf726"
+    },
+    {
+      "skill": "qubrics-management",
+      "skillDigest": "31fdea2cb250ac70bbb429bca2bb2c246508ea10158451bfeff7643e6f44cacc",
+      "contractDigest": "2a6d1e48f678d833c1c726efa7cacac9e8098eea30e86ac215826a00e8ff9228",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/qubrics-management.json",
+      "sha256": "58ef5570869d430d9a7362ab8b3d2806fde92cac7ab73f03dfa0fbf272b4fb88"
+    },
+    {
+      "skill": "qubrics-send-email",
+      "skillDigest": "92533827c65b62d9328d8d96cdd6d02005e4483004d500a39e8c5011e6cd1e45",
+      "contractDigest": "18e78f5cfed4bb31c9302f38b6dd04399205a98a808c3ed172f1d9bb80ce75fb",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/qubrics-send-email.json",
+      "sha256": "216ce7cd629243fda101015fd8ba0023322828e08f7366b3521fd78efa1d1e98"
+    },
+    {
+      "skill": "qubrics-token-efficient-usage",
+      "skillDigest": "c9f72da0439c4e0facfb1e8cfae347d585c2f71d3879d7a5cc78bfa52f2e9455",
+      "contractDigest": "f7cea957e103f8c3d535675c22951ed6c520ca965c7189b98772463a4fb7dea1",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/qubrics-token-efficient-usage.json",
+      "sha256": "633daf8445e10e54a617ed76837d6484bf5b2bf94a334c5fbd75c5a2a8b9d3c6"
+    },
+    {
+      "skill": "qubrics-mailbox-agent",
+      "skillDigest": "e7272e9b62e00bf557d3b8ba81c76aaa164bbf1b7be3965f9b92cb9bae17cca0",
+      "contractDigest": "a855451531125d5e19068740aae4bd7723cb94d130d550f36b0ba8850ab32fe7",
+      "record": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/qubrics-mailbox-agent.json",
+      "sha256": "44898cf5fc29f442b054c77784326ddcdf1638877125bc6d4908ee5e2a545e40"
+    },
+    {
       "skill": "sendmux-mailbox-agent",
       "skillDigest": "a3e2ba98b2f049335b02ebb3f3ea25b44e4c1c93878160273250222bb693a08a",
       "contractDigest": "17b38cc30909213b4b4793b41025bb50651df9d57bf4a2be615cec5612569be3",

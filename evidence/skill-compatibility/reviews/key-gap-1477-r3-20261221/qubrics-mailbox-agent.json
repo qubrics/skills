@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mailbox-agent",
+  "skillDigest": "e7272e9b62e00bf557d3b8ba81c76aaa164bbf1b7be3965f9b92cb9bae17cca0",
+  "contractDigest": "a855451531125d5e19068740aae4bd7723cb94d130d550f36b0ba8850ab32fe7",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session api-keys-redesign-1477-r3 (21 Dec 2026)",
+  "rationale": "Eval 0 now accepts an smx_int_ key with Mailbox permissions beside smx_mbx_ or scoped smx_agent_ mailbox tools, matching the skill body. Only the eval file changed; every command, tool and request shape the skill names still exists at the reviewed revisions.",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mailbox-agent/evals/evals.json",
+      "sha256": "371a7a6ed77b2dfd4b0b7a8f1f035a9bd5e38b1316b0eb7f578515e49c1aba7d"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/key-gap-1477-r3-20261221/source-review.md",
+      "sha256": "4fd9be181cbea18d1f1eedd745023ce64216061812589ca98373321fb0e2cdec"
+    }
+  ]
+}
