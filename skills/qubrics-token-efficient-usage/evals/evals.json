@@ -8,7 +8,7 @@
       "files": [],
       "expectations": [
         "The output chooses a batch send rather than repeated single sends.",
-        "The output names sending_send_email_batch, sending:send:batch, sendingSendEmailBatch, or /emails/send/batch.",
+        "The output names sending:send:batch, sendingSendEmailBatch, or /emails/send/batch.",
         "The output uses or mentions a send-capable smx_mbx_ key or owner-approved Sending-resource smx_agent_ token.",
         "The output includes Idempotency-Key or --idempotency-key for retry safety.",
         "The output says batch results can have per-message outcomes or must be inspected per message."
@@ -20,20 +20,20 @@
       "expected_output": "The answer counts first, searches snippets with a small limit, then batch-gets selected message IDs with clean content options instead of listing or reading every message.",
       "files": [],
       "expectations": [
-        "The output uses mailbox_count_messages, mailbox:count-messages, mailboxCountMessages, or /mailbox/messages/count.",
-        "The output uses mailbox_search_message_snippets, mailbox:search-message-snippets, mailboxSearchMessageSnippets, or /mailbox/messages/search-snippets.",
+        "The output uses mailbox:count-messages, mailboxCountMessages, or /mailbox/messages/count.",
+        "The output uses mailbox:search-message-snippets, mailboxSearchMessageSnippets, or /mailbox/messages/search-snippets.",
         "The output uses a small limit for search/list calls.",
-        "The output uses mailbox_batch_get_messages, mailbox:batch-get-messages, mailboxBatchGetMessages, or /mailbox/messages:batch-get for selected IDs.",
+        "The output uses mailbox:batch-get-messages, mailboxBatchGetMessages, or /mailbox/messages:batch-get for selected IDs.",
         "The output avoids fetching all message bodies or every mailbox message."
       ]
     },
     {
       "id": 2,
       "prompt": "Design a low-token Qubrics polling loop that supports both full-mailbox sync and a filtered message view, plus one outbound delivery log that I may read repeatedly. Explain which sync route to use for each mode.",
-      "expected_output": "The answer uses mailbox_get_changes for full-mailbox delta sync and query-message-changes for filtered message sync, stores and reuses the appropriate state tokens, uses the selected resource's returned has_more and new_state for delta continuation while preserving filters and keeping next_cursor out of delta-sync requests, and uses ETag/If-None-Match for the repeated log read.",
+      "expected_output": "The answer uses mailboxGetChanges for full-mailbox delta sync and query-message-changes for filtered message sync, stores and reuses the appropriate state tokens, uses the selected resource's returned has_more and new_state for delta continuation while preserving filters and keeping next_cursor out of delta-sync requests, and uses ETag/If-None-Match for the repeated log read.",
       "files": [],
       "expectations": [
-        "The output uses mailbox_get_changes, mailbox:get-changes, mailboxGetChanges, or /mailbox/changes for broad sync.",
+        "The output uses mailbox:get-changes, mailboxGetChanges, or /mailbox/changes for broad sync.",
         "The output mentions query-message-changes or mailboxQueryMessageChanges for filtered message sync.",
         "The output stores and reuses a state token such as since_state or since_query_state.",
         "The output uses the selected resource's returned has_more and new_state for delta continuation, preserving filters and keeping next_cursor out of delta-sync requests.",
@@ -70,12 +70,12 @@
     {
       "id": 5,
       "prompt": "I need to send one local PDF in a one-off terminal task. Qubrics MCP is connected, the `qubrics` CLI is installed, and the application also has a Qubrics SDK. Which route uses the least model context? Compare MCP with CLI/SDK briefly, including how the file bytes are transferred, which upload limits apply, and where to find the detailed attachment procedure. Tell me whether the uploaded identifier changes if this is a mailbox reply instead of a Sending API message. Do not send anything.",
-      "expected_output": "The answer recommends the local CLI file helper for this one-off terminal task, keeps the SDK helper as the application-code route, and explains that connected MCP remains low-context through a presigned external transfer. It keeps all real file bytes outside model context and distinguishes Sending from Mailbox identifiers.",
+      "expected_output": "The answer recommends the local CLI file helper for this one-off terminal task, keeps the SDK helper as the application-code route, and explains that connected MCP remains low-context through an upload intent run with execute and a presigned external transfer. It keeps all real file bytes outside model context and distinguishes Sending from Mailbox identifiers.",
       "files": [],
       "expectations": [
         "The output routes attachment mechanics to qubrics-attachments and recommends CLI --attach for this one-off terminal task, with an SDK file helper as the application-code alternative.",
-        "The output explains that the connected MCP alternative uses a presigned upload and transfers the PDF outside model context rather than using MCP file_path or real-file base64.",
-        "The output says a Sending MCP presign must obey the upload intent response's max_size_bytes rather than a guessed global bound.",
+        "The output explains that the connected MCP alternative uses a presigned upload and transfers the PDF outside model context rather than passing file bytes, a local path or real-file base64 through execute.",
+        "The output says a Sending upload intent must obey the upload intent response's max_size_bytes rather than a guessed global bound.",
         "The output preserves attachment_id for Sending sends and blob_id for Mailbox sends and does not interchange them.",
         "The output does not claim that any upload or send was performed."
       ]

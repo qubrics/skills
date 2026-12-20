@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-management",
+  "skillDigest": "2c0efdd0001b0bbcd88ae44c03001f4c6dd19b7792d08c618f2df84e041ec988",
+  "contractDigest": "2a6d1e48f678d833c1c726efa7cacac9e8098eea30e86ac215826a00e8ff9228",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "43e405a02bef470853d1f9a418fc9494901619ca"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-1392 (11 Dec 2026)",
+  "rationale": "Management tables name operation ids used as execute endpoint_id values and SDK functions, with a managementCreateDomain search and execute example. Every operation id named is an operationId in the pinned App or Sending OpenAPI document, and the hosted MCP tools and sign-in options follow qubrics/qubrics#1390, qubrics/qubrics#1392 and spec A57 (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-management/SKILL.md",
+      "sha256": "0c4ce1d6f6ae8df65e8df1f6f745e377f9771788b2680b561a6b7385fad7ca75"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/infra-migration-g-1392-20261211/source-review.md",
+      "sha256": "a0478a3f463428c2a0f1df283cd3d5b7126700090abe2747ff9e3c5754128ac5"
+    }
+  ]
+}

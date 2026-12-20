@@ -4,7 +4,7 @@
     "should_trigger": true
   },
   {
-    "query": "Show the Cursor mcp.json for Qubrics mailbox and management tools.",
+    "query": "Show the Cursor mcp.json for Qubrics mailbox and management work.",
     "should_trigger": true
   },
   {
@@ -12,7 +12,7 @@
     "should_trigger": true
   },
   {
-    "query": "My Qubrics MCP local HTTP server returns 401 with a bearer token.",
+    "query": "My client lists only search and execute from the hosted Qubrics MCP server. Is the setup right?",
     "should_trigger": true
   },
   {
@@ -20,7 +20,7 @@
     "should_trigger": true
   },
   {
-    "query": "Before I add Qubrics MCP to another agent client, which package and protocol versions are compatible, and will every credential see the whole tool catalogue?",
+    "query": "Before I add Qubrics MCP to another agent client, which tools will it list, and will every grant reach the same operations?",
     "should_trigger": true
   },
   {
