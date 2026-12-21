@@ -62,7 +62,7 @@ Each camelCase operation id below is both the SDK function and the hosted MCP `e
 | Update/delete several messages  | Batch update/delete after explicit confirmation.                                                                                       |
 | Resume broad mailbox sync       | `mailboxGetChanges`, CLI `mailbox:get-changes`.                                                             |
 | Resume filtered mailbox sync    | `mailboxQueryMessageChanges`, CLI `mailbox:query-message-changes`.                                    |
-| Watch live mailbox events       | CLI/SDK `mailbox:stream-events` / `mailboxStreamEvents`; not available through MCP `execute`.                                                   |
+| Watch live mailbox events       | One WebSocket for every mailbox: CLI `mailbox:stream-events --socket`, TypeScript `connectMailboxEvents`; resume with `last_event_id`, not a re-list. Not available through MCP `execute`. |
 | Scan threads                    | List threads, then fetch one thread or its messages.                                                                                   |
 | Manage domains/mailboxes/keys   | `search` and `execute` the Management operation, or CLI/SDK; see `qubrics-management`.                      |
 | Manage sending accounts         | `search` and `execute` the provider operation, or CLI/SDK. |
@@ -156,6 +156,8 @@ For batch sends, inspect every per-message result before reporting success. Batc
 Use sync endpoints instead of re-listing stable data.
 
 Choose the sync route that matches the requested view: broad mailbox state uses `mailbox:get-changes` / `mailboxGetChanges`; a filtered message view uses `mailbox:query-message-changes` / `mailboxQueryMessageChanges`.
+
+For a long-running agent, one WebSocket (`mailbox:stream-events --socket`) replaces a polling loop: it costs nothing while the mailboxes are quiet. Subscribe once with `event_types` set to only the types you act on, and leave `mailbox_ids` out to cover every readable mailbox on one connection instead of one per mailbox. `mailbox.changed` names the changed types, so read `mailbox:get-changes` with exactly those types. On `sync_required`, run `mailbox:get-changes` and follow `has_more` until it is false; never re-list.
 
 Broad mailbox sync:
 

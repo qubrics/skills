@@ -64,7 +64,7 @@ Each operation id below is both the SDK function and the hosted MCP `endpoint_id
 | Folders                            | `mailboxListFolders`; inspect folders before filing or moving messages.                                     |
 | Broad sync                         | `mailboxGetChanges`, CLI `mailbox:get-changes`.                                    |
 | Filtered message sync              | `mailboxQueryMessageChanges`, CLI `mailbox:query-message-changes`.         |
-| Live mailbox events                | CLI/SDK `mailbox:stream-events` / `mailboxStreamEvents`; not available through MCP `execute`.                        |
+| Live mailbox events                | WebSocket: CLI `mailbox:stream-events --socket`, TypeScript `connectMailboxEvents`; reconnects with `last_event_id`. See Live events below. Not available through MCP `execute`. |
 
 ## Search before reading
 
@@ -317,6 +317,22 @@ qubrics mailbox:query-message-changes \
 ```
 
 Store the returned `new_query_state` and pass it as `since_query_state` on the next filtered sync. Follow `has_more` with the same filters when more changes remain. Broad `mailbox:get-changes` returns a separate resource `new_state`; never use that as a filtered-query token.
+
+### Live events
+
+To react as mail arrives instead of polling, follow events over the WebSocket at `wss://app.qubrics.com/api/v1/mailbox/events`. One connection covers a list of up to 100 mailboxes, or every mailbox the credential can read when no list is given. The CLI follows one mailbox or every readable mailbox; a list of mailboxes needs an SDK helper.
+
+```bash
+qubrics mailbox:stream-events --socket --query mailbox_id="$MAILBOX_ID"
+```
+
+- SDK helpers: TypeScript `connectMailboxEvents`, Python `MailboxEventSocket`, Go `mailbox.OpenEventStream`, PHP `Qubrics\Mailbox\Realtime\EventStream`. Each reconnects and resumes with `last_event_id`.
+- Event types: `message.received`, `message.received.spam`, `mailbox.changed`, `message.sent`, and delivery outcomes (`message.delivered`, `message.bounced`, `message.complained`, `message.rejected`, `message.delivery_delayed`) for mail sent through managed sending.
+- A connected sender gets `message.sent` only; its bounces arrive as incoming mail.
+- New mail produces both `message.received` and `mailbox.changed`; subscribe to the one you need.
+- Deduplicate on the event `id`. On `sync_required`, run `mailbox:get-changes` and follow `has_more` until it is false, then carry on.
+- Close `4001` means the credential expired or was revoked: stop, do not reconnect with it.
+- Limits: 25 connections per credential and 250 per mailbox, across WebSocket and SSE together. Keep one connection per process.
 
 ## Error handling
 
