@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-token-efficient-usage",
+  "skillDigest": "2393fcc2220ece8e5e16cccc61b7a8e0c0064901a7b19a03744be2f7f1fcad2e",
+  "contractDigest": "4442b3ec72ba960f74d62228074ddbf9266bfa7e414390485d11a938f69c24dd",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "49c8772f1fa54ce0a4db82e54b8b943223c0ae13"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-live-updates-1301 (21 Dec 2026)",
+  "rationale": "The socket row and the Sync by delta paragraph name mailbox:stream-events --socket, connectMailboxEvents, mailbox:get-changes and last_event_id, all present at SDK 49c8772f. Other calls are unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-token-efficient-usage/SKILL.md",
+      "sha256": "44cb637e937589393435609b4a667344b2f54397f179ac1afad2c20ad907e42a"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-49c8772f-live-events-20261221/source-review.md",
+      "sha256": "dacf8fc27dc8b901f84efe6a3d98f013d7024d6793d88228b94508fd0eea04c0"
+    }
+  ]
+}

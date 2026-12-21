@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-mailbox-agent",
+  "skillDigest": "60dcf0b1af39ba27f137cba657a6569396d4cf59a9191c6602e867582c88dd4b",
+  "contractDigest": "2590fecded0ad570993bad60b50a880d84e606a322eb8c8ed325cf49c5955dae",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "49c8772f1fa54ce0a4db82e54b8b943223c0ae13"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-live-updates-1301 (21 Dec 2026)",
+  "rationale": "The Live events section names mailbox:stream-events --socket and the TypeScript, Python, Go and PHP socket helpers, all present at SDK 49c8772f with the full event catalogue. Other calls are unchanged; the stale 'OCR is unavailable' line sends no wrong request (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-mailbox-agent/SKILL.md",
+      "sha256": "1d770c0460d461e4858861268335a6fb8d16e28e0465838816b0ea4d0b148fea"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-49c8772f-live-events-20261221/source-review.md",
+      "sha256": "dacf8fc27dc8b901f84efe6a3d98f013d7024d6793d88228b94508fd0eea04c0"
+    }
+  ]
+}

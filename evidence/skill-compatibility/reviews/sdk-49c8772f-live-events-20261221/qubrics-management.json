@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-management",
+  "skillDigest": "31fdea2cb250ac70bbb429bca2bb2c246508ea10158451bfeff7643e6f44cacc",
+  "contractDigest": "66c585cb3ec8606b720fc1601d56f83bd32c739bee9e63b7e72cab8de59f3572",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "49c8772f1fa54ce0a4db82e54b8b943223c0ae13"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-live-updates-1301 (21 Dec 2026)",
+  "rationale": "It names management:list-delivery / managementListDelivery. At SDK 49c8772f that call's event_type filter only gains mailbox.changed and message.sent, and the skill lists no filter values. Other calls are unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-management/SKILL.md",
+      "sha256": "0c4ce1d6f6ae8df65e8df1f6f745e377f9771788b2680b561a6b7385fad7ca75"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-49c8772f-live-events-20261221/source-review.md",
+      "sha256": "dacf8fc27dc8b901f84efe6a3d98f013d7024d6793d88228b94508fd0eea04c0"
+    }
+  ]
+}

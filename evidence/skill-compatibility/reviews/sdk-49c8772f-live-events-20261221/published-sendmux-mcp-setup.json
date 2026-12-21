@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-mcp-setup",
+  "skillDigest": "cabb71c6b068c8223d53e0ea5e0a39c788e1bff606b5fdfb48b141e6c530c224",
+  "contractDigest": "28a0750379cde1a483086dd324291d56ce1f34074e015c068a7eecccd5c7b69c",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "49c8772f1fa54ce0a4db82e54b8b943223c0ae13"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-live-updates-1301 (21 Dec 2026)",
+  "rationale": "From SDK 43e405a0 to 49c8772f, the CLI operations and MCP contracts only add optional ocr parameters, the mailbox.changed and message.sent event-type values, the new event data schemas and description edits; all 130 MCP tool names are unchanged. Every command, tool and SDK call this skill names is unchanged and valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-mcp-setup/SKILL.md",
+      "sha256": "4d749ee80029bfd22ea4d76949bf28aaede1ffd30340a00ca4acba814b12d0c1"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-49c8772f-live-events-20261221/source-review.md",
+      "sha256": "dacf8fc27dc8b901f84efe6a3d98f013d7024d6793d88228b94508fd0eea04c0"
+    }
+  ]
+}

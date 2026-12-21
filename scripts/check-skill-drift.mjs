@@ -346,6 +346,23 @@ function assertSyncGuidance() {
   }
 }
 
+// qubrics/qubrics#1301: live mailbox events route to the WebSocket helpers.
+function assertLiveEventsGuidance() {
+  for (const skill of ["qubrics-mailbox-agent", "qubrics-token-efficient-usage"]) {
+    const row =
+      readText(fullPath(skillsRoot, `skills/${skill}/SKILL.md`))
+        .split("\n")
+        .find((line) => /^\| (Live|Watch live) mailbox events/.test(line)) || "";
+    if (
+      !row.includes("mailbox:stream-events --socket") ||
+      !row.includes("connectMailboxEvents") ||
+      !row.includes("last_event_id")
+    ) {
+      fail(`${skill}: live mailbox events guidance drift`);
+    }
+  }
+}
+
 function assertSdkExampleGuidance() {
   const sendingText = readText(
     fullPath(skillsRoot, "skills/qubrics-send-email/SKILL.md"),
@@ -1018,6 +1035,7 @@ assertUntrustedInboundContentBoundaries();
 assertAgentStorageTransitions();
 assertAttachmentSkillContentLengthGuidance();
 assertSyncGuidance();
+assertLiveEventsGuidance();
 assertSdkExampleGuidance();
 assertRecipientBounds();
 assertManagementCreateMailboxKeyBody();
