@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-cli",
+  "skillDigest": "fd3b801245c8b95f802b2cb2f8444294b277798062f67f9b1739da93b32d991a",
+  "contractDigest": "a5bb75ae7b6dcccbc7efbae2de4b7803a9591a14612ca2eff22fdf791c8c72af",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "49c8772f1fa54ce0a4db82e54b8b943223c0ae13"
+  },
+  "reviewer": "AI source reviewer: Claude Code session qubrics-live-updates-1301 (21 Dec 2026)",
+  "rationale": "From SDK 43e405a0 to 49c8772f, the CLI operations and MCP contracts only add optional ocr parameters, the mailbox.changed and message.sent event-type values, the new event data schemas and description edits; all 130 MCP tool names are unchanged. Every command, tool and SDK call this skill names is unchanged and valid (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-cli/SKILL.md",
+      "sha256": "4fe75490b87ae9eff90a6552bbe30f85f602a283a672f9f8a2f36e3397e82878"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-49c8772f-live-events-20261221/source-review.md",
+      "sha256": "dacf8fc27dc8b901f84efe6a3d98f013d7024d6793d88228b94508fd0eea04c0"
+    }
+  ]
+}
