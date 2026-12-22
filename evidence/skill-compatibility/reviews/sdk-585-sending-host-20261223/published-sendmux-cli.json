@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-cli",
+  "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+  "contractDigest": "0dcd4eb3bd9af1410eabd622805b22a14d2ab0fa67a4b46eb46bfc730c77e3db",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a391c047885982a83b544d570e4636bd62b7ea14"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-2399 (23 Dec 2026)",
+  "rationale": "qubrics-sdk#585 moves the default Sending address and the path behind sending:get-open-api-spec. Every command this skill names is unchanged, and it never states the built-in default address (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-cli/SKILL.md",
+      "sha256": "7cd602f71a2dd19ae3ac33053490e3b01308cc25347a6c7fee7385573ec55400"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/source-review.md",
+      "sha256": "825be6b183f22e59268c67300d8c6049449180e7b6325025678daf6a4a9ec834"
+    }
+  ]
+}

@@ -4965,6 +4965,62 @@
       "contractDigest": "4442b3ec72ba960f74d62228074ddbf9266bfa7e414390485d11a938f69c24dd",
       "record": "evidence/skill-compatibility/reviews/sdk-49c8772f-live-events-20261221/qubrics-token-efficient-usage.json",
       "sha256": "77c8b09a0a8f8cb2cf8055b1bb1aefea0cc3b28ba797450b103c16e96168d3fe"
+    },
+    {
+      "skill": "sendmux-attachments",
+      "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+      "contractDigest": "261286250833dc21a2aaeac7b44466b6b6f9bde60f8c4d6f46b7eb333dac6727",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/published-sendmux-attachments.json",
+      "sha256": "ddfa98dc331cc8f6682e0a4089fb6fa5798901d5a27f844b2edf306f376545bc"
+    },
+    {
+      "skill": "sendmux-cli",
+      "skillDigest": "79f22216d882af6ffa0c246f01204e4f4537065368e15027f7a9f08c931db929",
+      "contractDigest": "0dcd4eb3bd9af1410eabd622805b22a14d2ab0fa67a4b46eb46bfc730c77e3db",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/published-sendmux-cli.json",
+      "sha256": "4a2a85748bd41a9fae96c5b2d0f471efb09eb67e5c185f4e107da734a2f056b1"
+    },
+    {
+      "skill": "sendmux-getting-started",
+      "skillDigest": "aec42bf3c8c21038749fbef5d3753bd689bf74edfcabd79c56b500ea6bf2e21b",
+      "contractDigest": "482f6d7bae8f1f821488fa423f643c6db0f4ec193d2817233126f62a7c926c4d",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/published-sendmux-getting-started.json",
+      "sha256": "70e8c2f7b8537646b46a7b7754f45575cc87389496ec6d61eb112cf7b767eb52"
+    },
+    {
+      "skill": "sendmux-send-email",
+      "skillDigest": "853bac285313fe319a7bf94bf67636793a818e7d616a8938bb81b33ef460ccb3",
+      "contractDigest": "6463b4aaa7c7dfc4b0b94175e3ea1ad2118e87f156943e27858ca7d6d7a3f244",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/published-sendmux-send-email.json",
+      "sha256": "41aa4742602324337c7d76591a10a81298813eb9736b48e9ed8a29e31077b8c8"
+    },
+    {
+      "skill": "qubrics-attachments",
+      "skillDigest": "2d7833fe4fa401e52d60299d4aed755c2b8740cca60a40a1f9510678c16ac2b1",
+      "contractDigest": "02f7607babff568b0cdabeec826756289459ede9099f6afc0bb13e7498d9fe50",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/qubrics-attachments.json",
+      "sha256": "6a60aa86ac7290e51983ea6fbc832222ad27ed27d670f82e5364927b021a68db"
+    },
+    {
+      "skill": "qubrics-cli",
+      "skillDigest": "fd3b801245c8b95f802b2cb2f8444294b277798062f67f9b1739da93b32d991a",
+      "contractDigest": "269832e5713f4406379eb594b87f10752edb21572b843363a6b6dfdebb4501b1",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/qubrics-cli.json",
+      "sha256": "1f69c7e77d61b407ee0edc4d51e360dcc5546f567407f3dfd9bb83adce18e03c"
+    },
+    {
+      "skill": "qubrics-getting-started",
+      "skillDigest": "d7d214d840ede5fd34386dc1de5bee98de696ccf95eb1b697f226b5575489c30",
+      "contractDigest": "a5eefa053a7bff953d79a1ede717e2b136cc7a40941a45519b5ba57fb086bf46",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/qubrics-getting-started.json",
+      "sha256": "8ba7a4c48e7b9ede6f6691b973a76ecb58098e6938b9cb076020ee6a5e5dab62"
+    },
+    {
+      "skill": "qubrics-send-email",
+      "skillDigest": "92533827c65b62d9328d8d96cdd6d02005e4483004d500a39e8c5011e6cd1e45",
+      "contractDigest": "44c2d80df146dede50fd4c03f01393e5c9f4e5324a48262679fa0e206785b206",
+      "record": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/qubrics-send-email.json",
+      "sha256": "cc52092924f896ec29713320459dd251b587b4fa5241728c054b49f286d96db3"
     }
   ],
   "releaseInputs": {

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-getting-started",
+  "skillDigest": "d7d214d840ede5fd34386dc1de5bee98de696ccf95eb1b697f226b5575489c30",
+  "contractDigest": "a5eefa053a7bff953d79a1ede717e2b136cc7a40941a45519b5ba57fb086bf46",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a391c047885982a83b544d570e4636bd62b7ea14"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-2399 (23 Dec 2026)",
+  "rationale": "qubrics-sdk#585 moves the default Sending address. The HTTP request this skill pairs with sending:get-connection still works and returns the same answer as the new address, and every command is unchanged (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-getting-started/SKILL.md",
+      "sha256": "091e0cb33248fc3f07f53c9bb88888c823a579d0f8ce48133074da0f98fa4c31"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/source-review.md",
+      "sha256": "825be6b183f22e59268c67300d8c6049449180e7b6325025678daf6a4a9ec834"
+    }
+  ]
+}
