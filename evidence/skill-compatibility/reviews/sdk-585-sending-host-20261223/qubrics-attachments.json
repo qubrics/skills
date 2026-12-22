@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-attachments",
+  "skillDigest": "2d7833fe4fa401e52d60299d4aed755c2b8740cca60a40a1f9510678c16ac2b1",
+  "contractDigest": "02f7607babff568b0cdabeec826756289459ede9099f6afc0bb13e7498d9fe50",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a391c047885982a83b544d570e4636bd62b7ea14"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-2399 (23 Dec 2026)",
+  "rationale": "qubrics-sdk#585 moves the default Sending address. This skill's HTTP examples give full, unchanged URLs, its file helpers use the direct upload the new address serves, and its presigned upload uses the returned URL (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-attachments/SKILL.md",
+      "sha256": "fc82a209e12b148b36e0b9982c2390f12ac4b9b0fea029515d022399fd334a8f"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/source-review.md",
+      "sha256": "825be6b183f22e59268c67300d8c6049449180e7b6325025678daf6a4a9ec834"
+    }
+  ]
+}

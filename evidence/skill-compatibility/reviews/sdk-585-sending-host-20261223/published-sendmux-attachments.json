@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "sendmux-attachments",
+  "skillDigest": "f06e0579bf0f3ee52dcffcc23393b323c5fe9050b939e2694b28731d30ca9a5e",
+  "contractDigest": "261286250833dc21a2aaeac7b44466b6b6f9bde60f8c4d6f46b7eb333dac6727",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a391c047885982a83b544d570e4636bd62b7ea14"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-2399 (23 Dec 2026)",
+  "rationale": "qubrics-sdk#585 moves the default Sending address. This skill's HTTP examples give full, unchanged URLs, its file helpers use the direct upload the new address serves, and its presigned upload uses the returned URL (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/sendmux-attachments/SKILL.md",
+      "sha256": "e11b75adf28dc87d6583cbbff09ed143d40bbf35f079a1902504e69d07ea88af"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/source-review.md",
+      "sha256": "825be6b183f22e59268c67300d8c6049449180e7b6325025678daf6a4a9ec834"
+    }
+  ]
+}

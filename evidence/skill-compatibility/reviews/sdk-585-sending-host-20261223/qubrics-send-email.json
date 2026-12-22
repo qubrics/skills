@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-send-email",
+  "skillDigest": "92533827c65b62d9328d8d96cdd6d02005e4483004d500a39e8c5011e6cd1e45",
+  "contractDigest": "44c2d80df146dede50fd4c03f01393e5c9f4e5324a48262679fa0e206785b206",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a391c047885982a83b544d570e4636bd62b7ea14"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-2399 (23 Dec 2026)",
+  "rationale": "qubrics-sdk#585 moves the default Sending address. This skill's HTTP example gives a full, unchanged URL, and its CLI and SDK examples set no base URL, so they send through the new default (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-send-email/SKILL.md",
+      "sha256": "da25068d7d6dbd844fd06f1eeb35cc0d46e5ed5987449d3799efdb18a6395457"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/source-review.md",
+      "sha256": "825be6b183f22e59268c67300d8c6049449180e7b6325025678daf6a4a9ec834"
+    }
+  ]
+}

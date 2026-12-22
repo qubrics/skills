@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "compatibility",
+  "skill": "qubrics-cli",
+  "skillDigest": "fd3b801245c8b95f802b2cb2f8444294b277798062f67f9b1739da93b32d991a",
+  "contractDigest": "269832e5713f4406379eb594b87f10752edb21572b843363a6b6dfdebb4501b1",
+  "sourceRevisions": {
+    "app": "21b34cda9bf12370979ff9fedf52a1e96bda2ae8",
+    "sending": "2f4226655efc05f109b5feda50ed2ca1570aea91",
+    "sdk": "a391c047885982a83b544d570e4636bd62b7ea14"
+  },
+  "reviewer": "AI source reviewer: Claude Code session infra-migration-g-2399 (23 Dec 2026)",
+  "rationale": "qubrics-sdk#585 moves the default Sending address and the path behind sending:get-open-api-spec. Every command this skill names is unchanged, and it never states the built-in default address (source-review.md).",
+  "evidence": [
+    {
+      "path": "skills/qubrics-cli/SKILL.md",
+      "sha256": "4fe75490b87ae9eff90a6552bbe30f85f602a283a672f9f8a2f36e3397e82878"
+    },
+    {
+      "path": "evidence/skill-compatibility/reviews/sdk-585-sending-host-20261223/source-review.md",
+      "sha256": "825be6b183f22e59268c67300d8c6049449180e7b6325025678daf6a4a9ec834"
+    }
+  ]
+}
